@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: SKPublicServiceBankOfIndia
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: DB_URL
+        value: "jdbc:mysql://mysql-db:3306/sk_public_service_bank?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8"
+      - key: DB_USER
+        value: "root"
+      - key: DB_PASSWORD
+        value: "Sajid@9897"

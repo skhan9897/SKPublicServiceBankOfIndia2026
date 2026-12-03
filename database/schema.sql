@@ -652,5 +652,137 @@ CREATE TABLE IF NOT EXISTS app_update_events (
     event_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
+-- 51. Customer Payment Profiles Table
+CREATE TABLE IF NOT EXISTS customer_payment_profiles (
+    profile_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    customer_id BIGINT UNIQUE NOT NULL,
+    default_account_id BIGINT NOT NULL,
+    primary_vpa VARCHAR(100) UNIQUE,
+    preferred_payment_method VARCHAR(20) DEFAULT 'INTERNAL',
+    is_active TINYINT(1) DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE,
+    FOREIGN KEY (default_account_id) REFERENCES bank_accounts(account_id)
+) ENGINE=InnoDB;
+
+-- 52. Customer Mobile Mappings Table
+CREATE TABLE IF NOT EXISTS customer_mobile_mappings (
+    mapping_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    normalized_mobile VARCHAR(15) UNIQUE NOT NULL,
+    customer_id BIGINT NOT NULL,
+    account_id BIGINT NOT NULL,
+    is_verified TINYINT(1) DEFAULT 1,
+    linked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE,
+    FOREIGN KEY (account_id) REFERENCES bank_accounts(account_id)
+) ENGINE=InnoDB;
+
+-- 53. UPI Profiles Table
+CREATE TABLE IF NOT EXISTS upi_profiles (
+    upi_profile_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    customer_id BIGINT UNIQUE NOT NULL,
+    upi_pin_hash VARCHAR(255),
+    daily_upi_limit DECIMAL(15,2) DEFAULT 100000.00,
+    is_active TINYINT(1) DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 54. UPI ID Mappings Table
+CREATE TABLE IF NOT EXISTS upi_id_mappings (
+    vpa_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    upi_id VARCHAR(100) UNIQUE NOT NULL, -- e.g. username@skpsbi
+    customer_id BIGINT NOT NULL,
+    account_id BIGINT NOT NULL,
+    is_primary TINYINT(1) DEFAULT 1,
+    status ENUM('ACTIVE', 'DEACTIVATED') DEFAULT 'ACTIVE',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE,
+    FOREIGN KEY (account_id) REFERENCES bank_accounts(account_id)
+) ENGINE=InnoDB;
+
+-- 55. Beneficiary Accounts Table
+CREATE TABLE IF NOT EXISTS beneficiary_accounts (
+    beneficiary_account_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    customer_id BIGINT NOT NULL,
+    nickname VARCHAR(50) NOT NULL,
+    identifier_type ENUM('MOBILE', 'UPI_ID', 'ACCOUNT_IFSC') NOT NULL,
+    account_number_or_vpa VARCHAR(100) NOT NULL,
+    ifsc_code VARCHAR(11),
+    bank_name VARCHAR(100) DEFAULT 'SK Public Service Bank of India',
+    verified_name VARCHAR(100) NOT NULL,
+    is_internal TINYINT(1) DEFAULT 1,
+    is_verified TINYINT(1) DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 56. Receiver Verification Logs Table (CRITICAL REQUISITE FOR VERIFICATION AUDIT)
+CREATE TABLE IF NOT EXISTS receiver_verification_logs (
+    log_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    sender_customer_id BIGINT NOT NULL,
+    receiver_identifier_type ENUM('MOBILE', 'UPI_ID', 'ACCOUNT_IFSC', 'QR_CODE') NOT NULL,
+    receiver_identifier_raw VARCHAR(255) NOT NULL,
+    verified_display_name VARCHAR(150) NOT NULL,
+    verification_status ENUM('VERIFIED', 'FAILED', 'UNAVAILABLE') NOT NULL,
+    provider_name VARCHAR(50) DEFAULT 'INTERNAL_SK_REGISTRY',
+    provider_reference VARCHAR(100),
+    masked_account_number VARCHAR(30),
+    verified_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (sender_customer_id) REFERENCES customers(customer_id)
+) ENGINE=InnoDB;
+
+-- 57. QR Payment Requests Table
+CREATE TABLE IF NOT EXISTS qr_payment_requests (
+    qr_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    qr_token VARCHAR(128) UNIQUE NOT NULL,
+    account_id BIGINT NOT NULL,
+    customer_id BIGINT NOT NULL,
+    requested_amount DECIMAL(15,2),
+    note VARCHAR(255),
+    signature VARCHAR(255) NOT NULL,
+    expires_at TIMESTAMP NOT NULL,
+    status ENUM('ACTIVE', 'EXPIRED', 'COMPLETED') DEFAULT 'ACTIVE',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (account_id) REFERENCES bank_accounts(account_id),
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+) ENGINE=InnoDB;
+
+-- 58. QR Payment Sessions Table
+CREATE TABLE IF NOT EXISTS qr_payment_sessions (
+    session_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    qr_id BIGINT NOT NULL,
+    sender_customer_id BIGINT NOT NULL,
+    scanned_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    status ENUM('SCANNED', 'VERIFIED', 'CONFIRMED', 'CANCELLED') DEFAULT 'SCANNED',
+    FOREIGN KEY (qr_id) REFERENCES qr_payment_requests(qr_id),
+    FOREIGN KEY (sender_customer_id) REFERENCES customers(customer_id)
+) ENGINE=InnoDB;
+
+-- 59. Payment Provider Logs Table
+CREATE TABLE IF NOT EXISTS payment_provider_logs (
+    log_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    transaction_id BIGINT,
+    provider_name VARCHAR(50) NOT NULL,
+    request_payload LONGTEXT,
+    response_payload LONGTEXT,
+    http_status INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- 60. Payment Disputes Table
+CREATE TABLE IF NOT EXISTS payment_disputes (
+    dispute_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    customer_id BIGINT NOT NULL,
+    transaction_id BIGINT NOT NULL,
+    dispute_reason VARCHAR(255) NOT NULL,
+    status ENUM('OPEN', 'UNDER_REVIEW', 'RESOLVED', 'REJECTED') DEFAULT 'OPEN',
+    resolution_notes TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
+    FOREIGN KEY (transaction_id) REFERENCES transactions(transaction_id)
+) ENGINE=InnoDB;
+
 -- Enable Foreign Key checks
 SET FOREIGN_KEY_CHECKS = 1;

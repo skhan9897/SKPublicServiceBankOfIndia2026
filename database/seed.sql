@@ -98,3 +98,21 @@ ON DUPLICATE KEY UPDATE card_holder_name=VALUES(card_holder_name);
 INSERT INTO app_releases (release_id, version_name, version_code, min_sdk_version, apk_file_path, apk_size_bytes, sha256_checksum, release_notes, is_published, force_update) VALUES
 (1, '1.0.0', 1, 24, 'downloads/SKPublicServiceBankOfIndia-v1.0.0.apk', 15728640, 'E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855', 'Official Initial Release of SK Public Service Bank of India Mobile Banking Application featuring Instant Fund Transfers, Account Statements, and Virtual Debit Cards.', 1, 0)
 ON DUPLICATE KEY UPDATE version_name=VALUES(version_name);
+
+-- Seed Payment Profiles & Mobile Mapping for Demo Customer (Rajesh Kumar / 9876543210)
+INSERT INTO customer_payment_profiles (profile_id, customer_id, default_account_id, primary_vpa, preferred_payment_method) VALUES
+(1, 1, 1, 'demo_customer@skpsbi', 'INTERNAL')
+ON DUPLICATE KEY UPDATE primary_vpa=VALUES(primary_vpa);
+
+INSERT INTO customer_mobile_mappings (mapping_id, normalized_mobile, customer_id, account_id) VALUES
+(1, '9876543210', 1, 1)
+ON DUPLICATE KEY UPDATE normalized_mobile=VALUES(normalized_mobile);
+
+INSERT INTO upi_profiles (upi_profile_id, customer_id, daily_upi_limit) VALUES
+(1, 1, 100000.00)
+ON DUPLICATE KEY UPDATE daily_upi_limit=VALUES(daily_upi_limit);
+
+INSERT INTO upi_id_mappings (vpa_id, upi_id, customer_id, account_id, is_primary) VALUES
+(1, 'demo_customer@skpsbi', 1, 1, 1),
+(2, '9876543210@skpsbi', 1, 1, 0)
+ON DUPLICATE KEY UPDATE upi_id=VALUES(upi_id);

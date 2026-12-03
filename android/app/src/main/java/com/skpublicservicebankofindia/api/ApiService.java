@@ -26,6 +26,15 @@ public interface ApiService {
     @POST("transactions/transfer")
     Call<ApiResponse<Transaction>> executeTransfer(@Header("Authorization") String token, @Body TransferRequest request);
 
+    @POST("payments/verify/mobile")
+    Call<ApiResponse<Map<String, Object>>> verifyMobileNumber(@Header("Authorization") String token, @Body Map<String, String> body);
+
+    @POST("payments/verify/upi")
+    Call<ApiResponse<Map<String, Object>>> verifyUpiId(@Header("Authorization") String token, @Body Map<String, String> body);
+
+    @POST("payments/verify/account")
+    Call<ApiResponse<Map<String, Object>>> verifyBankAccount(@Header("Authorization") String token, @Body Map<String, String> body);
+
     @GET("app/version-check")
     Call<ApiResponse<Map<String, Object>>> checkAppVersion(@retrofit2.http.Query("versionCode") int versionCode);
 }

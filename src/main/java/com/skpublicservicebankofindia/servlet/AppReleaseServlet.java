@@ -115,7 +115,13 @@ public class AppReleaseServlet extends HttpServlet {
             response.setHeader("X-SHA256-Checksum", latest.getSha256Checksum());
         }
 
-        File realApk = new File(latest.getApkFilePath() != null ? latest.getApkFilePath() : "downloads/SKPublicServiceBankOfIndia-v1.0.0.apk");
+        File realApk = new File("src/main/webapp/downloads/SKPublicServiceBankOfIndia-v1.0.0.apk");
+        if (!realApk.exists()) {
+            realApk = new File("target/SKPublicServiceBankOfIndia/downloads/SKPublicServiceBankOfIndia-v1.0.0.apk");
+        }
+        if (!realApk.exists() && latest.getApkFilePath() != null) {
+            realApk = new File(latest.getApkFilePath());
+        }
 
         if (realApk.exists() && realApk.isFile() && realApk.length() > 0) {
             response.setContentLength((int) realApk.length());

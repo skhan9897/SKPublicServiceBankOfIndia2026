@@ -29,7 +29,13 @@
                     <li class="nav-item"><a class="nav-link" href="transfer.jsp">Fund Transfer</a></li>
                     <li class="nav-item"><a class="nav-link" href="cards.jsp">Cards</a></li>
                     <li class="nav-item"><a class="nav-link" href="transactions.jsp">Statement</a></li>
-                    <li class="nav-item ms-lg-3"><button class="btn btn-outline-light btn-sm" onclick="clearSession()"><i class="bi bi-power me-1"></i>Logout</button></li>
+                    <li class="nav-item ms-lg-2">
+                        <button class="btn btn-outline-warning btn-sm position-relative me-2" onclick="speakText('You have no new unread notifications.')">
+                            <i class="bi bi-bell-fill"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notifBadge">1</span>
+                        </button>
+                    </li>
+                    <li class="nav-item ms-lg-2"><button class="btn btn-outline-light btn-sm" onclick="clearSession()"><i class="bi bi-power me-1"></i>Logout</button></li>
                 </ul>
             </div>
         </div>
@@ -137,6 +143,7 @@
     </div>
 
     <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/voice-announcement.js"></script>
     <script>
         async function loadDashboard() {
             const res = await apiFetch('/accounts/list');
@@ -145,6 +152,11 @@
                 document.getElementById('availableBalance').innerText = '₹ ' + acc.availableBalance.toLocaleString('en-IN');
                 document.getElementById('ledgerBalance').innerText = '₹ ' + acc.ledgerBalance.toLocaleString('en-IN');
                 document.getElementById('accNo').innerText = acc.accountNumber;
+            }
+
+            const notifRes = await apiFetch('/notifications/unread-count');
+            if (notifRes && notifRes.success && notifRes.data) {
+                document.getElementById('notifBadge').innerText = notifRes.data.unreadCount || 0;
             }
         }
         loadDashboard();

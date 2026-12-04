@@ -98,9 +98,11 @@ public class SendMoneyActivity extends AppCompatActivity {
             @Override
             public void onResponse(Call<ApiResponse<Transaction>> call, Response<ApiResponse<Transaction>> response) {
                 if (response.isSuccessful() && response.body() != null && response.body().isSuccess()) {
+                    com.skpublicservicebankofindia.util.PaymentVoiceAnnouncementManager.getInstance(SendMoneyActivity.this).announcePaymentSent(amount, targetAccount);
                     Toast.makeText(SendMoneyActivity.this, "Payment Executed! Ref: " + response.body().getData().getTransactionRef(), Toast.LENGTH_LONG).show();
                     finish();
                 } else {
+                    com.skpublicservicebankofindia.util.PaymentVoiceAnnouncementManager.getInstance(SendMoneyActivity.this).announcePaymentFailed();
                     Toast.makeText(SendMoneyActivity.this, "Transfer Failed.", Toast.LENGTH_SHORT).show();
                 }
             }

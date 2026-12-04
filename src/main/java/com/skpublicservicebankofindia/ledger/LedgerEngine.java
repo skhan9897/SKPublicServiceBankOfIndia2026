@@ -9,6 +9,7 @@ import com.skpublicservicebankofindia.model.Transaction;
 
 import java.math.BigDecimal;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.UUID;
 
@@ -94,6 +95,43 @@ public class LedgerEngine {
             // 8. Update Transaction Status to SUCCESS
             transactionDAO.updateTransactionStatus(txnId, "SUCCESS", null, conn);
             txn.setStatus("SUCCESS");
+
+            // 9. Generate Two-Side Sender and Receiver Notifications & Outbox Events
+            try (PreparedStatement notifStmt = conn.prepareStatement(
+                    "INSERT INTO notifications (customer_id, transaction_id, notification_type, title, message) VALUES (?, ?, ?, ?, ?)")) {
+                // Sender Notification
+                notifStmt.setLong(1, fromAccount.getCustomerId());
+                notifStmt.setLong(2, txnId);
+                notifStmt.setString(3, "PAYMENT_SENT");
+                notifStmt.setString(4, "Payment Sent Successfully");
+                notifStmt.setString(5, "You sent ₹ " + amount + " successfully.");
+                notifStmt.executeUpdate();
+
+                // Receiver Notification
+                notifStmt.setLong(1, toAccount.getCustomerId());
+                notifStmt.setLong(2, txnId);
+                notifStmt.setString(3, "PAYMENT_RECEIVED");
+                notifStmt.setString(4, "Payment Received");
+                notifStmt.setString(5, "You received ₹ " + amount + " successfully.");
+                notifStmt.executeUpdate();
+            }
+
+            try (PreparedStatement eventStmt = conn.prepareStatement(
+                    "INSERT INTO payment_notification_events (transaction_id, customer_id, event_type, idempotency_key) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE event_status=VALUES(event_status)")) {
+                // Sender Event
+                eventStmt.setLong(1, txnId);
+                eventStmt.setLong(2, fromAccount.getCustomerId());
+                eventStmt.setString(3, "PAYMENT_SENT_SUCCESS");
+                eventStmt.setString(4, key + "-SENDER");
+                eventStmt.executeUpdate();
+
+                // Receiver Event
+                eventStmt.setLong(1, txnId);
+                eventStmt.setLong(2, toAccount.getCustomerId());
+                eventStmt.setString(3, "PAYMENT_RECEIVED_SUCCESS");
+                eventStmt.setString(4, key + "-RECEIVER");
+                eventStmt.executeUpdate();
+            }
 
             // Commit Transaction
             conn.commit();

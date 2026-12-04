@@ -4,9 +4,11 @@ import java.sql.Timestamp;
 
 public class AppRelease {
     private int releaseId;
+    private String packageName = "com.skpublicservicebankofindia";
     private String versionName;
     private int versionCode;
     private int minSdkVersion;
+    private int minimumSupportedVersionCode = 1;
     private String apkFilePath;
     private long apkSizeBytes;
     private String sha256Checksum;
@@ -19,6 +21,9 @@ public class AppRelease {
     public int getReleaseId() { return releaseId; }
     public void setReleaseId(int releaseId) { this.releaseId = releaseId; }
 
+    public String getPackageName() { return packageName; }
+    public void setPackageName(String packageName) { this.packageName = packageName; }
+
     public String getVersionName() { return versionName; }
     public void setVersionName(String versionName) { this.versionName = versionName; }
 
@@ -27,6 +32,9 @@ public class AppRelease {
 
     public int getMinSdkVersion() { return minSdkVersion; }
     public void setMinSdkVersion(int minSdkVersion) { this.minSdkVersion = minSdkVersion; }
+
+    public int getMinimumSupportedVersionCode() { return minimumSupportedVersionCode; }
+    public void setMinimumSupportedVersionCode(int minimumSupportedVersionCode) { this.minimumSupportedVersionCode = minimumSupportedVersionCode; }
 
     public String getApkFilePath() { return apkFilePath; }
     public void setApkFilePath(String apkFilePath) { this.apkFilePath = apkFilePath; }

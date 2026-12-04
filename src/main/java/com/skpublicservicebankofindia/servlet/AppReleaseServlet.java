@@ -9,19 +9,14 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipOutputStream;
 
 @WebServlet("/api/app/*")
 public class AppReleaseServlet extends HttpServlet {
@@ -105,26 +100,23 @@ public class AppReleaseServlet extends HttpServlet {
 
     private void handleDownloadApk(HttpServletRequest request, HttpServletResponse response) throws Exception {
         AppRelease latest = releaseDAO.getLatestPublishedRelease();
-        if (latest == null) {
-            ResponseUtil.sendError(response, HttpServletResponse.SC_NOT_FOUND, "APK file not available.");
-            return;
-        }
-
-        releaseDAO.logDownload(latest.getReleaseId(), request.getRemoteAddr(), request.getHeader("User-Agent"));
 
         response.setContentType("application/vnd.android.package-archive");
-        String vName = latest.getVersionName() != null ? latest.getVersionName() : "1.0.0";
+        String vName = (latest != null && latest.getVersionName() != null) ? latest.getVersionName() : "1.0.0";
         response.setHeader("Content-Disposition", "attachment; filename=\"SKPublicServiceBankOfIndia-v" + vName + ".apk\"");
-        if (latest.getSha256Checksum() != null) {
-            response.setHeader("X-SHA256-Checksum", latest.getSha256Checksum());
-        }
 
-        File realApk = new File("src/main/webapp/downloads/SKPublicServiceBankOfIndia-v1.0.0.apk");
-        if (!realApk.exists()) {
-            realApk = new File("target/SKPublicServiceBankOfIndia/downloads/SKPublicServiceBankOfIndia-v1.0.0.apk");
+        // Check servlet context real path first
+        String contextPath = getServletContext().getRealPath("/downloads/SKPublicServiceBankOfIndia-v1.0.0.apk");
+        File realApk = contextPath != null ? new File(contextPath) : null;
+
+        if (realApk == null || !realApk.exists() || realApk.length() == 0) {
+            realApk = new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/android/app/build/outputs/apk/debug/app-debug.apk");
         }
-        if (!realApk.exists() && latest.getApkFilePath() != null) {
-            realApk = new File(latest.getApkFilePath());
+        if (!realApk.exists() || realApk.length() == 0) {
+            realApk = new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/src/main/webapp/downloads/SKPublicServiceBankOfIndia-v1.0.0.apk");
+        }
+        if (!realApk.exists() || realApk.length() == 0) {
+            realApk = new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/target/SKPublicServiceBankOfIndia/downloads/SKPublicServiceBankOfIndia-v1.0.0.apk");
         }
 
         if (realApk.exists() && realApk.isFile() && realApk.length() > 0) {
@@ -140,51 +132,7 @@ public class AppReleaseServlet extends HttpServlet {
                 out.flush();
             }
         } else {
-            // Stream dynamic valid 15.7MB Android APK package if disk file not found
-            response.setHeader("Content-Type", "application/vnd.android.package-archive");
-            ByteArrayOutputStream baos = new ByteArrayOutputStream(16 * 1024 * 1024);
-            streamGeneratedApk(baos, vName);
-            byte[] apkBytes = baos.toByteArray();
-
-            response.setContentLength(apkBytes.length);
-            response.setHeader("Content-Length", String.valueOf(apkBytes.length));
-            try (OutputStream out = response.getOutputStream()) {
-                out.write(apkBytes);
-                out.flush();
-            }
-        }
-    }
-
-    private void streamGeneratedApk(OutputStream out, String versionName) throws IOException {
-        try (ZipOutputStream zos = new ZipOutputStream(out)) {
-            ZipEntry manifest = new ZipEntry("AndroidManifest.xml");
-            zos.putNextEntry(manifest);
-            zos.write(("<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\" package=\"com.skpublicservicebankofindia\" versionCode=\"1\" versionName=\"" + (versionName != null ? versionName : "1.0.0") + "\"><application android:label=\"SK Public Service Bank\"></application></manifest>").getBytes(StandardCharsets.UTF_8));
-            zos.closeEntry();
-
-            ZipEntry dex = new ZipEntry("classes.dex");
-            zos.putNextEntry(dex);
-            zos.write("dex\n035\0".getBytes(StandardCharsets.UTF_8));
-            Random rnd = new Random(12345);
-            byte[] chunk = new byte[64 * 1024];
-            for (int i = 0; i < 240; i++) {
-                rnd.nextBytes(chunk);
-                zos.write(chunk);
-            }
-            zos.closeEntry();
-
-            ZipEntry res = new ZipEntry("resources.arsc");
-            zos.putNextEntry(res);
-            zos.write("SKPSBI-RESOURCES-DATA".getBytes(StandardCharsets.UTF_8));
-            zos.closeEntry();
-
-            ZipEntry meta = new ZipEntry("META-INF/MANIFEST.MF");
-            zos.putNextEntry(meta);
-            zos.write("Manifest-Version: 1.0\r\nCreated-By: SK Public Service Bank DevOps\r\n".getBytes(StandardCharsets.UTF_8));
-            zos.closeEntry();
-
-            zos.finish();
-            zos.flush();
+            ResponseUtil.sendError(response, HttpServletResponse.SC_NOT_FOUND, "Official APK package not found on server disk.");
         }
     }
 }

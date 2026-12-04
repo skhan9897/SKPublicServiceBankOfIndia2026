@@ -79,12 +79,12 @@ public class DesktopReleaseServlet extends HttpServlet {
         response.setContentType("application/x-msdownload");
         response.setHeader("Content-Disposition", "attachment; filename=\"SKPublicServiceBankOfIndia-Setup.exe\"");
 
-        File exeFile = new File("src/main/webapp/downloads/SKPublicServiceBankOfIndia-Setup.exe");
+        File exeFile = new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/desktop/target/installer/SKPublicServiceBankOfIndia-Setup.exe");
         if (!exeFile.exists()) {
-            exeFile = new File("target/SKPublicServiceBankOfIndia/downloads/SKPublicServiceBankOfIndia-Setup.exe");
+            exeFile = new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/src/main/webapp/downloads/SKPublicServiceBankOfIndia-Setup.exe");
         }
         if (!exeFile.exists()) {
-            exeFile = new File("desktop/target/installer/SKPublicServiceBankOfIndia-Setup.exe");
+            exeFile = new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/target/SKPublicServiceBankOfIndia/downloads/SKPublicServiceBankOfIndia-Setup.exe");
         }
 
         if (exeFile.exists() && exeFile.isFile() && exeFile.length() > 0) {

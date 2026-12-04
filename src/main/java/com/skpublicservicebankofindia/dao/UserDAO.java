@@ -52,11 +52,15 @@ public class UserDAO {
                     long userId = rs.getLong(1);
                     user.setUserId(userId);
                     
-                    // Assign default role
-                    String roleSql = "INSERT INTO user_roles (user_id, role_id) VALUES (?, 8)";
-                    try (PreparedStatement roleStmt = conn.prepareStatement(roleSql)) {
-                        roleStmt.setLong(1, userId);
-                        roleStmt.executeUpdate();
+                    // Assign default role (Safeguarded)
+                    try {
+                        String roleSql = "INSERT INTO user_roles (user_id, role_id) VALUES (?, 8)";
+                        try (PreparedStatement roleStmt = conn.prepareStatement(roleSql)) {
+                            roleStmt.setLong(1, userId);
+                            roleStmt.executeUpdate();
+                        }
+                    } catch (Exception roleEx) {
+                        System.err.println("Role assignment warning: " + roleEx.getMessage());
                     }
 
                     // Create customer record

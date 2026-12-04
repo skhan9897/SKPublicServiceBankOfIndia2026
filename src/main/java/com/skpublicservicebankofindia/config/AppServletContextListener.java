@@ -19,11 +19,20 @@ public class AppServletContextListener implements ServletContextListener {
              Statement stmt = conn.createStatement()) {
 
             // Create database tables automatically if missing
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS roles (role_id INT PRIMARY KEY, role_name VARCHAR(50) UNIQUE NOT NULL, description VARCHAR(255)) ENGINE=InnoDB;");
+            stmt.executeUpdate("INSERT INTO roles (role_id, role_name, description) VALUES (1, 'SUPER_ADMIN', 'Super Admin'), (8, 'CUSTOMER', 'Customer') ON DUPLICATE KEY UPDATE role_name=VALUES(role_name);");
+
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS users (user_id BIGINT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(50) UNIQUE NOT NULL, email VARCHAR(100) UNIQUE NOT NULL, mobile VARCHAR(15) UNIQUE NOT NULL, password_hash VARCHAR(255) NOT NULL, user_type VARCHAR(20) DEFAULT 'CUSTOMER', is_active TINYINT(1) DEFAULT 1, is_frozen TINYINT(1) DEFAULT 0, two_factor_enabled TINYINT(1) DEFAULT 0, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
             
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS user_roles (user_id BIGINT NOT NULL, role_id INT NOT NULL, PRIMARY KEY(user_id, role_id)) ENGINE=InnoDB;");
+
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS customers (customer_id BIGINT AUTO_INCREMENT PRIMARY KEY, user_id BIGINT UNIQUE NOT NULL, customer_number VARCHAR(20) UNIQUE NOT NULL, first_name VARCHAR(50) NOT NULL, last_name VARCHAR(50) NOT NULL, dob DATE, gender VARCHAR(10), pan_number VARCHAR(10), address VARCHAR(255), city VARCHAR(50), state VARCHAR(50), pincode VARCHAR(10), kyc_status VARCHAR(20) DEFAULT 'VERIFIED', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS bank_accounts (account_id BIGINT AUTO_INCREMENT PRIMARY KEY, account_number VARCHAR(20) UNIQUE NOT NULL, customer_id BIGINT NOT NULL, type_id INT DEFAULT 1, branch_id INT DEFAULT 1, available_balance DECIMAL(15,2) DEFAULT 50000.00, ledger_balance DECIMAL(15,2) DEFAULT 50000.00, status VARCHAR(20) DEFAULT 'ACTIVE', opened_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
+
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS customer_mobile_mappings (mapping_id BIGINT AUTO_INCREMENT PRIMARY KEY, normalized_mobile VARCHAR(15) UNIQUE NOT NULL, customer_id BIGINT NOT NULL, account_id BIGINT NOT NULL) ENGINE=InnoDB;");
+
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS upi_id_mappings (vpa_id BIGINT AUTO_INCREMENT PRIMARY KEY, upi_id VARCHAR(100) UNIQUE NOT NULL, customer_id BIGINT NOT NULL, account_id BIGINT NOT NULL, is_primary TINYINT(1) DEFAULT 1, status VARCHAR(20) DEFAULT 'ACTIVE') ENGINE=InnoDB;");
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS transactions (transaction_id BIGINT AUTO_INCREMENT PRIMARY KEY, transaction_ref VARCHAR(36) UNIQUE NOT NULL, idempotency_key VARCHAR(64), from_account_id BIGINT, to_account_id BIGINT, amount DECIMAL(15,2) NOT NULL, fee DECIMAL(10,2) DEFAULT 0.00, channel VARCHAR(20) DEFAULT 'WEB', transaction_type VARCHAR(20) DEFAULT 'TRANSFER', payment_mode VARCHAR(20) DEFAULT 'INTERNAL', status VARCHAR(20) DEFAULT 'SUCCESS', failure_reason VARCHAR(255), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
 
@@ -31,7 +40,18 @@ public class AppServletContextListener implements ServletContextListener {
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS app_releases (release_id INT AUTO_INCREMENT PRIMARY KEY, version_name VARCHAR(20) NOT NULL, version_code INT UNIQUE NOT NULL, min_sdk_version INT DEFAULT 24, apk_file_path VARCHAR(255) NOT NULL, apk_size_bytes BIGINT NOT NULL, sha256_checksum VARCHAR(64) NOT NULL, release_notes TEXT, is_published TINYINT(1) DEFAULT 1, force_update TINYINT(1) DEFAULT 0, published_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
 
-            System.out.println("SKPublicServiceBankOfIndia: Database auto-initialization successful!");
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS kyc_records (kyc_id BIGINT AUTO_INCREMENT PRIMARY KEY, customer_id BIGINT NOT NULL, id_type VARCHAR(50) DEFAULT 'PAN CARD', id_number VARCHAR(50), verification_status VARCHAR(20) DEFAULT 'VERIFIED') ENGINE=InnoDB;");
+
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS loan_applications (application_id BIGINT AUTO_INCREMENT PRIMARY KEY, customer_id BIGINT NOT NULL, loan_type VARCHAR(50) DEFAULT 'PERSONAL LOAN', requested_amount DECIMAL(15,2) DEFAULT 100000.00, status VARCHAR(20) DEFAULT 'PENDING') ENGINE=InnoDB;");
+
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS branches (branch_id INT PRIMARY KEY, branch_code VARCHAR(20), branch_name VARCHAR(100)) ENGINE=InnoDB;");
+            stmt.executeUpdate("INSERT INTO branches (branch_id, branch_code, branch_name) VALUES (1, 'DELHI01', 'Connaught Place Main Branch') ON DUPLICATE KEY UPDATE branch_name=VALUES(branch_name);");
+
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS employees (employee_id BIGINT AUTO_INCREMENT PRIMARY KEY, employee_code VARCHAR(20) UNIQUE, first_name VARCHAR(50), last_name VARCHAR(50), designation VARCHAR(50), branch_id INT DEFAULT 1) ENGINE=InnoDB;");
+
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS admin_approvals (approval_id BIGINT AUTO_INCREMENT PRIMARY KEY, operation_type VARCHAR(50), reference_id BIGINT, status VARCHAR(20) DEFAULT 'PENDING', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
+
+            System.out.println("SKPublicServiceBankOfIndia: Complete DDL database auto-initialization successful!");
 
         } catch (Exception e) {
             System.err.println("SKPublicServiceBankOfIndia Startup Warning: " + e.getMessage());

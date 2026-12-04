@@ -1,0 +1,58 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer Circular Shield (Deep Navy Blue background) -->
+    <path
+        android:fillColor="#0A2540"
+        android:pathData="M54,4 C26.386,4 4,26.386 4,54 C4,81.614 26.386,104 54,104 C81.614,104 104,81.614 104,54 C104,26.386 81.614,4 54,4 Z" />
+
+    <!-- Tricolor Ring Accent -->
+    <!-- Saffron Upper Arc -->
+    <path
+        android:fillColor="#FF9933"
+        android:pathData="M54,7 C28.043,7 7,28.043 7,54 L11,54 C11,30.252 30.252,11 54,11 Z" />
+    <!-- Green Lower Arc -->
+    <path
+        android:fillColor="#138808"
+        android:pathData="M54,101 C79.957,101 101,79.957 101,54 L97,54 C97,77.748 77.748,97 54,97 Z" />
+
+    <!-- Bank Pediment (Roof Triangle) in Gold -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M54,24 L26,38 L82,38 Z" />
+
+    <!-- Bank Architrave / Top Beam -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M26,39 L82,39 L82,43 L26,43 Z" />
+
+    <!-- Bank Pillars (4 Pillars) -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M30,45 L38,45 L38,70 L30,70 Z" />
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M43,45 L51,45 L51,70 L43,70 Z" />
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M57,45 L65,45 L65,70 L57,70 Z" />
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M70,45 L78,45 L78,70 L70,70 Z" />
+
+    <!-- Bank Base / Steps -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M22,71 L86,71 L86,76 L22,76 Z" />
+    <path
+        android:fillColor="#FF9933"
+        android:pathData="M18,77 L90,77 L90,82 L18,82 Z" />
+
+    <!-- SK Star Emblem in Pediment -->
+    <path
+        android:fillColor="#0A2540"
+        android:pathData="M54,28 L56,33 L61,33 L57,36 L58,41 L54,38 L50,41 L51,36 L47,33 L52,33 Z" />
+</vector>

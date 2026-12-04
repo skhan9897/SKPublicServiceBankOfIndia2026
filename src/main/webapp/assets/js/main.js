@@ -1,6 +1,15 @@
 /* SKPublicServiceBankOfIndia Master JS Client */
 
-const API_BASE = '/SKPublicServiceBankOfIndia/api';
+function getContextPath() {
+    const path = window.location.pathname;
+    if (path.startsWith('/SKPublicServiceBankOfIndia')) {
+        return '/SKPublicServiceBankOfIndia';
+    }
+    return '';
+}
+
+const CONTEXT_PATH = getContextPath();
+const API_BASE = CONTEXT_PATH + '/api';
 
 function getToken() {
     return localStorage.getItem('jwtToken');
@@ -12,7 +21,7 @@ function setToken(token) {
 
 function clearSession() {
     localStorage.removeItem('jwtToken');
-    window.location.href = '/SKPublicServiceBankOfIndia/login.jsp';
+    window.location.href = CONTEXT_PATH + '/login.jsp';
 }
 
 function showLoader() {

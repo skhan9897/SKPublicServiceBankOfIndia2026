@@ -78,11 +78,11 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <span class="fs-8 opacity-75 fw-semibold d-block">Total Customers</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statTotalCust">125,480</h2>
+                                    <h2 class="fw-bold mb-0 mt-1" id="statTotalCust">0</h2>
                                 </div>
                                 <i class="bi bi-people-fill fs-1 opacity-50"></i>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-arrow-up-right me-1"></i>+5.2% Real Database Verified</small>
+                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-shield-check me-1"></i>Live Database Verified</small>
                         </div>
                     </div>
 
@@ -91,11 +91,11 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <span class="fs-8 opacity-75 fw-semibold d-block">Active Customers</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statActiveCust">118,760</h2>
+                                    <h2 class="fw-bold mb-0 mt-1" id="statActiveCust">0</h2>
                                 </div>
                                 <i class="bi bi-check-circle-fill fs-1 opacity-50"></i>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-arrow-up-right me-1"></i>+4.8% Active &amp; Verified</small>
+                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-check2-all me-1"></i>Active &amp; Verified</small>
                         </div>
                     </div>
 
@@ -104,11 +104,11 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <span class="fs-8 opacity-75 fw-semibold d-block">Blocked Customers</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statBlockedCust">6,720</h2>
+                                    <h2 class="fw-bold mb-0 mt-1" id="statBlockedCust">0</h2>
                                 </div>
                                 <i class="bi bi-slash-circle-fill fs-1 opacity-50"></i>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-arrow-up-right me-1"></i>+1.1% Risk Restricted</small>
+                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-lock-fill me-1"></i>Risk Restricted</small>
                         </div>
                     </div>
 
@@ -117,11 +117,11 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <span class="fs-8 opacity-75 fw-semibold d-block">Total Accounts</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statTotalAcc">142,350</h2>
+                                    <h2 class="fw-bold mb-0 mt-1" id="statTotalAcc">0</h2>
                                 </div>
                                 <i class="bi bi-bank fs-1 opacity-50"></i>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-arrow-up-right me-1"></i>+5.0% Savings &amp; Current</small>
+                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-wallet2 me-1"></i>Savings &amp; Current</small>
                         </div>
                     </div>
 
@@ -130,11 +130,11 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <span class="fs-8 opacity-75 fw-semibold d-block">Today's Deposits</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statDeposits">₹ 48,75,250</h2>
+                                    <h2 class="fw-bold mb-0 mt-1" id="statDeposits">₹ 0.00</h2>
                                 </div>
                                 <i class="bi bi-wallet2 fs-1 opacity-50"></i>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-arrow-up-right me-1"></i>+12.5% Ledger Credited</small>
+                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-journal-plus me-1"></i>Ledger Credited</small>
                         </div>
                     </div>
 
@@ -143,11 +143,11 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <span class="fs-8 opacity-75 fw-semibold d-block">Today's Withdrawals</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statWithdrawals">₹ 36,20,780</h2>
+                                    <h2 class="fw-bold mb-0 mt-1" id="statWithdrawals">₹ 0.00</h2>
                                 </div>
                                 <i class="bi bi-cash-stack fs-1 opacity-50"></i>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-arrow-up-right me-1"></i>+8.7% Branch &amp; ATM</small>
+                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-journal-minus me-1"></i>Branch &amp; ATM</small>
                         </div>
                     </div>
 
@@ -156,11 +156,11 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <span class="fs-8 opacity-75 fw-semibold d-block">Today's Transfers</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statTransfers">₹ 52,30,460</h2>
+                                    <h2 class="fw-bold mb-0 mt-1" id="statTransfers">₹ 0.00</h2>
                                 </div>
                                 <i class="bi bi-arrow-left-right fs-1 opacity-50"></i>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-arrow-up-right me-1"></i>+10.3% Double-Entry Audited</small>
+                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-journal-check me-1"></i>Double-Entry Audited</small>
                         </div>
                     </div>
 
@@ -169,11 +169,11 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <span class="fs-8 opacity-75 fw-semibold d-block">Successful Payments</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statSuccessPay">98,420</h2>
+                                    <h2 class="fw-bold mb-0 mt-1" id="statSuccessPay">0</h2>
                                 </div>
                                 <i class="bi bi-shield-check fs-1 opacity-50"></i>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-arrow-up-right me-1"></i>+6.1% Verified Transactions</small>
+                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-patch-check-fill me-1"></i>Verified Transactions</small>
                         </div>
                     </div>
                 </div>
@@ -390,15 +390,15 @@
         async function fetchAdminStats() {
             const res = await apiFetch('/admin/dashboard-stats', 'GET', null, false);
             if (res && res.success && res.data) {
-                document.getElementById('statTotalCust').innerText = (res.data.totalCustomers || 125480).toLocaleString();
-                document.getElementById('statActiveCust').innerText = (res.data.activeCustomers || 118760).toLocaleString();
-                document.getElementById('statBlockedCust').innerText = (res.data.blockedCustomers || 6720).toLocaleString();
-                document.getElementById('statTotalAcc').innerText = (res.data.totalAccounts || 142350).toLocaleString();
+                document.getElementById('statTotalCust').innerText = (res.data.totalCustomers != null ? res.data.totalCustomers : 0).toLocaleString();
+                document.getElementById('statActiveCust').innerText = (res.data.activeCustomers != null ? res.data.activeCustomers : 0).toLocaleString();
+                document.getElementById('statBlockedCust').innerText = (res.data.blockedCustomers != null ? res.data.blockedCustomers : 0).toLocaleString();
+                document.getElementById('statTotalAcc').innerText = (res.data.totalAccounts != null ? res.data.totalAccounts : 0).toLocaleString();
 
-                if (res.data.todaysDeposits != null) document.getElementById('statDeposits').innerText = '₹ ' + res.data.todaysDeposits.toLocaleString('en-IN');
-                if (res.data.todaysWithdrawals != null) document.getElementById('statWithdrawals').innerText = '₹ ' + res.data.todaysWithdrawals.toLocaleString('en-IN');
-                if (res.data.todaysTransfers != null) document.getElementById('statTransfers').innerText = '₹ ' + res.data.todaysTransfers.toLocaleString('en-IN');
-                document.getElementById('statSuccessPay').innerText = (res.data.successfulPayments || 98420).toLocaleString();
+                if (res.data.todaysDeposits != null) document.getElementById('statDeposits').innerText = '₹ ' + res.data.todaysDeposits.toLocaleString('en-IN', {minimumFractionDigits: 2});
+                if (res.data.todaysWithdrawals != null) document.getElementById('statWithdrawals').innerText = '₹ ' + res.data.todaysWithdrawals.toLocaleString('en-IN', {minimumFractionDigits: 2});
+                if (res.data.todaysTransfers != null) document.getElementById('statTransfers').innerText = '₹ ' + res.data.todaysTransfers.toLocaleString('en-IN', {minimumFractionDigits: 2});
+                document.getElementById('statSuccessPay').innerText = (res.data.successfulPayments != null ? res.data.successfulPayments : 0).toLocaleString();
 
                 if (res.data.pendingLoans != null) document.getElementById('countPendingLoans').innerText = res.data.pendingLoans;
                 if (res.data.pendingKyc != null) document.getElementById('countPendingKyc').innerText = res.data.pendingKyc;

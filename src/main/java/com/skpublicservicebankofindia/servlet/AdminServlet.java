@@ -62,7 +62,14 @@ public class AdminServlet extends HttpServlet {
                 long userId = uidParam != null ? Long.parseLong(uidParam) : 1;
                 boolean freeze = Boolean.parseBoolean(request.getParameter("freeze"));
                 updateUserFreezeStatus(userId, freeze);
-                ResponseUtil.sendSuccess(response, "Customer status updated successfully.", null);
+                ResponseUtil.sendSuccess(response, "Customer freeze status updated successfully.", null);
+
+            } else if ("/customers/block".equalsIgnoreCase(pathInfo)) {
+                String uidParam = request.getParameter("userId");
+                long userId = uidParam != null ? Long.parseLong(uidParam) : 1;
+                boolean block = Boolean.parseBoolean(request.getParameter("block"));
+                updateUserBlockStatus(userId, block);
+                ResponseUtil.sendSuccess(response, "Customer block status updated successfully.", null);
 
             } else if ("/maker-checker/action".equalsIgnoreCase(pathInfo)) {
                 String appParam = request.getParameter("approvalId");
@@ -281,6 +288,16 @@ public class AdminServlet extends HttpServlet {
         try (Connection conn = DBConfig.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setBoolean(1, freeze);
+            stmt.setLong(2, userId);
+            stmt.executeUpdate();
+        }
+    }
+
+    private void updateUserBlockStatus(long userId, boolean block) throws Exception {
+        String sql = "UPDATE users SET is_active = ? WHERE user_id = ?";
+        try (Connection conn = DBConfig.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setBoolean(1, !block); // block = true means is_active = 0
             stmt.setLong(2, userId);
             stmt.executeUpdate();
         }

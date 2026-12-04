@@ -68,7 +68,13 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        com.skpublicservicebankofindia.util.UpdateChecker.checkForUpdates(this, 1);
+        com.skpublicservicebankofindia.util.UpdateManager.getInstance().startAutoUpdatePolling(this);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        com.skpublicservicebankofindia.util.UpdateManager.getInstance().stopAutoUpdatePolling();
     }
 
     private void loadAccountSummary() {

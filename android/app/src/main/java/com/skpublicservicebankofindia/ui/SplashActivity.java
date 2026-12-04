@@ -16,6 +16,8 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
+        com.skpublicservicebankofindia.api.ApiClient.init(this);
+
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             SessionManager session = new SessionManager(SplashActivity.this);
             if (session.isLoggedIn()) {

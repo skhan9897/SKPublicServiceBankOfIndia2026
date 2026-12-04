@@ -65,8 +65,15 @@ public class CustomerDashboardController {
 
         loadDashboardData();
 
-        // Automatic version update check on launch
+        // Automatic version update check on launch and every 15 seconds
         com.skpublicservicebankofindia.desktop.util.DesktopUpdateManager.checkForUpdates(false);
+        javafx.animation.Timeline autoUpdateTimeline = new javafx.animation.Timeline(
+            new javafx.animation.KeyFrame(javafx.util.Duration.seconds(15), e ->
+                com.skpublicservicebankofindia.desktop.util.DesktopUpdateManager.checkForUpdates(false)
+            )
+        );
+        autoUpdateTimeline.setCycleCount(javafx.animation.Animation.INDEFINITE);
+        autoUpdateTimeline.play();
     }
 
     @FXML

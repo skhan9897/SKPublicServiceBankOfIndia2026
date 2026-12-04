@@ -1,5 +1,8 @@
 package com.skpublicservicebankofindia.api;
 
+import android.content.Context;
+import android.content.SharedPreferences;
+
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
@@ -8,11 +11,23 @@ import retrofit2.converter.gson.GsonConverterFactory;
 import java.util.concurrent.TimeUnit;
 
 public class ApiClient {
-    private static String baseUrl = "http://10.0.2.2:8081/SKPublicServiceBankOfIndia/api/";
+    public static final String DEFAULT_SERVER_URL = "http://192.168.0.111:8081/SKPublicServiceBankOfIndia/api/";
+    private static String baseUrl = DEFAULT_SERVER_URL;
     private static Retrofit retrofit = null;
+
+    public static void init(Context context) {
+        if (context != null) {
+            SharedPreferences prefs = context.getSharedPreferences("SKPSBI_Server_Prefs", Context.MODE_PRIVATE);
+            String savedUrl = prefs.getString("custom_server_url", DEFAULT_SERVER_URL);
+            setBaseUrl(savedUrl);
+        }
+    }
 
     public static synchronized void setBaseUrl(String customUrl) {
         if (customUrl != null && !customUrl.isEmpty()) {
+            if (!customUrl.startsWith("http://") && !customUrl.startsWith("https://")) {
+                customUrl = "http://" + customUrl;
+            }
             if (!customUrl.endsWith("/")) customUrl += "/";
             if (!customUrl.endsWith("api/")) customUrl += "api/";
             baseUrl = customUrl;
@@ -30,9 +45,9 @@ public class ApiClient {
             logging.setLevel(HttpLoggingInterceptor.Level.BODY);
 
             OkHttpClient client = new OkHttpClient.Builder()
-                    .connectTimeout(30, TimeUnit.SECONDS)
-                    .readTimeout(30, TimeUnit.SECONDS)
-                    .writeTimeout(30, TimeUnit.SECONDS)
+                    .connectTimeout(15, TimeUnit.SECONDS)
+                    .readTimeout(15, TimeUnit.SECONDS)
+                    .writeTimeout(15, TimeUnit.SECONDS)
                     .addInterceptor(logging)
                     .build();
 

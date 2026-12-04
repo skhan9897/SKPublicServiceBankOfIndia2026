@@ -1,10 +1,13 @@
 package com.skpublicservicebankofindia.ui;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.skpublicservicebankofindia.R;
@@ -21,19 +24,27 @@ import retrofit2.Response;
 public class LoginActivity extends AppCompatActivity {
 
     private EditText etUsername, etPassword;
-    private Button btnLogin;
-    private boolean isRetried8080 = false;
+    private Button btnLogin, btnServerSettings;
+    private int failoverStep = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
+        ApiClient.init(this);
+
         etUsername = findViewById(R.id.etUsername);
         etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
+        btnServerSettings = findViewById(R.id.btnServerSettings);
 
-        btnLogin.setOnClickListener(v -> performLogin());
+        btnLogin.setOnClickListener(v -> {
+            failoverStep = 0;
+            performLogin();
+        });
+
+        btnServerSettings.setOnClickListener(v -> showServerSettingsDialog());
     }
 
     private void performLogin() {
@@ -82,17 +93,49 @@ public class LoginActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ApiResponse<Map<String, Object>>> call, Throwable t) {
-                if (!isRetried8080) {
-                    // Failover: If port 8081 failed, auto-switch to port 8080
-                    isRetried8080 = true;
+                failoverStep++;
+                if (failoverStep == 1) {
+                    // Try Wi-Fi Port 8080
+                    ApiClient.setBaseUrl("http://192.168.0.111:8080/SKPublicServiceBankOfIndia/api/");
+                    executeLoginCall(req);
+                } else if (failoverStep == 2) {
+                    // Try Emulator Port 8081
+                    ApiClient.setBaseUrl("http://10.0.2.2:8081/SKPublicServiceBankOfIndia/api/");
+                    executeLoginCall(req);
+                } else if (failoverStep == 3) {
+                    // Try Emulator Port 8080
                     ApiClient.setBaseUrl("http://10.0.2.2:8080/SKPublicServiceBankOfIndia/api/");
                     executeLoginCall(req);
                 } else {
                     btnLogin.setEnabled(true);
                     btnLogin.setText("Login");
-                    Toast.makeText(LoginActivity.this, "Server Connection Error: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                    Toast.makeText(LoginActivity.this, "Connection Error: Failed to reach " + ApiClient.getBaseUrl() + "\n\nTip: Use 'Server IP Settings' to enter your PC's IP address.", Toast.LENGTH_LONG).show();
                 }
             }
         });
+    }
+
+    private void showServerSettingsDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("⚙️ Server IP / Network Settings");
+        builder.setMessage("Enter your PC's local Wi-Fi IP address & port (e.g. 192.168.0.111:8081):");
+
+        final EditText input = new EditText(this);
+        input.setText(ApiClient.getBaseUrl().replace("http://", "").replace("/api/", ""));
+        builder.setView(input);
+
+        builder.setPositiveButton("Save & Connect", (dialog, which) -> {
+            String newUrl = input.getText().toString().trim();
+            if (!newUrl.isEmpty()) {
+                ApiClient.setBaseUrl(newUrl);
+                SharedPreferences prefs = getSharedPreferences("SKPSBI_Server_Prefs", Context.MODE_PRIVATE);
+                prefs.edit().putString("custom_server_url", ApiClient.getBaseUrl()).apply();
+
+                Toast.makeText(this, "Server URL updated to:\n" + ApiClient.getBaseUrl(), Toast.LENGTH_LONG).show();
+            }
+        });
+
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
+        builder.show();
     }
 }

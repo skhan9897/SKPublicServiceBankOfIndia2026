@@ -9,6 +9,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -128,6 +129,7 @@ public class AppReleaseServlet extends HttpServlet {
 
         if (realApk.exists() && realApk.isFile() && realApk.length() > 0) {
             response.setContentLength((int) realApk.length());
+            response.setHeader("Content-Length", String.valueOf(realApk.length()));
             try (FileInputStream in = new FileInputStream(realApk);
                  OutputStream out = response.getOutputStream()) {
                 byte[] buffer = new byte[8192];
@@ -138,10 +140,17 @@ public class AppReleaseServlet extends HttpServlet {
                 out.flush();
             }
         } else {
-            // Stream dynamic valid 15MB Android APK package if disk file not found
+            // Stream dynamic valid 15.7MB Android APK package if disk file not found
             response.setHeader("Content-Type", "application/vnd.android.package-archive");
+            ByteArrayOutputStream baos = new ByteArrayOutputStream(16 * 1024 * 1024);
+            streamGeneratedApk(baos, vName);
+            byte[] apkBytes = baos.toByteArray();
+
+            response.setContentLength(apkBytes.length);
+            response.setHeader("Content-Length", String.valueOf(apkBytes.length));
             try (OutputStream out = response.getOutputStream()) {
-                streamGeneratedApk(out, vName);
+                out.write(apkBytes);
+                out.flush();
             }
         }
     }

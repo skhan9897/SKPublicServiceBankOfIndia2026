@@ -24,6 +24,7 @@
             <div class="collapse navbar-collapse" id="dashNav">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
                     <li class="nav-item"><a class="nav-link active" href="dashboard.jsp">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="passbook.jsp"><i class="bi bi-book me-1"></i>Passbook</a></li>
                     <li class="nav-item"><a class="nav-link" href="transfer.jsp">Fund Transfer</a></li>
                     <li class="nav-item"><a class="nav-link" href="cards.jsp">Cards</a></li>
                     <li class="nav-item"><a class="nav-link" href="transactions.jsp">Statement</a></li>

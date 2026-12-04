@@ -33,8 +33,11 @@
     <div class="container py-5">
         <div class="card p-4 shadow-sm border-0 rounded-4 bg-white">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="fw-bold text-primary mb-0"><i class="bi bi-journal-text me-2"></i>Digital Passbook & Account Statement</h4>
-                <button class="btn btn-outline-success" onclick="window.print()"><i class="bi bi-printer me-1"></i>Print Statement</button>
+                <h4 class="fw-bold text-primary mb-0"><i class="bi bi-journal-text me-2"></i>Account Statement</h4>
+                <div>
+                    <a href="passbook.jsp" class="btn btn-primary me-2"><i class="bi bi-book-half me-1"></i>View Digital Passbook</a>
+                    <button class="btn btn-outline-success" onclick="window.print()"><i class="bi bi-printer me-1"></i>Print Statement</button>
+                </div>
             </div>
             <div class="table-responsive">
                 <table class="table table-striped table-hover align-middle">

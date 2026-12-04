@@ -228,8 +228,19 @@
 
             const res = await apiFetch('/auth/register', 'POST', body);
             if (res && res.success) {
-                alert('Account Registration Successful! Your digital account has been created. Please login.');
-                window.location.href = 'login.jsp';
+                // Auto-login newly registered customer
+                const loginRes = await apiFetch('/auth/login', 'POST', {
+                    username: body.username,
+                    password: body.password
+                });
+                if (loginRes && loginRes.success) {
+                    setToken(loginRes.data.token);
+                    alert('Digital Savings Account Opened Successfully! Redirecting to your Digital Passbook...');
+                    window.location.href = 'customer/passbook.jsp';
+                } else {
+                    alert('Account Created! Please login to view your Digital Passbook.');
+                    window.location.href = 'login.jsp';
+                }
             } else {
                 showAlert(res ? res.message : 'Registration failed.');
             }

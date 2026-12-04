@@ -107,3 +107,23 @@ function showAlert(message, type = 'danger') {
         alert(message);
     }
 }
+
+async function checkMaintenanceMode() {
+    try {
+        const response = await fetch(API_BASE + '/system/status');
+        const res = await response.json();
+        if (res && res.success && res.data && res.data.maintenanceMode) {
+            let banner = document.getElementById('maintBanner');
+            if (!banner) {
+                banner = document.createElement('div');
+                banner.id = 'maintBanner';
+                banner.className = 'alert alert-warning text-center fw-bold sticky-top m-0 border-0 rounded-0 border-bottom border-warning shadow';
+                banner.style.zIndex = '99999';
+                banner.innerHTML = `<i class="bi bi-wrench-adjustable-circle-fill me-2"></i><strong>${res.data.maintenanceTitle || 'We Are Performing System Maintenance'}</strong> - ${res.data.maintenanceMessage || 'Our banking system is undergoing scheduled maintenance. Some services may be temporarily unavailable.'}`;
+                document.body.insertBefore(banner, document.body.firstChild);
+            }
+        }
+    } catch (ignored) {}
+}
+
+document.addEventListener('DOMContentLoaded', checkMaintenanceMode);

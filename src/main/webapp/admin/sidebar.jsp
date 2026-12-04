@@ -55,6 +55,9 @@
             <a href="audit-logs.jsp" class="nav-link <%= currentUri.contains("audit-logs.jsp") ? "active bg-primary" : "text-light" %> mb-1 py-2">
                 <i class="bi bi-shield-lock-fill me-2"></i>19. Security Audit Logs
             </a>
+            <a href="system-status.jsp" class="nav-link <%= currentUri.contains("system-status.jsp") ? "active bg-primary" : "text-light" %> mb-1 py-2">
+                <i class="bi bi-wrench-adjustable-circle-fill me-2"></i>System Status &amp; Maintenance
+            </a>
             <a href="settings.jsp" class="nav-link <%= currentUri.contains("settings.jsp") ? "active bg-primary" : "text-light" %> mb-1 py-2">
                 <i class="bi bi-gear-fill me-2"></i>20. System & Rate Settings
             </a>

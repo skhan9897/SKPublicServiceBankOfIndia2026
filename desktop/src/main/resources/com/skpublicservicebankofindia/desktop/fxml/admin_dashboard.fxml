@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.skpublicservicebankofindia.desktop.controller.AdminDashboardController"
+            prefWidth="1200.0" prefHeight="800.0" styleClass="root">
+
+    <left>
+        <VBox spacing="10" styleClass="bg-navy" prefWidth="250.0">
+            <padding>
+                <Insets top="30" right="16" bottom="30" left="16"/>
+            </padding>
+            <VBox spacing="4" alignment="CENTER_LEFT" style="-fx-border-color: transparent transparent rgba(255,255,255,0.1) transparent; -fx-padding: 0 0 20 0;">
+                <Label text="SK PUBLIC BANK" textFill="#FF9933">
+                    <font><Font name="System Bold" size="16.0"/></font>
+                </Label>
+                <Label text="ADMIN CONSOLE" textFill="WHITE">
+                    <font><Font name="System Bold" size="14.0"/></font>
+                </Label>
+            </VBox>
+
+            <Button text="🖥️ System Overview" styleClass="sidebar-button-active" prefWidth="218.0"/>
+            <Button text="👥 Customer Management" styleClass="sidebar-button" prefWidth="218.0"/>
+            <Button text="💳 Account Controls" styleClass="sidebar-button" prefWidth="218.0"/>
+            <Button text="📜 Transaction Audit" styleClass="sidebar-button" prefWidth="218.0"/>
+            <Button text="📱 Release Management" styleClass="sidebar-button" prefWidth="218.0"/>
+            <Button text="⚙️ System Health" styleClass="sidebar-button" prefWidth="218.0"/>
+
+            <VBox VBox.vgrow="ALWAYS"/>
+            <Button text="🚪 Logout" onAction="#handleLogout" styleClass="btn-red" prefWidth="218.0"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="24" right="30" bottom="24" left="30"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <VBox spacing="4">
+                    <Label text="ADMINISTRATION &amp; CONTROL" styleClass="subtitle-text"/>
+                    <Label text="System Control Dashboard" styleClass="title-text"/>
+                </VBox>
+                <HBox HBox.hgrow="ALWAYS"/>
+                <Label text="🟢 BACKEND ONLINE" style="-fx-background-color: #DCFCE7; -fx-text-fill: #15803D; -fx-font-weight: bold; -fx-padding: 6 14; -fx-background-radius: 20;"/>
+            </HBox>
+
+            <HBox spacing="16">
+                <VBox styleClass="bg-card" prefWidth="260.0" spacing="8" padding="16">
+                    <Label text="Total Customers" styleClass="subtitle-text"/>
+                    <Label fx:id="lblTotalCustomers" text="1,248" styleClass="title-text"/>
+                </VBox>
+                <VBox styleClass="bg-card" prefWidth="260.0" spacing="8" padding="16">
+                    <Label text="Active Accounts" styleClass="subtitle-text"/>
+                    <Label fx:id="lblActiveAccounts" text="1,890" styleClass="title-text"/>
+                </VBox>
+                <VBox styleClass="bg-card" prefWidth="260.0" spacing="8" padding="16">
+                    <Label text="Daily Volume" styleClass="subtitle-text"/>
+                    <Label fx:id="lblDailyVolume" text="₹ 14,85,200.00" styleClass="title-text"/>
+                </VBox>
+            </HBox>
+
+            <!-- Desktop Release Publisher -->
+            <VBox styleClass="bg-card" spacing="16" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                <Label text="Publish New Desktop Release (System Control)" styleClass="title-text" style="-fx-font-size: 16px;"/>
+
+                <GridPane hgap="16" vgap="12">
+                    <Label text="Version Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtVersionName" text="1.0.0" styleClass="text-field" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Version Code:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtVersionCode" text="1" styleClass="text-field" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Release Notes:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextArea fx:id="txtReleaseNotes" text="Official Windows Desktop Banking Application release." prefRowCount="3" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <HBox spacing="12">
+                    <Button text="Publish Desktop Release" onAction="#handlePublishRelease" styleClass="btn-saffron"/>
+                    <Label fx:id="lblPublishStatus" text="" textFill="#10B981" style="-fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

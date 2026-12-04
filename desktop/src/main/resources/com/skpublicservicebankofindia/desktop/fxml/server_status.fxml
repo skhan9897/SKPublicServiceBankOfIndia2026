@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.skpublicservicebankofindia.desktop.controller.ServerStatusController"
+      alignment="CENTER" spacing="20" styleClass="root" prefWidth="600" prefHeight="450">
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <Label text="⚠️ Server Unavailable" styleClass="title-text" style="-fx-text-fill: #DC2626;"/>
+    <Label text="We are currently unable to connect to our banking server. Our technical team is working to restore the service. Please try again later."
+           wrapText="true" alignment="CENTER" styleClass="subtitle-text" style="-fx-font-size: 14px;"/>
+
+    <VBox alignment="CENTER_LEFT" spacing="8" styleClass="bg-card" prefWidth="480" padding="20">
+        <Label text="• Affected Service: Primary Banking REST API" textFill="#334155"/>
+        <Label text="• Server Host: http://localhost:8080/SKPublicServiceBankOfIndia" textFill="#334155"/>
+        <Label fx:id="lblLastChecked" text="• Last Checked: Just Now" textFill="#334155"/>
+    </VBox>
+
+    <Button text="🔄 Retry Connection" onAction="#handleRetry" styleClass="btn-saffron" prefWidth="200"/>
+</VBox>

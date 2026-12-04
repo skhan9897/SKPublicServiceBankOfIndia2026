@@ -1,0 +1,184 @@
+/* SK Public Service Bank of India Desktop Stylesheet */
+
+.root {
+    -fx-font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #F8FAFC;
+}
+
+/* Colors */
+.bg-navy {
+    -fx-background-color: #0A2540;
+}
+
+.bg-white {
+    -fx-background-color: #FFFFFF;
+}
+
+.bg-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.05), 8, 0, 0, 2);
+}
+
+.bg-navy-card {
+    -fx-background-color: #0A2540;
+    -fx-background-radius: 14px;
+    -fx-effect: dropshadow(three-pass-box, rgba(10, 37, 64, 0.3), 12, 0, 0, 4);
+}
+
+/* Headers & Text */
+.title-text {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-fill: #0F172A;
+}
+
+.subtitle-text {
+    -fx-font-size: 13px;
+    -fx-fill: #64748B;
+}
+
+.header-brand {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-fill: #FFFFFF;
+}
+
+/* Buttons */
+.btn-saffron {
+    -fx-background-color: #FF9933;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.btn-saffron:hover {
+    -fx-background-color: #E68A00;
+}
+
+.btn-navy {
+    -fx-background-color: #0A2540;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.btn-navy:hover {
+    -fx-background-color: #163B66;
+}
+
+.btn-green {
+    -fx-background-color: #138808;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.btn-green:hover {
+    -fx-background-color: #0F6B06;
+}
+
+.btn-red {
+    -fx-background-color: #EF4444;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.btn-red:hover {
+    -fx-background-color: #DC2626;
+}
+
+.btn-quick-action {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #1E293B;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-radius: 10px;
+    -fx-alignment: center;
+    -fx-cursor: hand;
+}
+
+.btn-quick-action:hover {
+    -fx-background-color: #E2E8F0;
+}
+
+/* Form Controls */
+.text-field, .password-field {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 8 12;
+    -fx-font-size: 14px;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #FF9933;
+    -fx-border-width: 2px;
+}
+
+/* Navigation Sidebar */
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: BASELINE_LEFT;
+    -fx-padding: 12 20;
+    -fx-cursor: hand;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #FFFFFF;
+}
+
+.sidebar-button-active {
+    -fx-background-color: #FF9933;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: BASELINE_LEFT;
+    -fx-padding: 12 20;
+    -fx-background-radius: 8px;
+}
+
+/* Table View */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #F1F5F9;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+}
+
+.table-row-cell:even {
+    -fx-background-color: #FFFFFF;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #F8FAFC;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #FEF3C7;
+}

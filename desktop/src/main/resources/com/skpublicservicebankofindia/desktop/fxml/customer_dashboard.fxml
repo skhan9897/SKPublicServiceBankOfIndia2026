@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.skpublicservicebankofindia.desktop.controller.CustomerDashboardController"
+            prefWidth="1180.0" prefHeight="780.0" styleClass="root">
+
+    <!-- Left Navigation Bar -->
+    <left>
+        <VBox spacing="10" styleClass="bg-navy" prefWidth="240.0">
+            <padding>
+                <Insets top="30" right="16" bottom="30" left="16"/>
+            </padding>
+            <VBox spacing="4" alignment="CENTER_LEFT" style="-fx-border-color: transparent transparent rgba(255,255,255,0.1) transparent; -fx-padding: 0 0 20 0;">
+                <Label text="SK PUBLIC SERVICE" textFill="#FF9933">
+                    <font><Font name="System Bold" size="16.0"/></font>
+                </Label>
+                <Label text="BANK OF INDIA" textFill="WHITE">
+                    <font><Font name="System Bold" size="14.0"/></font>
+                </Label>
+            </VBox>
+
+            <Button text="📊 Dashboard" styleClass="sidebar-button-active" prefWidth="208.0"/>
+            <Button text="💳 My Accounts" onAction="#handleAccounts" styleClass="sidebar-button" prefWidth="208.0"/>
+            <Button text="💸 Send Money" onAction="#handleTransfer" styleClass="sidebar-button" prefWidth="208.0"/>
+            <Button text="📱 UPI &amp; QR Payments" onAction="#handleUpi" styleClass="sidebar-button" prefWidth="208.0"/>
+            <Button text="🏦 Loans &amp; Deposits" onAction="#handleLoans" styleClass="sidebar-button" prefWidth="208.0"/>
+            <Button text="💡 Bills &amp; Recharge" onAction="#handleBills" styleClass="sidebar-button" prefWidth="208.0"/>
+            <Button text="⚙️ Settings" onAction="#handleSettings" styleClass="sidebar-button" prefWidth="208.0"/>
+
+            <VBox VBox.vgrow="ALWAYS"/>
+            <Button text="🚪 Logout" onAction="#handleLogout" styleClass="btn-red" prefWidth="208.0"/>
+        </VBox>
+    </left>
+
+    <!-- Main Content Area -->
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="24" right="30" bottom="24" left="30"/>
+            </padding>
+
+            <!-- Top Header -->
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <VBox spacing="4">
+                    <Label text="WELCOME BACK" styleClass="subtitle-text"/>
+                    <Label fx:id="lblCustomerName" text="Customer Dashboard" styleClass="title-text"/>
+                </VBox>
+                <HBox HBox.hgrow="ALWAYS"/>
+                <Button text="🚀 Check Latest Version" onAction="#handleCheckVersion" styleClass="btn-navy" style="-fx-font-size: 11px; -fx-padding: 6 12;"/>
+                <Label fx:id="lblServerStatus" text="🟢 SYSTEM OPERATIONAL" style="-fx-background-color: #DCFCE7; -fx-text-fill: #15803D; -fx-font-weight: bold; -fx-padding: 6 14; -fx-background-radius: 20;"/>
+            </HBox>
+
+            <!-- Account Balance Card -->
+            <VBox styleClass="bg-navy-card" spacing="12">
+                <padding>
+                    <Insets top="24" right="24" bottom="24" left="24"/>
+                </padding>
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Available Primary Balance" textFill="#E2E8F0"/>
+                    <HBox HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblAccStatus" text="Active" textFill="#10B981" style="-fx-font-weight: bold;"/>
+                </HBox>
+                <Label fx:id="lblBalance" text="₹ 50,000.00" textFill="WHITE">
+                    <font><Font name="System Bold" size="32.0"/></font>
+                </Label>
+                <HBox spacing="30">
+                    <Label fx:id="lblAccountNo" text="Account •••• 0001" textFill="#CBD5E1"/>
+                    <Label fx:id="lblCustomerId" text="Customer ID: CUST100001" textFill="#CBD5E1"/>
+                </HBox>
+            </VBox>
+
+            <!-- Quick Action Grid -->
+            <Label text="Quick Actions" styleClass="title-text" style="-fx-font-size: 16px;"/>
+            <HBox spacing="14">
+                <Button text="💸 Send" onAction="#handleTransfer" styleClass="btn-quick-action" prefWidth="120.0" prefHeight="60.0"/>
+                <Button text="📥 Receive" onAction="#handleReceive" styleClass="btn-quick-action" prefWidth="120.0" prefHeight="60.0"/>
+                <Button text="📷 Scan QR" onAction="#handleUpi" styleClass="btn-quick-action" prefWidth="120.0" prefHeight="60.0"/>
+                <Button text="➕ Add Money" onAction="#handleAddMoney" styleClass="btn-quick-action" prefWidth="120.0" prefHeight="60.0"/>
+                <Button text="🏦 Transfer" onAction="#handleTransfer" styleClass="btn-quick-action" prefWidth="120.0" prefHeight="60.0"/>
+                <Button text="📈 Statement" onAction="#handleStatement" styleClass="btn-quick-action" prefWidth="120.0" prefHeight="60.0"/>
+            </HBox>
+
+            <!-- Recent Transactions Table -->
+            <VBox spacing="10" VBox.vgrow="ALWAYS" styleClass="bg-card">
+                <padding>
+                    <Insets top="16" right="16" bottom="16" left="16"/>
+                </padding>
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Recent Transactions" styleClass="title-text" style="-fx-font-size: 16px;"/>
+                    <HBox HBox.hgrow="ALWAYS"/>
+                    <Button text="Refresh" onAction="#loadDashboardData" styleClass="btn-saffron"/>
+                </HBox>
+
+                <TableView fx:id="tableTransactions" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colRef" text="Ref Number" prefWidth="160.0"/>
+                        <TableColumn fx:id="colFromAcc" text="From Account" prefWidth="160.0"/>
+                        <TableColumn fx:id="colToAcc" text="To Account" prefWidth="160.0"/>
+                        <TableColumn fx:id="colAmount" text="Amount (₹)" prefWidth="130.0"/>
+                        <TableColumn fx:id="colMode" text="Payment Mode" prefWidth="120.0"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="110.0"/>
+                        <TableColumn fx:id="colDate" text="Date &amp; Time" prefWidth="160.0"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

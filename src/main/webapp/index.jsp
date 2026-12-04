@@ -63,31 +63,33 @@
                     <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mt-4">
                         <a href="register.jsp" class="btn btn-saffron btn-lg px-4 py-3 fw-bold"><i class="bi bi-lightning-charge me-2"></i>Open Digital Savings Account</a>
                         <a href="login.jsp" class="btn btn-outline-light btn-lg px-4 py-3 fw-bold"><i class="bi bi-box-arrow-in-right me-2"></i>Internet Banking Login</a>
-                        <a href="api/app/download" class="btn btn-green btn-lg px-4 py-3 fw-bold"><i class="bi bi-download me-2"></i>Download Android App</a>
+                        <a href="api/app/download" class="btn btn-green btn-lg px-4 py-3 fw-bold"><i class="bi bi-android2 me-2"></i>Android App (.APK)</a>
+                        <a href="api/desktop/download" class="btn btn-warning btn-lg px-4 py-3 fw-bold text-dark"><i class="bi bi-windows me-2"></i>Windows Desktop (.EXE)</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- OFFICIAL MOBILE APP DOWNLOAD BANNER -->
+    <!-- OFFICIAL APPLICATIONS DOWNLOAD BANNER -->
     <section class="py-4 bg-dark text-white border-top border-bottom border-warning">
         <div class="container">
-            <div class="card bg-gradient p-4 border-0 rounded-4 shadow-lg text-white" style="background: linear-gradient(135deg, #000080 0%, #138808 100%);">
+            <div class="card bg-gradient p-4 border-0 rounded-4 shadow-lg text-white" style="background: linear-gradient(135deg, #0A2540 0%, #000080 50%, #138808 100%);">
                 <div class="row align-items-center">
                     <div class="col-lg-2 text-center mb-3 mb-lg-0">
-                        <div class="bg-white text-success rounded-circle d-inline-flex align-items-center justify-content-center shadow" style="width:90px; height:90px;">
-                            <i class="bi bi-android2 fs-1"></i>
+                        <div class="bg-white text-primary rounded-circle d-inline-flex align-items-center justify-content-center shadow" style="width:90px; height:90px;">
+                            <i class="bi bi-laptop fs-1"></i>
                         </div>
                     </div>
-                    <div class="col-lg-7 text-center text-lg-start mb-3 mb-lg-0">
-                        <span class="badge bg-warning text-dark px-3 py-1 mb-2 fw-bold"><i class="bi bi-patch-check-fill me-1"></i>OFFICIAL ANDROID APP (v1.0.0)</span>
-                        <h3 class="fw-bold mb-1">Download SK Public Service Bank Mobile App</h3>
-                        <p class="mb-0 fs-7 opacity-90">Experience 24/7 Mobile Banking, Instant UPI Money Transfers, Passbook Access, and Virtual Debit Cards right on your Android phone.</p>
+                    <div class="col-lg-6 text-center text-lg-start mb-3 mb-lg-0">
+                        <span class="badge bg-warning text-dark px-3 py-1 mb-2 fw-bold"><i class="bi bi-patch-check-fill me-1"></i>OFFICIAL DIGITAL BANKING APPLICATIONS</span>
+                        <h3 class="fw-bold mb-1">SK Public Service Bank Applications</h3>
+                        <p class="mb-0 fs-7 opacity-90">Bank 24/7 on Android Mobile &amp; Windows Desktop with Instant UPI Transfers, Account Passbooks, and Virtual Cards.</p>
                     </div>
-                    <div class="col-lg-3 text-center text-lg-end">
-                        <a href="api/app/download" class="btn btn-warning btn-lg fw-bold px-4 py-3 shadow mb-2 w-100"><i class="bi bi-download me-2"></i>Download APK (15 MB)</a>
-                        <a href="download.jsp" class="btn btn-outline-light btn-sm w-100"><i class="bi bi-qr-code-scan me-1"></i>Scan QR / Download Page</a>
+                    <div class="col-lg-4 text-center text-lg-end">
+                        <a href="api/app/download" class="btn btn-warning btn-md fw-bold px-3 py-2 shadow mb-2 w-100 text-dark"><i class="bi bi-android2 me-1"></i>Download Android App (.APK)</a>
+                        <a href="api/desktop/download" class="btn btn-primary btn-md fw-bold px-3 py-2 shadow mb-2 w-100"><i class="bi bi-windows me-1"></i>Download Windows Setup (.EXE)</a>
+                        <a href="download.jsp" class="btn btn-outline-light btn-sm w-100"><i class="bi bi-qr-code-scan me-1"></i>All Downloads &amp; QR Page</a>
                     </div>
                 </div>
             </div>

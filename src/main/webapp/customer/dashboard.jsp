@@ -282,13 +282,16 @@
 
                     <div class="card border-0 bg-light p-3 rounded-3">
                         <div class="d-flex align-items-start">
-                            <div class="bg-warning text-dark rounded-circle p-2 me-2 d-flex align-items-center justify-content-center" style="width:32px; height:32px;">
-                                <i class="bi bi-android2 fs-6"></i>
+                            <div class="bg-primary text-white rounded-circle p-2 me-2 d-flex align-items-center justify-content-center" style="width:32px; height:32px;">
+                                <i class="bi bi-display fs-6"></i>
                             </div>
                             <div>
-                                <h6 class="fw-bold fs-7 mb-0">App Update Available</h6>
-                                <p class="text-muted fs-8 mb-0">Download official v1.0.0 APK for mobile banking.</p>
-                                <small class="text-muted fs-8 opacity-75">1 hour ago</small>
+                                <h6 class="fw-bold fs-7 mb-1">Official Apps Available</h6>
+                                <p class="text-muted fs-8 mb-2">Download official Android APK &amp; Windows Desktop Apps.</p>
+                                <div class="d-flex gap-2">
+                                    <a href="../api/app/download" class="btn btn-sm btn-success py-1 px-2 fs-8 fw-bold"><i class="bi bi-android2 me-1"></i>APK</a>
+                                    <a href="../api/desktop/download" class="btn btn-sm btn-primary py-1 px-2 fs-8 fw-bold"><i class="bi bi-windows me-1"></i>Windows EXE</a>
+                                </div>
                             </div>
                         </div>
                     </div>

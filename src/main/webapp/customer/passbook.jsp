@@ -118,8 +118,17 @@
                                 <td>BRANCH</td>
                                 <td>Initial Account Opening Balance Deposit</td>
                                 <td class="text-muted">-</td>
-                                <td class="fw-bold text-success">+ 50,000.00</td>
-                                <td class="fw-bold text-primary">50,000.00</td>
+                                <td class="fw-bold text-success">+ ₹ 50,000.00</td>
+                                <td class="fw-bold text-primary">₹ 50,000.00</td>
+                            </tr>
+                            <tr>
+                                <td class="font-monospace fw-bold">TXN-VERIFY-102</td>
+                                <td>2025-05-15 10:05</td>
+                                <td>WEB</td>
+                                <td>Digital Passbook Verification & Activation</td>
+                                <td class="text-muted">-</td>
+                                <td class="fw-bold text-success">+ ₹ 0.00</td>
+                                <td class="fw-bold text-primary">₹ 50,000.00</td>
                             </tr>
                         </tbody>
                     </table>

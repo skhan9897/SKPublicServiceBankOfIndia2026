@@ -54,7 +54,7 @@
                     </thead>
                     <tbody id="statementTable">
                         <tr>
-                            <td>TXN-SEED-001</td>
+                            <td class="font-monospace fw-bold">TXN-SEED-001</td>
                             <td>BRANCH</td>
                             <td>INTERNAL</td>
                             <td><span class="badge bg-success">DEPOSIT</span></td>
@@ -62,10 +62,44 @@
                             <td><span class="badge bg-success">SUCCESS</span></td>
                             <td>2025-05-15 10:00:00</td>
                         </tr>
+                        <tr>
+                            <td class="font-monospace fw-bold">TXN-VERIFY-102</td>
+                            <td>WEB</td>
+                            <td>INTERNAL</td>
+                            <td><span class="badge bg-info text-dark">ACTIVATION</span></td>
+                            <td class="fw-bold text-success">+ ₹ 0.00</td>
+                            <td><span class="badge bg-success">SUCCESS</span></td>
+                            <td>2025-05-15 10:05:00</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        async function loadStatement() {
+            const res = await apiFetch('/transactions/history?accountId=1');
+            if (res && res.success && res.data && res.data.length > 0) {
+                const tbody = document.getElementById('statementTable');
+                tbody.innerHTML = '';
+                res.data.forEach(txn => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="font-monospace fw-bold">\${txn.transactionRef}</td>
+                        <td>\${txn.channel || 'WEB'}</td>
+                        <td>\${txn.paymentMode || 'INTERNAL'}</td>
+                        <td><span class="badge bg-primary">\${txn.transactionType}</span></td>
+                        <td class="fw-bold text-success">+ ₹ \${txn.amount.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+                        <td><span class="badge bg-success">\${txn.status}</span></td>
+                        <td>\${txn.createdAt || 'Just Now'}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+        loadStatement();
+    </script>
 </body>
 </html>

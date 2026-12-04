@@ -19,6 +19,10 @@ public class ApiClient {
         if (context != null) {
             SharedPreferences prefs = context.getSharedPreferences("SKPSBI_Server_Prefs", Context.MODE_PRIVATE);
             String savedUrl = prefs.getString("custom_server_url", DEFAULT_SERVER_URL);
+            if (savedUrl.contains("10.0.2.2")) {
+                savedUrl = DEFAULT_SERVER_URL;
+                prefs.edit().putString("custom_server_url", DEFAULT_SERVER_URL).apply();
+            }
             setBaseUrl(savedUrl);
         }
     }
@@ -45,9 +49,9 @@ public class ApiClient {
             logging.setLevel(HttpLoggingInterceptor.Level.BODY);
 
             OkHttpClient client = new OkHttpClient.Builder()
-                    .connectTimeout(15, TimeUnit.SECONDS)
-                    .readTimeout(15, TimeUnit.SECONDS)
-                    .writeTimeout(15, TimeUnit.SECONDS)
+                    .connectTimeout(3, TimeUnit.SECONDS)
+                    .readTimeout(10, TimeUnit.SECONDS)
+                    .writeTimeout(10, TimeUnit.SECONDS)
                     .addInterceptor(logging)
                     .build();
 

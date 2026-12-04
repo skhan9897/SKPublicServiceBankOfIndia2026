@@ -33,6 +33,9 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(R.layout.activity_login);
 
         ApiClient.init(this);
+        if (ApiClient.getBaseUrl().contains("10.0.2.2")) {
+            ApiClient.setBaseUrl("http://192.168.0.111:8081/SKPublicServiceBankOfIndia/api/");
+        }
 
         etUsername = findViewById(R.id.etUsername);
         etPassword = findViewById(R.id.etPassword);
@@ -95,21 +98,13 @@ public class LoginActivity extends AppCompatActivity {
             public void onFailure(Call<ApiResponse<Map<String, Object>>> call, Throwable t) {
                 failoverStep++;
                 if (failoverStep == 1) {
-                    // Try Wi-Fi Port 8080
+                    // Try Port 8080 instantly
                     ApiClient.setBaseUrl("http://192.168.0.111:8080/SKPublicServiceBankOfIndia/api/");
-                    executeLoginCall(req);
-                } else if (failoverStep == 2) {
-                    // Try Emulator Port 8081
-                    ApiClient.setBaseUrl("http://10.0.2.2:8081/SKPublicServiceBankOfIndia/api/");
-                    executeLoginCall(req);
-                } else if (failoverStep == 3) {
-                    // Try Emulator Port 8080
-                    ApiClient.setBaseUrl("http://10.0.2.2:8080/SKPublicServiceBankOfIndia/api/");
                     executeLoginCall(req);
                 } else {
                     btnLogin.setEnabled(true);
                     btnLogin.setText("Login");
-                    Toast.makeText(LoginActivity.this, "Connection Error: Failed to reach " + ApiClient.getBaseUrl() + "\n\nTip: Use 'Server IP Settings' to enter your PC's IP address.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(LoginActivity.this, "Connection Failed (" + ApiClient.getBaseUrl() + ").\nTap 'SERVER IP / NETWORK SETTINGS' to check PC IP.", Toast.LENGTH_LONG).show();
                 }
             }
         });
@@ -118,7 +113,7 @@ public class LoginActivity extends AppCompatActivity {
     private void showServerSettingsDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("⚙️ Server IP / Network Settings");
-        builder.setMessage("Enter your PC's local Wi-Fi IP address & port (e.g. 192.168.0.111:8081):");
+        builder.setMessage("Enter your PC's local Wi-Fi IP address & port:");
 
         final EditText input = new EditText(this);
         input.setText(ApiClient.getBaseUrl().replace("http://", "").replace("/api/", ""));

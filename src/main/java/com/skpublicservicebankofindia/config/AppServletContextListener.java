@@ -60,6 +60,13 @@ public class AppServletContextListener implements ServletContextListener {
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS payment_notification_events (id BIGINT AUTO_INCREMENT PRIMARY KEY, transaction_id BIGINT NOT NULL, customer_id BIGINT NOT NULL, event_type VARCHAR(50) NOT NULL, event_status VARCHAR(20) DEFAULT 'PENDING', idempotency_key VARCHAR(100) UNIQUE, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, delivered_at TIMESTAMP, played_at TIMESTAMP) ENGINE=InnoDB;");
 
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS account_types (type_id INT PRIMARY KEY, type_name VARCHAR(50) UNIQUE NOT NULL, min_balance DECIMAL(15,2) DEFAULT 1000.00, daily_transfer_limit DECIMAL(15,2) DEFAULT 100000.00, annual_interest_rate DECIMAL(5,2) DEFAULT 3.50) ENGINE=InnoDB;");
+            stmt.executeUpdate("INSERT INTO account_types (type_id, type_name, min_balance, daily_transfer_limit, annual_interest_rate) VALUES (1, 'SAVINGS', 1000.00, 100000.00, 3.50), (2, 'CURRENT', 5000.00, 500000.00, 0.00) ON DUPLICATE KEY UPDATE type_name=VALUES(type_name);");
+
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS app_download_logs (log_id BIGINT AUTO_INCREMENT PRIMARY KEY, release_id INT NOT NULL, ip_address VARCHAR(45), user_agent VARCHAR(255), downloaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
+
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS account_applications (application_id BIGINT AUTO_INCREMENT PRIMARY KEY, customer_id BIGINT, type_id INT DEFAULT 1, status VARCHAR(20) DEFAULT 'APPROVED', applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
+
             System.out.println("SKPublicServiceBankOfIndia: Complete DDL database auto-initialization successful!");
 
         } catch (Exception e) {

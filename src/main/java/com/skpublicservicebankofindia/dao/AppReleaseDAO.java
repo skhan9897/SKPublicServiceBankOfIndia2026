@@ -64,14 +64,18 @@ public class AppReleaseDAO {
         }
     }
 
-    public void logDownload(int releaseId, String ipAddress, String userAgent) throws SQLException {
-        String sql = "INSERT INTO app_download_logs (release_id, ip_address, user_agent) VALUES (?, ?, ?)";
-        try (Connection conn = DBConfig.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, releaseId);
-            stmt.setString(2, ipAddress != null ? ipAddress : "127.0.0.1");
-            stmt.setString(3, userAgent);
-            stmt.executeUpdate();
+    public void logDownload(int releaseId, String ipAddress, String userAgent) {
+        try {
+            String sql = "INSERT INTO app_download_logs (release_id, ip_address, user_agent) VALUES (?, ?, ?)";
+            try (Connection conn = DBConfig.getConnection();
+                 PreparedStatement stmt = conn.prepareStatement(sql)) {
+                stmt.setInt(1, releaseId);
+                stmt.setString(2, ipAddress != null ? ipAddress : "127.0.0.1");
+                stmt.setString(3, userAgent);
+                stmt.executeUpdate();
+            }
+        } catch (Exception e) {
+            System.err.println("App download log warning: " + e.getMessage());
         }
     }
 

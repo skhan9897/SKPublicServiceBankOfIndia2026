@@ -134,7 +134,7 @@ public class AdminServlet extends HttpServlet {
 
     private void getAccounts(HttpServletResponse response) throws Exception {
         List<Map<String, Object>> list = new ArrayList<>();
-        String sql = "SELECT a.*, c.first_name, c.last_name, t.type_name FROM bank_accounts a JOIN customers c ON a.customer_id = c.customer_id JOIN account_types t ON a.type_id = t.type_id";
+        String sql = "SELECT a.*, c.first_name, c.last_name, COALESCE(t.type_name, 'SAVINGS') AS type_name FROM bank_accounts a JOIN customers c ON a.customer_id = c.customer_id LEFT JOIN account_types t ON a.type_id = t.type_id";
         try (Connection conn = DBConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {

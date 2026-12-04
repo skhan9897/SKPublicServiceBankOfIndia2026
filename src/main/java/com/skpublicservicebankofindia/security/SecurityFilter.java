@@ -33,8 +33,8 @@ public class SecurityFilter implements Filter {
 
         String path = httpRequest.getRequestURI();
         
-        // Unprotected Public / Auth / App Release routes
-        if (path.contains("/api/auth/login") || path.contains("/api/auth/register") || path.contains("/api/auth/verify-otp") || path.contains("/api/system/health") || path.contains("/api/app/")) {
+        // Unprotected Public / Auth / App Release / Desktop Release / System Status routes
+        if (path.contains("/api/auth/login") || path.contains("/api/auth/register") || path.contains("/api/auth/verify-otp") || path.contains("/api/system/") || path.contains("/api/app/") || path.contains("/api/desktop/")) {
             chain.doFilter(request, response);
             return;
         }

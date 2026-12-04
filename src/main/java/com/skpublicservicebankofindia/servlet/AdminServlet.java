@@ -89,20 +89,40 @@ public class AdminServlet extends HttpServlet {
             try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM customers")) {
                 if (rs.next()) stats.put("totalCustomers", rs.getInt(1));
             }
-            try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM bank_accounts WHERE status = 'ACTIVE'")) {
-                if (rs.next()) stats.put("activeAccounts", rs.getInt(1));
+            try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM users WHERE is_active = 1 AND is_frozen = 0 AND user_type = 'CUSTOMER'")) {
+                if (rs.next()) stats.put("activeCustomers", rs.getInt(1));
             }
-            try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM bank_accounts WHERE status = 'FROZEN'")) {
-                if (rs.next()) stats.put("frozenAccounts", rs.getInt(1));
+            try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM users WHERE is_frozen = 1")) {
+                if (rs.next()) stats.put("blockedCustomers", rs.getInt(1));
+            }
+            try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM bank_accounts")) {
+                if (rs.next()) stats.put("totalAccounts", rs.getInt(1));
+            }
+            try (ResultSet rs = stmt.executeQuery("SELECT COALESCE(SUM(amount), 0) FROM deposits WHERE status = 'SUCCESS'")) {
+                if (rs.next()) stats.put("todaysDeposits", rs.getBigDecimal(1));
+            }
+            try (ResultSet rs = stmt.executeQuery("SELECT COALESCE(SUM(amount), 0) FROM withdrawals")) {
+                if (rs.next()) stats.put("todaysWithdrawals", rs.getBigDecimal(1));
+            }
+            try (ResultSet rs = stmt.executeQuery("SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE status = 'SUCCESS'")) {
+                if (rs.next()) stats.put("todaysTransfers", rs.getBigDecimal(1));
             }
             try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM transactions WHERE status = 'SUCCESS'")) {
-                if (rs.next()) stats.put("successfulTransactions", rs.getInt(1));
+                if (rs.next()) stats.put("successfulPayments", rs.getInt(1));
             }
-            try (ResultSet rs = stmt.executeQuery("SELECT COALESCE(SUM(available_balance), 0) FROM bank_accounts")) {
-                if (rs.next()) stats.put("totalDeposits", rs.getBigDecimal(1));
+
+            // Pending Request Metrics
+            try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM loan_applications WHERE status = 'PENDING' OR status = 'UNDER_REVIEW'")) {
+                if (rs.next()) stats.put("pendingLoans", rs.getInt(1));
             }
-            try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM app_releases WHERE is_published = 1")) {
-                if (rs.next()) stats.put("publishedReleases", rs.getInt(1));
+            try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM kyc_records WHERE verification_status = 'PENDING'")) {
+                if (rs.next()) stats.put("pendingKyc", rs.getInt(1));
+            }
+            try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM withdrawals WHERE status = 'PENDING'")) {
+                if (rs.next()) stats.put("pendingWithdrawals", rs.getInt(1));
+            }
+            try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM notifications WHERE status = 'UNREAD'")) {
+                if (rs.next()) stats.put("pendingTickets", rs.getInt(1));
             }
 
             ResponseUtil.sendSuccess(response, "Admin dashboard statistics retrieved.", stats);

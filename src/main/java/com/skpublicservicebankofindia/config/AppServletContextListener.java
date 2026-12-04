@@ -73,6 +73,12 @@ public class AppServletContextListener implements ServletContextListener {
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS account_applications (application_id BIGINT AUTO_INCREMENT PRIMARY KEY, customer_id BIGINT, type_id INT DEFAULT 1, status VARCHAR(20) DEFAULT 'APPROVED', applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
 
+            // Auto-provision primary savings account for any existing registered customer currently missing a bank account
+            stmt.executeUpdate("INSERT INTO bank_accounts (account_number, customer_id, type_id, branch_id, available_balance, ledger_balance, status) " +
+                               "SELECT CONCAT('1000', LPAD(c.customer_id, 6, '0')), c.customer_id, 1, 1, 50000.00, 50000.00, 'ACTIVE' " +
+                               "FROM customers c LEFT JOIN bank_accounts a ON c.customer_id = a.customer_id " +
+                               "WHERE a.account_id IS NULL;");
+
             System.out.println("SKPublicServiceBankOfIndia: Complete DDL database auto-initialization successful!");
 
             // Start 24/7 Self Keep-Alive Ping Engine to prevent Render 15-minute cold starts

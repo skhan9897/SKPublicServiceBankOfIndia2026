@@ -35,6 +35,21 @@ public interface ApiService {
     @POST("payments/verify/account")
     Call<ApiResponse<Map<String, Object>>> verifyBankAccount(@Header("Authorization") String token, @Body Map<String, String> body);
 
+    @POST("customer/withdrawals/request")
+    Call<ApiResponse<Map<String, Object>>> requestWithdrawal(@Header("Authorization") String token, @Body Map<String, Object> body);
+
+    @POST("customer/deposits/request")
+    Call<ApiResponse<Map<String, Object>>> requestDeposit(@Header("Authorization") String token, @Body Map<String, Object> body);
+
+    @POST("customer/loans/calculate-emi")
+    Call<ApiResponse<Map<String, Object>>> calculateEmi(@Header("Authorization") String token, @Body Map<String, Object> body);
+
+    @POST("customer/loans/apply")
+    Call<ApiResponse<Map<String, Object>>> applyLoan(@Header("Authorization") String token, @Body Map<String, Object> body);
+
+    @POST("customer/bills/pay")
+    Call<ApiResponse<Map<String, Object>>> payBill(@Header("Authorization") String token, @Body Map<String, Object> body);
+
     @GET("app/version-check")
     Call<ApiResponse<Map<String, Object>>> checkAppVersion(@retrofit2.http.Query("versionCode") int versionCode);
 }

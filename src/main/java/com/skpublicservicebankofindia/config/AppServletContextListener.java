@@ -1,5 +1,7 @@
 package com.skpublicservicebankofindia.config;
 
+import com.skpublicservicebankofindia.util.PasswordUtil;
+
 import javax.servlet.ServletContextEvent;
 import javax.servlet.ServletContextListener;
 import javax.servlet.annotation.WebListener;
@@ -30,13 +32,17 @@ public class AppServletContextListener implements ServletContextListener {
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS users (user_id BIGINT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(50) UNIQUE NOT NULL, email VARCHAR(100) UNIQUE NOT NULL, mobile VARCHAR(15) UNIQUE NOT NULL, password_hash VARCHAR(255) NOT NULL, user_type VARCHAR(20) DEFAULT 'CUSTOMER', is_active TINYINT(1) DEFAULT 1, is_frozen TINYINT(1) DEFAULT 0, two_factor_enabled TINYINT(1) DEFAULT 0, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
             
-            // Seed default users & BCrypt hashed password ($2a$10$Sajid... / Demo@123 / Sajid@9897)
+            // Seed default users & BCrypt hashed passwords
+            String hashAdmin = PasswordUtil.hashPassword("Admin@123");
+            String hashDemo = PasswordUtil.hashPassword("Demo@123");
+            String hashSajid = PasswordUtil.hashPassword("Sajid@9897");
+
             stmt.executeUpdate("INSERT INTO users (user_id, username, email, mobile, password_hash, user_type) VALUES " +
-                               "(1, 'admin', 'admin@skpublicservicebankofindia.com', '9999900000', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07Xd02DMxs. AQqye4a', 'ADMIN'), " +
-                               "(2, 'demo_customer', 'customer@skpublicservicebankofindia.com', '9876543210', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07Xd02DMxs. AQqye4a', 'CUSTOMER'), " +
-                               "(3, 'SKhan9897', 'msazidraza0786@gmail.com', '9897004767', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07Xd02DMxs. AQqye4a', 'CUSTOMER'), " +
-                               "(4, 'Khan@9897', 'khan9897@gmail.com', '9897004768', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07Xd02DMxs. AQqye4a', 'CUSTOMER') " +
-                               "ON DUPLICATE KEY UPDATE username=VALUES(username);");
+                               "(1, 'admin', 'admin@skpublicservicebankofindia.com', '9999900000', '" + hashAdmin + "', 'ADMIN'), " +
+                               "(2, 'demo_customer', 'customer@skpublicservicebankofindia.com', '9876543210', '" + hashDemo + "', 'CUSTOMER'), " +
+                               "(3, 'SKhan9897', 'msazidraza0786@gmail.com', '9897004767', '" + hashSajid + "', 'CUSTOMER'), " +
+                               "(4, 'Khan@9897', 'khan9897@gmail.com', '9897004768', '" + hashSajid + "', 'CUSTOMER') " +
+                               "ON DUPLICATE KEY UPDATE password_hash=VALUES(password_hash);");
             
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS user_roles (user_id BIGINT NOT NULL, role_id INT NOT NULL, PRIMARY KEY(user_id, role_id)) ENGINE=InnoDB;");
 

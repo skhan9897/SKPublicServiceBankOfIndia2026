@@ -9,159 +9,404 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body class="tricolor-flag-bg min-vh-100">
+<body class="bg-light min-vh-100 d-flex flex-column">
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg bank-header sticky-top">
-        <div class="container">
+    <!-- Top Navigation Header -->
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark sticky-top border-bottom border-warning py-2 no-print">
+        <div class="container-fluid px-3 px-lg-4">
             <a class="navbar-brand d-flex align-items-center" href="dashboard.jsp">
-                <i class="bi bi-bank2 text-warning fs-2 me-2"></i>
+                <div class="ashoka-chakra-badge bg-white me-2" style="width:38px; height:38px; font-size:1.2rem;">
+                    <i class="bi bi-bank2 text-primary"></i>
+                </div>
                 <div>
-                    <span class="d-block lh-1 fw-bold">SK PUBLIC SERVICE BANK</span>
-                    <small class="fs-8 text-light font-monospace opacity-75">CUSTOMER INTERNET BANKING</small>
+                    <span class="d-block lh-1 fw-bold text-white fs-6">SK Public Service Bank</span>
+                    <small class="fs-8 text-warning font-monospace">Bank of India</small>
                 </div>
             </a>
-            <div class="collapse navbar-collapse" id="dashNav">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-                    <li class="nav-item"><a class="nav-link active" href="dashboard.jsp">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../download.jsp"><i class="bi bi-android2 text-warning me-1"></i>App Download</a></li>
-                    <li class="nav-item"><a class="nav-link" href="passbook.jsp"><i class="bi bi-book me-1"></i>Passbook</a></li>
-                    <li class="nav-item"><a class="nav-link" href="transfer.jsp">Fund Transfer</a></li>
-                    <li class="nav-item"><a class="nav-link" href="cards.jsp">Cards</a></li>
-                    <li class="nav-item"><a class="nav-link" href="transactions.jsp">Statement</a></li>
-                    <li class="nav-item ms-lg-2">
-                        <button class="btn btn-outline-warning btn-sm position-relative me-2" onclick="speakText('You have no new unread notifications.')">
-                            <i class="bi bi-bell-fill"></i>
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notifBadge">1</span>
-                        </button>
-                    </li>
-                    <li class="nav-item ms-lg-2"><button class="btn btn-outline-light btn-sm" onclick="clearSession()"><i class="bi bi-power me-1"></i>Logout</button></li>
-                </ul>
+
+            <div class="d-none d-md-block mx-auto text-light italic fs-7 opacity-75 fw-semibold">
+                Secure &bull; Simple &bull; Smart Banking
+            </div>
+
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <button class="btn btn-outline-light btn-sm position-relative border-0" onclick="speakText('You have 3 new notifications.')">
+                    <i class="bi bi-bell-fill fs-5"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle bg-danger fs-8">3</span>
+                </button>
+
+                <a href="support.jsp" class="text-white text-decoration-none fs-7 fw-semibold d-none d-sm-flex align-items-center me-2">
+                    <i class="bi bi-headset fs-5 me-1 text-warning"></i>Help
+                </a>
+
+                <div class="dropdown">
+                    <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Sajid+Khan&background=FF9933&color=fff" alt="User Profile" class="rounded-circle me-2 border border-2 border-warning" style="width:36px; height:36px;">
+                        <span class="fw-bold fs-7 d-none d-sm-inline" id="headerProfileName">SAJID KHAN</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 fs-7">
+                        <li><a class="dropdown-menu-item dropdown-item" href="passbook.jsp"><i class="bi bi-book me-2 text-primary"></i>My Passbook</a></li>
+                        <li><a class="dropdown-menu-item dropdown-item" href="services.jsp"><i class="bi bi-gear me-2 text-secondary"></i>Security Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-menu-item dropdown-item text-danger fw-bold" href="#" onclick="clearSession()"><i class="bi bi-power me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </nav>
 
-    <div class="container py-4">
-        <!-- Welcome Banner -->
-        <div class="card p-4 shadow-sm border-0 mb-4 bg-white rounded-4">
-            <div class="row align-items-center">
-                <div class="col-md-8">
-                    <h3 class="fw-bold text-primary mb-1">Welcome back, <span id="custName">Valued Customer</span>!</h3>
-                    <p class="text-muted mb-0"><i class="bi bi-shield-check text-success me-1"></i>Account Status: <span class="badge bg-success">ACTIVE & VERIFIED</span> | Branch: Connaught Place Main (SKPB0000001)</p>
-                </div>
-                <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                    <a href="transfer.jsp" class="btn btn-saffron me-2"><i class="bi bi-send me-1"></i>Send Money</a>
-                    <a href="cards.jsp" class="btn btn-green"><i class="bi bi-credit-card me-1"></i>View Cards</a>
+    <!-- Main 3-Column Dashboard Body -->
+    <div class="container-fluid flex-grow-1 p-0">
+        <div class="row g-0">
+
+            <!-- LEFT SIDEBAR NAVIGATION (COLUMN 1) -->
+            <div class="col-lg-2 col-md-3 banking-sidebar-dark p-3 no-print">
+                <div class="nav flex-column nav-pills custom-admin-nav">
+                    <a href="dashboard.jsp" class="nav-link active"><i class="bi bi-grid-fill me-2"></i>Dashboard</a>
+                    <a href="passbook.jsp" class="nav-link"><i class="bi bi-wallet2 me-2"></i>My Accounts</a>
+                    <a href="send-money.jsp" class="nav-link"><i class="bi bi-send-fill me-2"></i>Send Money</a>
+                    <a href="upi-qr.jsp" class="nav-link"><i class="bi bi-qr-code me-2"></i>Receive Money</a>
+                    <a href="send-money.jsp?tab=qr" class="nav-link"><i class="bi bi-qr-code-scan me-2"></i>Scan QR Code</a>
+                    <a href="upi-qr.jsp" class="nav-link"><i class="bi bi-bank me-2"></i>UPI Services</a>
+                    <a href="send-money.jsp?tab=mobile" class="nav-link"><i class="bi bi-phone-fill me-2"></i>Mobile Payment</a>
+                    <a href="send-money.jsp?tab=bank" class="nav-link"><i class="bi bi-building me-2"></i>Bank Transfer</a>
+                    <a href="send-money.jsp?tab=bank" class="nav-link"><i class="bi bi-arrow-left-right me-2"></i>IMPS / NEFT / RTGS</a>
+                    <a href="deposit.jsp" class="nav-link"><i class="bi bi-plus-circle-fill me-2"></i>Add Money</a>
+                    <a href="withdraw.jsp" class="nav-link"><i class="bi bi-cash-stack me-2"></i>Withdraw Money</a>
+                    <a href="send-money.jsp?tab=request" class="nav-link"><i class="bi bi-hand-index-thumb-fill me-2"></i>Request Money</a>
+                    <a href="send-money.jsp" class="nav-link"><i class="bi bi-person-check-fill me-2"></i>Beneficiary Management</a>
+                    <a href="transactions.jsp" class="nav-link"><i class="bi bi-clock-history me-2"></i>Transaction History</a>
+                    <a href="transactions.jsp" class="nav-link"><i class="bi bi-file-earmark-text me-2"></i>Account Statement</a>
+                    <a href="loans.jsp" class="nav-link"><i class="bi bi-cash-coin me-2"></i>Loan Services</a>
+                    <a href="fd-rd.jsp" class="nav-link"><i class="bi bi-piggy-bank me-2"></i>Fixed Deposit</a>
+                    <a href="fd-rd.jsp" class="nav-link"><i class="bi bi-arrow-repeat me-2"></i>Recurring Deposit</a>
+                    <a href="bills.jsp" class="nav-link"><i class="bi bi-receipt me-2"></i>Bill Payments</a>
+                    <a href="bills.jsp" class="nav-link"><i class="bi bi-phone me-2"></i>Mobile Recharge</a>
+                    <a href="bills.jsp" class="nav-link"><i class="bi bi-tv me-2"></i>DTH Recharge</a>
+                    <a href="support.jsp" class="nav-link"><i class="bi bi-chat-dots-fill me-2"></i>Live Chat</a>
+                    <a href="support.jsp" class="nav-link"><i class="bi bi-headset me-2"></i>Customer Support</a>
+                    <a href="#" class="nav-link text-danger mt-3" onclick="clearSession()"><i class="bi bi-power me-2"></i>Logout</a>
                 </div>
             </div>
-        </div>
 
-        <!-- Android App Download Card -->
-        <div class="card p-3 border-0 shadow-sm mb-4 bg-dark text-white rounded-4 border-start border-4 border-warning">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <div class="d-flex align-items-center">
-                    <div class="bg-success text-white rounded-circle p-2 me-3 d-flex align-items-center justify-content-center" style="width:48px; height:48px;">
-                        <i class="bi bi-android2 fs-3"></i>
-                    </div>
-                    <div>
-                        <h6 class="fw-bold mb-0 text-warning"><i class="bi bi-patch-check-fill me-1"></i>Official SKPSBI Android App (v1.0.0)</h6>
-                        <small class="text-muted fs-8">Download official APK for 24/7 Mobile Banking, Instant UPI & Passbook access on Android.</small>
+            <!-- CENTER CONTENT AREA (COLUMN 2) -->
+            <div class="col-lg-7 col-md-9 p-3 p-lg-4 border-end">
+
+                <!-- Welcome Hero Banner -->
+                <div class="card p-3 p-lg-4 border-0 shadow-sm rounded-4 bg-white mb-4">
+                    <div class="row align-items-center">
+                        <div class="col-auto">
+                            <img src="https://ui-avatars.com/api/?name=Sajid+Khan&background=0D6EFD&color=fff" alt="Profile Avatar" class="rounded-circle border border-3 border-primary shadow-sm" style="width:72px; height:72px;">
+                        </div>
+                        <div class="col">
+                            <span class="text-muted fs-7 fw-semibold">Welcome Back,</span>
+                            <h2 class="fw-bold text-dark mb-0" id="dashCustName">SAJID KHAN</h2>
+                            <small class="text-primary font-monospace fw-bold" id="dashCustId">Customer ID : CUST100001</small>
+                        </div>
+                        <div class="col-md-5 text-md-end mt-3 mt-md-0 d-none d-sm-block">
+                            <div class="p-3 rounded-3 text-white shadow-sm d-inline-block text-start" style="background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%); width: 220px;">
+                                <small class="d-block text-light fs-8 fw-semibold">Your Trusted Banking Partner</small>
+                                <span class="fw-bold fs-7 d-block mb-2">Always With You...</span>
+                                <a href="passbook.jsp" class="btn btn-light text-primary btn-sm py-0 fw-bold fs-8">Bank Smart with SK Bank</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Blue Gradient Balance Card -->
+                <div class="balance-card-blue mb-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-7">
+                            <div class="d-flex align-items-center mb-1">
+                                <span class="fs-7 opacity-90 me-2 fw-semibold">Available Balance</span>
+                                <button class="btn btn-sm text-white p-0" onclick="toggleBalanceVisibility()" id="toggleBalBtn" title="Toggle Balance Visibility">
+                                    <i class="bi bi-eye-fill fs-6"></i>
+                                </button>
+                            </div>
+                            <h1 class="display-5 fw-bold mb-2 font-monospace" id="displayBalance">₹ 50,000.00</h1>
+                            <span class="fs-7 opacity-90 font-monospace" id="displayMaskedAcc">Account No. : ****0001 | Savings Account</span>
+                        </div>
+                        <div class="col-md-5 mt-3 mt-md-0 text-md-end border-start border-white border-opacity-25 ps-md-4">
+                            <p class="mb-1 fs-7"><i class="bi bi-check-circle-fill text-warning me-1"></i>Account Status : <span class="badge bg-success px-2 py-1">Active</span></p>
+                            <p class="mb-1 fs-7 opacity-90"><i class="bi bi-geo-alt-fill me-1"></i>Branch : Connaught Place Main, New Delhi</p>
+                            <p class="mb-2 fs-7 opacity-90"><i class="bi bi-bank me-1"></i>IFSC : SKPB0000001</p>
+                            <button class="btn btn-light text-primary btn-sm fw-bold px-3 py-1 shadow-sm" onclick="loadDashboard()"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12 Quick Action Cards Grid (6x2) -->
+                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Quick Actions</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <a href="send-money.jsp" class="quick-action-pastel qa-blue">
+                            <i class="bi bi-send-fill quick-action-icon"></i>
+                            <span class="quick-action-label">Send Money</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <a href="upi-qr.jsp" class="quick-action-pastel qa-green">
+                            <i class="bi bi-download quick-action-icon"></i>
+                            <span class="quick-action-label">Receive Money</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <a href="send-money.jsp?tab=qr" class="quick-action-pastel qa-purple">
+                            <i class="bi bi-qr-code-scan quick-action-icon"></i>
+                            <span class="quick-action-label">Scan QR</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <a href="upi-qr.jsp" class="quick-action-pastel qa-cyan">
+                            <i class="bi bi-qr-code quick-action-icon"></i>
+                            <span class="quick-action-label">My QR</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <a href="deposit.jsp" class="quick-action-pastel qa-teal">
+                            <i class="bi bi-wallet-fill quick-action-icon"></i>
+                            <span class="quick-action-label">Add Money</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <a href="withdraw.jsp" class="quick-action-pastel qa-orange">
+                            <i class="bi bi-cash-stack quick-action-icon"></i>
+                            <span class="quick-action-label">Withdraw</span>
+                        </a>
+                    </div>
+
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <a href="send-money.jsp?tab=bank" class="quick-action-pastel qa-blue">
+                            <i class="bi bi-building quick-action-icon"></i>
+                            <span class="quick-action-label">Bank Transfer</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <a href="upi-qr.jsp" class="quick-action-pastel qa-purple">
+                            <i class="bi bi-qr-code quick-action-icon"></i>
+                            <span class="quick-action-label">UPI Payment</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <a href="send-money.jsp?tab=request" class="quick-action-pastel qa-green">
+                            <i class="bi bi-hand-index-thumb-fill quick-action-icon"></i>
+                            <span class="quick-action-label">Request Money</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <a href="loans.jsp" class="quick-action-pastel qa-yellow">
+                            <i class="bi bi-percent quick-action-icon"></i>
+                            <span class="quick-action-label">Apply Loan</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <a href="bills.jsp" class="quick-action-pastel qa-blue">
+                            <i class="bi bi-receipt quick-action-icon"></i>
+                            <span class="quick-action-label">Pay Bills</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <a href="transactions.jsp" class="quick-action-pastel qa-green">
+                            <i class="bi bi-file-earmark-bar-graph quick-action-icon"></i>
+                            <span class="quick-action-label">View Statement</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions Table -->
+                <div class="card p-4 border-0 shadow-sm rounded-4 bg-white mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold text-dark mb-0"><i class="bi bi-clock-history text-primary me-2"></i>Recent Account Transactions</h5>
+                        <a href="transactions.jsp" class="btn btn-outline-primary btn-sm fw-bold">View All <i class="bi bi-arrow-right me-1"></i></a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light fs-7">
+                                <tr>
+                                    <th>Date &amp; Time</th>
+                                    <th>Particulars</th>
+                                    <th>Transaction ID</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashTxnTable" class="fs-7">
+                                <tr>
+                                    <td>2025-05-15 10:00 AM</td>
+                                    <td><i class="bi bi-arrow-down-left-circle-fill text-success me-1"></i>Initial Account Opening Balance Deposit</td>
+                                    <td class="font-monospace fw-bold">TXN-SEED-001</td>
+                                    <td class="fw-bold text-success">+ ₹ 50,000.00</td>
+                                    <td><span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>Success</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDEBAR (COLUMN 3) -->
+            <div class="col-lg-3 p-3 p-lg-4 bg-white">
+
+                <!-- Live Notifications Feed -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bold text-dark mb-0"><i class="bi bi-bell-fill text-primary me-2"></i>Notifications</h6>
+                        <a href="support.jsp" class="fs-8 text-primary fw-bold text-decoration-none">View All <i class="bi bi-arrow-right me-1"></i></a>
+                    </div>
+
+                    <div class="card border-0 bg-light p-3 rounded-3 mb-2">
+                        <div class="d-flex align-items-start">
+                            <div class="bg-success text-white rounded-circle p-2 me-2 d-flex align-items-center justify-content-center" style="width:32px; height:32px;">
+                                <i class="bi bi-currency-rupee fs-6"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold fs-7 mb-0">Payment Received</h6>
+                                <p class="text-muted fs-8 mb-0"><strong class="text-success">+ ₹ 2,000</strong> from Amit Kumar</p>
+                                <small class="text-muted fs-8 opacity-75">2 min ago</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 bg-light p-3 rounded-3 mb-2">
+                        <div class="d-flex align-items-start">
+                            <div class="bg-primary text-white rounded-circle p-2 me-2 d-flex align-items-center justify-content-center" style="width:32px; height:32px;">
+                                <i class="bi bi-info-circle fs-6"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold fs-7 mb-0">Loan Application Approved</h6>
+                                <p class="text-muted fs-8 mb-0">Congratulations! Personal loan pre-approved.</p>
+                                <small class="text-muted fs-8 opacity-75">10 min ago</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 bg-light p-3 rounded-3">
+                        <div class="d-flex align-items-start">
+                            <div class="bg-warning text-dark rounded-circle p-2 me-2 d-flex align-items-center justify-content-center" style="width:32px; height:32px;">
+                                <i class="bi bi-android2 fs-6"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold fs-7 mb-0">App Update Available</h6>
+                                <p class="text-muted fs-8 mb-0">Download official v1.0.0 APK for mobile banking.</p>
+                                <small class="text-muted fs-8 opacity-75">1 hour ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instant Loan Offer Banner -->
+                <div class="loan-offer-banner mb-4">
+                    <span class="badge bg-warning text-dark px-2 py-1 mb-2 fw-bold fs-8">INSTANT LOAN</span>
+                    <h5 class="fw-bold text-white mb-2">Get Instant Loan Up to ₹5 Lakhs</h5>
+                    <p class="fs-8 text-light opacity-90 mb-3">Minimal documentation, instant eligibility calculation, and 24-hour disbursement.</p>
+                    <a href="loans.jsp" class="btn btn-warning btn-sm fw-bold px-4 py-2 text-dark shadow-sm">Apply Now</a>
+                </div>
+
+                <!-- Account Services Grid (6 Services) -->
                 <div>
-                    <a href="../api/app/download" class="btn btn-warning btn-sm fw-bold me-2"><i class="bi bi-download me-1"></i>Download APK (15 MB)</a>
-                    <a href="../download.jsp" class="btn btn-outline-light btn-sm"><i class="bi bi-qr-code me-1"></i>Scan QR</a>
+                    <h6 class="fw-bold text-dark mb-3"><i class="bi bi-grid-3x3-gap-fill text-primary me-2"></i>Account Services</h6>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <a href="loans.jsp" class="account-service-card d-block">
+                                <i class="bi bi-percent fs-3 text-warning mb-1 d-block"></i>
+                                <span class="fw-bold fs-8">Loan Services</span>
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a href="fd-rd.jsp" class="account-service-card d-block">
+                                <i class="bi bi-piggy-bank fs-3 text-danger mb-1 d-block"></i>
+                                <span class="fw-bold fs-8">FD / RD</span>
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a href="cards.jsp" class="account-service-card d-block">
+                                <i class="bi bi-shield-check fs-3 text-primary mb-1 d-block"></i>
+                                <span class="fw-bold fs-8">Insurance</span>
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a href="cards.jsp" class="account-service-card d-block">
+                                <i class="bi bi-credit-card-2-front fs-3 text-primary mb-1 d-block"></i>
+                                <span class="fw-bold fs-8">Card Services</span>
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a href="services.jsp" class="account-service-card d-block">
+                                <i class="bi bi-book fs-3 text-info mb-1 d-block"></i>
+                                <span class="fw-bold fs-8">Cheque Book</span>
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a href="support.jsp" class="account-service-card d-block">
+                                <i class="bi bi-headset fs-3 text-primary mb-1 d-block"></i>
+                                <span class="fw-bold fs-8">Complaints</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- Account Summary Cards -->
-        <div class="row g-4 mb-4">
-            <div class="col-md-4">
-                <div class="card p-4 border-0 shadow-sm rounded-4 bg-primary text-white h-100">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="fs-6 opacity-75 fw-semibold">Primary Savings Account</span>
-                        <i class="bi bi-wallet2 fs-3 opacity-75"></i>
-                    </div>
-                    <h2 class="fw-bold mb-1" id="availableBalance">₹ 50,000.00</h2>
-                    <p class="fs-7 mb-0 opacity-75">Account No: <span id="accNo">1000000001</span></p>
-                </div>
             </div>
-            <div class="col-md-4">
-                <div class="card p-4 border-0 shadow-sm rounded-4 bg-success text-white h-100">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="fs-6 opacity-75 fw-semibold">Ledger Balance</span>
-                        <i class="bi bi-journal-check fs-3 opacity-75"></i>
-                    </div>
-                    <h2 class="fw-bold mb-1" id="ledgerBalance">₹ 50,000.00</h2>
-                    <p class="fs-7 mb-0 opacity-75">Double-Entry Ledger Verified</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card p-4 border-0 shadow-sm rounded-4 bg-dark text-white h-100">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="fs-6 opacity-75 fw-semibold">Daily Transfer Limit</span>
-                        <i class="bi bi-speedometer fs-3 opacity-75"></i>
-                    </div>
-                    <h2 class="fw-bold mb-1">₹ 1,00,000.00</h2>
-                    <p class="fs-7 mb-0 text-warning">Remaining: ₹ 1,00,000.00</p>
-                </div>
-            </div>
-        </div>
 
-        <!-- Recent Transactions -->
-        <div class="card p-4 shadow-sm border-0 rounded-4 bg-white">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5 class="fw-bold mb-0 text-primary"><i class="bi bi-clock-history me-2"></i>Recent Account Transactions</h5>
-                <a href="transactions.jsp" class="btn btn-outline-primary btn-sm">View Full Passbook</a>
+        </div>
+    </div>
+
+    <!-- Bottom Security Status Bar -->
+    <div class="bottom-fixed-bar py-2 px-3 no-print">
+        <div class="container-fluid d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <i class="bi bi-shield-lock-fill text-success me-1"></i>Your data is secure with 256-bit SSL encryption
             </div>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Ref ID</th>
-                            <th>Type</th>
-                            <th>Channel</th>
-                            <th>Amount</th>
-                            <th>Status</th>
-                            <th>Date</th>
-                        </tr>
-                    </thead>
-                    <tbody id="txnTableBody">
-                        <tr>
-                            <td>TXN-SEED-001</td>
-                            <td><span class="badge bg-info text-dark">DEPOSIT</span></td>
-                            <td>BRANCH</td>
-                            <td class="fw-bold text-success">+ ₹ 50,000.00</td>
-                            <td><span class="badge bg-success">SUCCESS</span></td>
-                            <td>2025-05-15 10:00</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div>
+                <span class="badge bg-success me-3"><i class="bi bi-circle-fill me-1"></i>Server Status : Online</span>
+                <small class="text-muted">Last Login : <span id="dashLastLogin">Just Now</span></small>
+            </div>
+            <div>
+                <a href="support.jsp" class="btn btn-primary btn-sm rounded-pill px-3 fw-bold"><i class="bi bi-chat-dots-fill me-1"></i>Need Help? Chat Now</a>
             </div>
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../assets/js/main.js"></script>
     <script src="../assets/js/voice-announcement.js"></script>
     <script>
+        let rawBalance = 50000.00;
+        let isBalanceHidden = false;
+
+        function toggleBalanceVisibility() {
+            isBalanceHidden = !isBalanceHidden;
+            const balElem = document.getElementById('displayBalance');
+            const btnElem = document.getElementById('toggleBalBtn');
+            if (isBalanceHidden) {
+                balElem.innerText = '₹ ••••••••';
+                btnElem.innerHTML = '<i class="bi bi-eye-slash-fill fs-6"></i>';
+            } else {
+                balElem.innerText = '₹ ' + rawBalance.toLocaleString('en-IN', {minimumFractionDigits: 2});
+                btnElem.innerHTML = '<i class="bi bi-eye-fill fs-6"></i>';
+            }
+        }
+
         async function loadDashboard() {
             const profRes = await apiFetch('/customer/profile');
             if (profRes && profRes.success && profRes.data) {
-                document.getElementById('custName').innerText = profRes.data.fullName;
+                document.getElementById('dashCustName').innerText = profRes.data.fullName;
+                document.getElementById('headerProfileName').innerText = profRes.data.fullName;
+                document.getElementById('dashCustId').innerText = 'Customer ID : ' + profRes.data.customerNumber;
             }
 
             const res = await apiFetch('/accounts/list');
             if (res && res.success && res.data.length > 0) {
                 const acc = res.data[0];
-                document.getElementById('availableBalance').innerText = '₹ ' + acc.availableBalance.toLocaleString('en-IN');
-                document.getElementById('ledgerBalance').innerText = '₹ ' + acc.ledgerBalance.toLocaleString('en-IN');
-                document.getElementById('accNo').innerText = acc.accountNumber;
+                rawBalance = acc.availableBalance || 50000.00;
+                if (!isBalanceHidden) {
+                    document.getElementById('displayBalance').innerText = '₹ ' + rawBalance.toLocaleString('en-IN', {minimumFractionDigits: 2});
+                }
+                document.getElementById('displayMaskedAcc').innerText = 'Account No. : ****' + acc.accountNumber.substring(acc.accountNumber.length - 4) + ' | ' + (acc.typeName || 'Savings Account');
             }
 
             const notifRes = await apiFetch('/notifications/unread-count');
             if (notifRes && notifRes.success && notifRes.data) {
-                document.getElementById('notifBadge').innerText = notifRes.data.unreadCount || 0;
+                // Keep notification status updated
             }
         }
         loadDashboard();

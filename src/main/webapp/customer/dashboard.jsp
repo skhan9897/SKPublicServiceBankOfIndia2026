@@ -146,6 +146,11 @@
     <script src="../assets/js/voice-announcement.js"></script>
     <script>
         async function loadDashboard() {
+            const profRes = await apiFetch('/customer/profile');
+            if (profRes && profRes.success && profRes.data) {
+                document.getElementById('custName').innerText = profRes.data.fullName;
+            }
+
             const res = await apiFetch('/accounts/list');
             if (res && res.success && res.data.length > 0) {
                 const acc = res.data[0];

@@ -145,6 +145,12 @@
     <script src="../assets/js/main.js"></script>
     <script>
         async function loadDigitalPassbook() {
+            const profRes = await apiFetch('/customer/profile');
+            if (profRes && profRes.success && profRes.data) {
+                document.getElementById('passHolderName').innerText = profRes.data.fullName;
+                document.getElementById('passCustId').innerText = profRes.data.customerNumber;
+            }
+
             const res = await apiFetch('/accounts/list');
             if (res && res.success && res.data.length > 0) {
                 const acc = res.data[0];

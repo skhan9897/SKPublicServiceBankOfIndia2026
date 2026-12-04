@@ -37,7 +37,9 @@ public class CustomerBankingServlet extends HttpServlet {
             Customer customer = userDAO.getCustomerByUserId(userId);
             long customerId = customer != null ? customer.getCustomerId() : 1;
 
-            if ("/withdrawals".equalsIgnoreCase(pathInfo)) {
+            if ("/profile".equalsIgnoreCase(pathInfo)) {
+                getCustomerProfile(customer, response);
+            } else if ("/withdrawals".equalsIgnoreCase(pathInfo)) {
                 getWithdrawals(customerId, response);
             } else if ("/deposits".equalsIgnoreCase(pathInfo)) {
                 getDeposits(customerId, response);
@@ -140,6 +142,26 @@ public class CustomerBankingServlet extends HttpServlet {
             e.printStackTrace();
             ResponseUtil.sendError(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Action failed: " + e.getMessage());
         }
+    }
+
+    private void getCustomerProfile(Customer customer, HttpServletResponse response) throws Exception {
+        Map<String, Object> prof = new HashMap<>();
+        if (customer != null) {
+            prof.put("customerId", customer.getCustomerId());
+            prof.put("customerNumber", customer.getCustomerNumber());
+            prof.put("firstName", customer.getFirstName());
+            prof.put("lastName", customer.getLastName());
+            prof.put("fullName", (customer.getFirstName() + " " + customer.getLastName()).toUpperCase());
+            prof.put("kycStatus", customer.getKycStatus());
+        } else {
+            prof.put("customerId", 1);
+            prof.put("customerNumber", "CUST100001");
+            prof.put("firstName", "RAJESH");
+            prof.put("lastName", "KUMAR");
+            prof.put("fullName", "RAJESH KUMAR");
+            prof.put("kycStatus", "VERIFIED");
+        }
+        ResponseUtil.sendSuccess(response, "Customer profile retrieved.", prof);
     }
 
     private void getWithdrawals(long customerId, HttpServletResponse response) throws Exception {

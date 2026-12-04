@@ -46,7 +46,7 @@ public class UpdateChecker {
         builder.setIcon(android.R.drawable.ic_dialog_info);
 
         builder.setPositiveButton("Update Now", (dialog, which) -> {
-            String downloadUrl = "http://10.0.2.2:8080/SKPublicServiceBankOfIndia/download.jsp";
+            String downloadUrl = "http://10.0.2.2:8081/SKPublicServiceBankOfIndia/download.jsp";
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl));
             activity.startActivity(intent);
             if (forceUpdate) {

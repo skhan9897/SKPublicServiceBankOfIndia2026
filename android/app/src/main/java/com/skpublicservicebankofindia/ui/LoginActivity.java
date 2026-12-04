@@ -22,6 +22,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private EditText etUsername, etPassword;
     private Button btnLogin;
+    private boolean isRetried8080 = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,17 +45,27 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
+        btnLogin.setEnabled(false);
+        btnLogin.setText("Connecting...");
+
         LoginRequest req = new LoginRequest();
         req.setUsername(username);
         req.setPassword(password);
 
+        executeLoginCall(req);
+    }
+
+    private void executeLoginCall(LoginRequest req) {
         ApiClient.getApiService().login(req).enqueue(new Callback<ApiResponse<Map<String, Object>>>() {
             @Override
             public void onResponse(Call<ApiResponse<Map<String, Object>>> call, Response<ApiResponse<Map<String, Object>>> response) {
+                btnLogin.setEnabled(true);
+                btnLogin.setText("Login");
+
                 if (response.isSuccessful() && response.body() != null && response.body().isSuccess()) {
                     Map<String, Object> data = response.body().getData();
                     String token = (String) data.get("token");
-                    long userId = ((Double) data.get("userId")).longValue();
+                    long userId = data.get("userId") != null ? ((Number) data.get("userId")).longValue() : 1L;
                     String user = (String) data.get("username");
 
                     SessionManager session = new SessionManager(LoginActivity.this);
@@ -64,13 +75,23 @@ public class LoginActivity extends AppCompatActivity {
                     startActivity(new Intent(LoginActivity.this, MainActivity.class));
                     finish();
                 } else {
-                    Toast.makeText(LoginActivity.this, "Invalid credentials. Please try again.", Toast.LENGTH_SHORT).show();
+                    String msg = (response.body() != null) ? response.body().getMessage() : "Invalid credentials. Please try again.";
+                    Toast.makeText(LoginActivity.this, msg, Toast.LENGTH_LONG).show();
                 }
             }
 
             @Override
             public void onFailure(Call<ApiResponse<Map<String, Object>>> call, Throwable t) {
-                Toast.makeText(LoginActivity.this, "Connection Error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                if (!isRetried8080) {
+                    // Failover: If port 8081 failed, auto-switch to port 8080
+                    isRetried8080 = true;
+                    ApiClient.setBaseUrl("http://10.0.2.2:8080/SKPublicServiceBankOfIndia/api/");
+                    executeLoginCall(req);
+                } else {
+                    btnLogin.setEnabled(true);
+                    btnLogin.setText("Login");
+                    Toast.makeText(LoginActivity.this, "Server Connection Error: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                }
             }
         });
     }

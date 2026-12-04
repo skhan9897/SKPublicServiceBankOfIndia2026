@@ -24,6 +24,7 @@
             <div class="collapse navbar-collapse" id="dashNav">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
                     <li class="nav-item"><a class="nav-link active" href="dashboard.jsp">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../download.jsp"><i class="bi bi-android2 text-warning me-1"></i>App Download</a></li>
                     <li class="nav-item"><a class="nav-link" href="passbook.jsp"><i class="bi bi-book me-1"></i>Passbook</a></li>
                     <li class="nav-item"><a class="nav-link" href="transfer.jsp">Fund Transfer</a></li>
                     <li class="nav-item"><a class="nav-link" href="cards.jsp">Cards</a></li>
@@ -45,6 +46,25 @@
                 <div class="col-md-4 text-md-end mt-3 mt-md-0">
                     <a href="transfer.jsp" class="btn btn-saffron me-2"><i class="bi bi-send me-1"></i>Send Money</a>
                     <a href="cards.jsp" class="btn btn-green"><i class="bi bi-credit-card me-1"></i>View Cards</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Android App Download Card -->
+        <div class="card p-3 border-0 shadow-sm mb-4 bg-dark text-white rounded-4 border-start border-4 border-warning">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="d-flex align-items-center">
+                    <div class="bg-success text-white rounded-circle p-2 me-3 d-flex align-items-center justify-content-center" style="width:48px; height:48px;">
+                        <i class="bi bi-android2 fs-3"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-0 text-warning"><i class="bi bi-patch-check-fill me-1"></i>Official SKPSBI Android App (v1.0.0)</h6>
+                        <small class="text-muted fs-8">Download official APK for 24/7 Mobile Banking, Instant UPI & Passbook access on Android.</small>
+                    </div>
+                </div>
+                <div>
+                    <a href="../api/app/download" class="btn btn-warning btn-sm fw-bold me-2"><i class="bi bi-download me-1"></i>Download APK (15 MB)</a>
+                    <a href="../download.jsp" class="btn btn-outline-light btn-sm"><i class="bi bi-qr-code me-1"></i>Scan QR</a>
                 </div>
             </div>
         </div>

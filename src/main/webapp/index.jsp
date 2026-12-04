@@ -41,6 +41,7 @@
             <div class="collapse navbar-collapse" id="navbarMain">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
                     <li class="nav-item"><a class="nav-link active" href="index.jsp">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="download.jsp"><i class="bi bi-android2 text-success me-1"></i>Android App</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.jsp">About Us</a></li>
                     <li class="nav-item"><a class="nav-link" href="services.jsp">Banking Services</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.jsp">Contact Us</a></li>
@@ -78,6 +79,30 @@
                             </div>
                             <button type="submit" class="btn btn-green btn-lg w-100 py-2"><i class="bi bi-lock-fill me-1"></i>Secure Login</button>
                         </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFICIAL MOBILE APP DOWNLOAD BANNER -->
+    <section class="py-4 bg-dark text-white border-top border-bottom border-warning">
+        <div class="container">
+            <div class="card bg-gradient p-4 border-0 rounded-4 shadow-lg text-white" style="background: linear-gradient(135deg, #000080 0%, #138808 100%);">
+                <div class="row align-items-center">
+                    <div class="col-lg-2 text-center mb-3 mb-lg-0">
+                        <div class="bg-white text-success rounded-circle d-inline-flex align-items-center justify-content-center shadow" style="width:90px; height:90px;">
+                            <i class="bi bi-android2 fs-1"></i>
+                        </div>
+                    </div>
+                    <div class="col-lg-7 text-center text-lg-start mb-3 mb-lg-0">
+                        <span class="badge bg-warning text-dark px-3 py-1 mb-2 fw-bold"><i class="bi bi-patch-check-fill me-1"></i>OFFICIAL ANDROID APP (v1.0.0)</span>
+                        <h3 class="fw-bold mb-1">Download SK Public Service Bank Mobile App</h3>
+                        <p class="mb-0 fs-7 opacity-90">Experience 24/7 Mobile Banking, Instant UPI Money Transfers, Passbook Access, and Virtual Debit Cards right on your Android phone.</p>
+                    </div>
+                    <div class="col-lg-3 text-center text-lg-end">
+                        <a href="api/app/download" class="btn btn-warning btn-lg fw-bold px-4 py-3 shadow mb-2 w-100"><i class="bi bi-download me-2"></i>Download APK (15 MB)</a>
+                        <a href="download.jsp" class="btn btn-outline-light btn-sm w-100"><i class="bi bi-qr-code-scan me-1"></i>Scan QR / Download Page</a>
                     </div>
                 </div>
             </div>

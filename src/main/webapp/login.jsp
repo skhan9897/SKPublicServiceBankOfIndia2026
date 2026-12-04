@@ -41,7 +41,8 @@
 
                     <hr class="my-4">
                     <div class="text-center">
-                        <p class="mb-0">New to SK Public Service Bank? <a href="register.jsp" class="fw-bold text-success text-decoration-none">Open an Account</a></p>
+                        <p class="mb-2">New to SK Public Service Bank? <a href="register.jsp" class="fw-bold text-success text-decoration-none">Open an Account</a></p>
+                        <a href="download.jsp" class="btn btn-outline-dark btn-sm rounded-pill"><i class="bi bi-android2 text-success me-1"></i>Download Official Android App (APK)</a>
                     </div>
                 </div>
             </div>

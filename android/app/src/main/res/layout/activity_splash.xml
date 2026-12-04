@@ -32,11 +32,20 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="GOVERNMENT RECOGNIZED DIGITAL BANK"
-            android:textColor="@color/india_green_dark"
-            android:textSize="11sp"
+            android:text="🇮🇳 APNE INDIA KI BANK 🇮🇳"
+            android:textColor="@color/saffron"
+            android:textSize="16sp"
             android:textStyle="bold"
-            android:layout_marginTop="6dp" />
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Developed by Sajid Khan"
+            android:textColor="@color/india_green_dark"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp" />
 
         <ProgressBar
             android:layout_width="wrap_content"

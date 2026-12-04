@@ -15,8 +15,9 @@
         <div class="ashoka-chakra-badge mx-auto mb-3">
             <i class="bi bi-bank2 fs-2"></i>
         </div>
-        <h2 class="fw-bold tricolor-gradient-text mb-2">SK PUBLIC SERVICE BANK</h2>
-        <p class="text-dark fw-semibold mb-4">GOVERNMENT RECOGNIZED DIGITAL BANKING</p>
+        <h2 class="fw-bold tricolor-gradient-text mb-1">SK PUBLIC SERVICE BANK</h2>
+        <h5 class="fw-bold text-warning mb-2">🇮🇳 APNE INDIA KI BANK 🇮🇳</h5>
+        <p class="text-success fw-bold mb-4">Developed by Sajid Khan</p>
 
         <div class="progress mb-3" style="height: 8px;">
             <div id="splashProgress" class="progress-bar bg-success progress-bar-striped progress-bar-animated" style="width: 0%;"></div>

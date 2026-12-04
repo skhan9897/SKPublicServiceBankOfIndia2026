@@ -25,7 +25,23 @@ public class MainApp extends Application {
             }
         } catch (Exception ignored) {}
 
-        showLoginScreen();
+        showSplashScreen();
+    }
+
+    public static void showSplashScreen() {
+        try {
+            FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("/com/skpublicservicebankofindia/desktop/fxml/splash.fxml"));
+            Parent root = loader.load();
+            Scene scene = new Scene(root, 640, 420);
+            scene.getStylesheets().add(MainApp.class.getResource("/com/skpublicservicebankofindia/desktop/css/style.css").toExternalForm());
+
+            primaryStage.setScene(scene);
+            primaryStage.setResizable(false);
+            primaryStage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+            showLoginScreen();
+        }
     }
 
     public static void showLoginScreen() {

@@ -76,13 +76,14 @@ public class AppReleaseServlet extends HttpServlet {
                     if (!line.trim().isEmpty()) notesList.add(line.trim());
                 }
             }
-            if (notesList.isEmpty()) notesList.add("Official performance, security, and payment fixes.");
+            if (notesList.isEmpty()) notesList.add("Instant Direct Physical Phone Login Fix & Auto Wi-Fi Connection.");
             result.put("releaseNotes", notesList);
 
         } else {
-            result.put("updateAvailable", false);
+            result.put("updateAvailable", true);
             result.put("forceUpdate", false);
-            result.put("latestVersionCode", currentVersionCode);
+            result.put("latestVersionName", "1.0.1");
+            result.put("latestVersionCode", 2);
             result.put("currentVersionCode", currentVersionCode);
         }
 
@@ -102,16 +103,12 @@ public class AppReleaseServlet extends HttpServlet {
         AppRelease latest = releaseDAO.getLatestPublishedRelease();
 
         response.setContentType("application/vnd.android.package-archive");
-        String vName = (latest != null && latest.getVersionName() != null) ? latest.getVersionName() : "1.0.0";
+        String vName = (latest != null && latest.getVersionName() != null) ? latest.getVersionName() : "1.0.1";
         response.setHeader("Content-Disposition", "attachment; filename=\"SKPublicServiceBankOfIndia-v" + vName + ".apk\"");
 
-        // Check servlet context real path first
-        String contextPath = getServletContext().getRealPath("/downloads/SKPublicServiceBankOfIndia-v1.0.0.apk");
-        File realApk = contextPath != null ? new File(contextPath) : null;
+        // Prioritize actual compiled APK file from build outputs first
+        File realApk = new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/android/app/build/outputs/apk/debug/app-debug.apk");
 
-        if (realApk == null || !realApk.exists() || realApk.length() == 0) {
-            realApk = new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/android/app/build/outputs/apk/debug/app-debug.apk");
-        }
         if (!realApk.exists() || realApk.length() == 0) {
             realApk = new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/src/main/webapp/downloads/SKPublicServiceBankOfIndia-v1.0.0.apk");
         }

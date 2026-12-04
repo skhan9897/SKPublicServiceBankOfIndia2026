@@ -53,32 +53,17 @@
     </nav>
 
     <!-- Hero Banner -->
-    <section class="hero-banner text-center text-lg-start">
+    <section class="hero-banner text-center py-5">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-7">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
                     <span class="badge bg-warning text-dark px-3 py-2 mb-3 fw-bold"><i class="bi bi-shield-check me-1"></i>100% SECURE DIGITAL BANKING</span>
-                    <h1 class="hero-title mb-3">Empowering India with Seamless Digital Banking</h1>
-                    <p class="lead mb-4 opacity-90">Experience instantaneous money transfers, high-yield fixed deposits, instant virtual debit cards, and automated loans with 24/7 double-entry ledger security.</p>
-                    <div class="d-flex flex-column flex-sm-row gap-3">
-                        <a href="register.jsp" class="btn btn-saffron btn-lg px-4 py-3"><i class="bi bi-lightning-charge me-2"></i>Open Digital Savings Account</a>
-                        <a href="login.jsp" class="btn btn-outline-light btn-lg px-4 py-3"><i class="bi bi-speedometer2 me-2"></i>Customer Login</a>
-                    </div>
-                </div>
-                <div class="col-lg-5 mt-5 mt-lg-0 text-center">
-                    <div class="card p-4 shadow-lg border-0 text-dark bg-white rounded-4">
-                        <h4 class="fw-bold mb-3 text-primary"><i class="bi bi-shield-lock me-2"></i>Quick Login</h4>
-                        <form id="quickLoginForm" onsubmit="event.preventDefault(); window.location.href='login.jsp';">
-                            <div class="mb-3 text-start">
-                                <label class="form-label fw-semibold">Customer ID / Username</label>
-                                <input type="text" class="form-control form-control-lg" placeholder="Enter Username" required>
-                            </div>
-                            <div class="mb-3 text-start">
-                                <label class="form-label fw-semibold">Password</label>
-                                <input type="password" class="form-control form-control-lg" placeholder="Enter Password" required>
-                            </div>
-                            <button type="submit" class="btn btn-green btn-lg w-100 py-2"><i class="bi bi-lock-fill me-1"></i>Secure Login</button>
-                        </form>
+                    <h1 class="hero-title mb-3 fs-1 fw-extrabold text-white">Empowering India with Seamless Digital Banking</h1>
+                    <p class="lead mb-4 opacity-90 text-white" style="max-width: 800px; margin: 0 auto;">Experience instantaneous money transfers, high-yield fixed deposits, instant virtual debit cards, and automated loans with 24/7 double-entry ledger security.</p>
+                    <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mt-4">
+                        <a href="register.jsp" class="btn btn-saffron btn-lg px-4 py-3 fw-bold"><i class="bi bi-lightning-charge me-2"></i>Open Digital Savings Account</a>
+                        <a href="login.jsp" class="btn btn-outline-light btn-lg px-4 py-3 fw-bold"><i class="bi bi-box-arrow-in-right me-2"></i>Internet Banking Login</a>
+                        <a href="api/app/download" class="btn btn-green btn-lg px-4 py-3 fw-bold"><i class="bi bi-download me-2"></i>Download Android App</a>
                     </div>
                 </div>
             </div>

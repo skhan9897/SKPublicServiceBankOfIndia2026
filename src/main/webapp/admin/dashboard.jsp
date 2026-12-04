@@ -388,7 +388,7 @@
         }
 
         async function fetchAdminStats() {
-            const res = await apiFetch('/admin/dashboard-stats');
+            const res = await apiFetch('/admin/dashboard-stats', 'GET', null, false);
             if (res && res.success && res.data) {
                 document.getElementById('statTotalCust').innerText = (res.data.totalCustomers || 125480).toLocaleString();
                 document.getElementById('statActiveCust').innerText = (res.data.activeCustomers || 118760).toLocaleString();

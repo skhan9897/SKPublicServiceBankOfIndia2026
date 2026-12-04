@@ -162,15 +162,15 @@
                         </a>
                     </div>
                     <div class="col-6 col-sm-4 col-md-3 col-lg-2">
-                        <a href="deposit.jsp" class="quick-action-pastel qa-teal">
-                            <i class="bi bi-wallet-fill quick-action-icon"></i>
-                            <span class="quick-action-label">Add Money</span>
+                        <a href="passbook.jsp" class="quick-action-pastel qa-teal">
+                            <i class="bi bi-book-fill quick-action-icon"></i>
+                            <span class="quick-action-label">My Passbook</span>
                         </a>
                     </div>
                     <div class="col-6 col-sm-4 col-md-3 col-lg-2">
-                        <a href="withdraw.jsp" class="quick-action-pastel qa-orange">
-                            <i class="bi bi-cash-stack quick-action-icon"></i>
-                            <span class="quick-action-label">Withdraw</span>
+                        <a href="cards.jsp" class="quick-action-pastel qa-orange">
+                            <i class="bi bi-credit-card-2-front-fill quick-action-icon"></i>
+                            <span class="quick-action-label">My Cards</span>
                         </a>
                     </div>
 

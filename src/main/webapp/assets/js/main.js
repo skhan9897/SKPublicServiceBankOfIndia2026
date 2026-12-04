@@ -49,8 +49,10 @@ function hideLoader() {
     }
 }
 
-async function apiFetch(endpoint, method = 'GET', body = null) {
-    showLoader();
+async function apiFetch(endpoint, method = 'GET', body = null, showLoadingOverlay = true) {
+    if (showLoadingOverlay) {
+        showLoader();
+    }
     const headers = {
         'Content-Type': 'application/json'
     };
@@ -76,7 +78,9 @@ async function apiFetch(endpoint, method = 'GET', body = null) {
             data = await response.json();
         } catch (ignored) {}
 
-        hideLoader();
+        if (showLoadingOverlay) {
+            hideLoader();
+        }
         if (data) {
             return data;
         }

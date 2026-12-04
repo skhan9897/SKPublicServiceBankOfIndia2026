@@ -3,8 +3,14 @@ package com.skpublicservicebankofindia.config;
 import javax.servlet.ServletContextEvent;
 import javax.servlet.ServletContextListener;
 import javax.servlet.annotation.WebListener;
+
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.sql.Connection;
 import java.sql.Statement;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 @WebListener
 public class AppServletContextListener implements ServletContextListener {
@@ -69,13 +75,46 @@ public class AppServletContextListener implements ServletContextListener {
 
             System.out.println("SKPublicServiceBankOfIndia: Complete DDL database auto-initialization successful!");
 
+            // Start 24/7 Self Keep-Alive Ping Engine to prevent Render 15-minute cold starts
+            startSelfKeepAlivePing();
+
         } catch (Exception e) {
             System.err.println("SKPublicServiceBankOfIndia Startup Warning: " + e.getMessage());
         }
     }
 
+    private static ScheduledExecutorService keepAliveScheduler;
+
+    private void startSelfKeepAlivePing() {
+        try {
+            keepAliveScheduler = Executors.newSingleThreadScheduledExecutor();
+            keepAliveScheduler.scheduleAtFixedRate(() -> {
+                try {
+                    String targetUrl = System.getenv("RENDER_EXTERNAL_URL");
+                    if (targetUrl == null || targetUrl.trim().isEmpty()) {
+                        targetUrl = "https://skpublicservicebankofindia2026.onrender.com";
+                    }
+                    URL url = new URL(targetUrl + "/api/system/health");
+                    HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                    conn.setRequestMethod("GET");
+                    conn.setConnectTimeout(5000);
+                    conn.setReadTimeout(5000);
+                    int code = conn.getResponseCode();
+                    System.out.println("SKPSBI 24/7 Keep-Alive Self-Ping: HTTP " + code);
+                    conn.disconnect();
+                } catch (Exception ignored) {}
+            }, 30, 240, TimeUnit.SECONDS);
+            System.out.println("SKPSBI 24/7 Self Keep-Alive Engine Started (Pings every 4 mins).");
+        } catch (Exception e) {
+            System.err.println("Keep-Alive Init Warning: " + e.getMessage());
+        }
+    }
+
     @Override
     public void contextDestroyed(ServletContextEvent sce) {
+        if (keepAliveScheduler != null && !keepAliveScheduler.isShutdown()) {
+            keepAliveScheduler.shutdownNow();
+        }
         DBConfig.closeDataSource();
     }
 }

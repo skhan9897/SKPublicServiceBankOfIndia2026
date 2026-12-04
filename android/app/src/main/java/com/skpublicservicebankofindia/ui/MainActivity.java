@@ -62,6 +62,12 @@ public class MainActivity extends AppCompatActivity {
             });
         }
 
+        // Instant Render from Local Cache
+        SessionManager session = new SessionManager(this);
+        if (tvBalance != null) tvBalance.setText(session.getCachedBalance());
+        if (tvAccNo != null) tvAccNo.setText(session.getCachedAccountNo());
+        if (tvCustId != null) tvCustId.setText(session.getCachedCustomerId());
+
         loadAccountSummary();
     }
 
@@ -86,17 +92,21 @@ public class MainActivity extends AppCompatActivity {
             public void onResponse(Call<ApiResponse<List<Account>>> call, Response<ApiResponse<List<Account>>> response) {
                 if (response.isSuccessful() && response.body() != null && response.body().isSuccess() && !response.body().getData().isEmpty()) {
                     Account acc = response.body().getData().get(0);
-                    tvBalance.setText("₹ " + acc.getAvailableBalance());
-                    tvAccNo.setText("Account •••• " + acc.getAccountNumber().substring(acc.getAccountNumber().length() - 4));
-                    if (tvCustId != null) tvCustId.setText("Customer ID: CUST" + acc.getCustomerId());
+                    String balStr = "₹ " + String.format("%,.2f", acc.getAvailableBalance());
+                    String accStr = "Account •••• " + (acc.getAccountNumber().length() > 4 ? acc.getAccountNumber().substring(acc.getAccountNumber().length() - 4) : acc.getAccountNumber());
+                    String custStr = "Customer ID: CUST" + acc.getCustomerId();
+
+                    tvBalance.setText(balStr);
+                    tvAccNo.setText(accStr);
+                    if (tvCustId != null) tvCustId.setText(custStr);
+
+                    session.saveAccountSummary(balStr, accStr, custStr);
                 }
             }
 
             @Override
             public void onFailure(Call<ApiResponse<List<Account>>> call, Throwable t) {
-                tvBalance.setText("₹ 50,000.00");
-                tvAccNo.setText("Account •••• 0001");
-                if (tvCustId != null) tvCustId.setText("Customer ID: CUST100001");
+                // Keep displaying instant cached data
             }
         });
     }

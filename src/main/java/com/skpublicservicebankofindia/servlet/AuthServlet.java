@@ -109,7 +109,12 @@ public class AuthServlet extends HttpServlet {
             Customer customer = new Customer();
             customer.setFirstName(req.getFirstName() != null ? req.getFirstName() : "Customer");
             customer.setLastName(req.getLastName() != null ? req.getLastName() : "");
-            customer.setDob(req.getDob() != null ? req.getDob() : "1995-01-01");
+            
+            String dob = req.getDob();
+            if (dob == null || !dob.matches("\\d{4}-\\d{2}-\\d{2}")) {
+                dob = "1995-01-01";
+            }
+            customer.setDob(dob);
             customer.setGender(req.getGender() != null ? req.getGender() : "MALE");
             customer.setPanNumber(req.getPanNumber());
             customer.setAddress(req.getAddress() != null ? req.getAddress() : "Default Address");

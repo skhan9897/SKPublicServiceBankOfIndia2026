@@ -72,18 +72,26 @@ async function apiFetch(endpoint, method = 'GET', body = null) {
 
     try {
         const response = await fetch(API_BASE + endpoint, config);
-        const data = await response.json();
+        let data = null;
+        try {
+            data = await response.json();
+        } catch (ignored) {}
 
         hideLoader();
+        if (data) {
+            return data;
+        }
+
         if (response.status === 401) {
             clearSession();
             return null;
         }
-        return data;
+
+        return { success: false, message: 'Server response error (' + response.status + '). Please try again.' };
     } catch (err) {
         hideLoader();
         console.error('API Request Error:', err);
-        return { success: false, message: 'Network error or server unreachable.' };
+        return { success: false, message: 'Network connection issue or server starting. Please retry.' };
     }
 }
 

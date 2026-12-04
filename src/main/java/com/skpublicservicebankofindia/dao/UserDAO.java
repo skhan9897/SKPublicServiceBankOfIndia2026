@@ -75,9 +75,47 @@ public class UserDAO {
                         custStmt.setString(11, customer.getPincode());
                         custStmt.executeUpdate();
                         
+                        long custId = 0;
                         try (ResultSet custRs = custStmt.getGeneratedKeys()) {
                             if (custRs.next()) {
-                                customer.setCustomerId(custRs.getLong(1));
+                                custId = custRs.getLong(1);
+                                customer.setCustomerId(custId);
+                            }
+                        }
+
+                        // Auto-provision primary savings account
+                        String accNo = "1000" + String.format("%06d", userId);
+                        String accSql = "INSERT INTO bank_accounts (account_number, customer_id, type_id, branch_id, available_balance, ledger_balance, status) VALUES (?, ?, 1, 1, 1000.00, 1000.00, 'ACTIVE')";
+                        long accId = 0;
+                        try (PreparedStatement accStmt = conn.prepareStatement(accSql, Statement.RETURN_GENERATED_KEYS)) {
+                            accStmt.setString(1, accNo);
+                            accStmt.setLong(2, custId);
+                            accStmt.executeUpdate();
+                            try (ResultSet accRs = accStmt.getGeneratedKeys()) {
+                                if (accRs.next()) accId = accRs.getLong(1);
+                            }
+                        }
+
+                        // Auto-provision mobile mapping & UPI VPA
+                        if (user.getMobile() != null && accId > 0) {
+                            String mobSql = "INSERT INTO customer_mobile_mappings (normalized_mobile, customer_id, account_id) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE account_id=VALUES(account_id)";
+                            try (PreparedStatement mobStmt = conn.prepareStatement(mobSql)) {
+                                String normMob = user.getMobile().replaceAll("[^0-9]", "");
+                                if (normMob.length() > 10) normMob = normMob.substring(normMob.length() - 10);
+                                mobStmt.setString(1, normMob);
+                                mobStmt.setLong(2, custId);
+                                mobStmt.setLong(3, accId);
+                                mobStmt.executeUpdate();
+                            }
+                        }
+
+                        if (user.getUsername() != null && accId > 0) {
+                            String upiSql = "INSERT INTO upi_id_mappings (upi_id, customer_id, account_id, is_primary) VALUES (?, ?, ?, 1) ON DUPLICATE KEY UPDATE account_id=VALUES(account_id)";
+                            try (PreparedStatement upiStmt = conn.prepareStatement(upiSql)) {
+                                upiStmt.setString(1, user.getUsername().toLowerCase() + "@skpsbi");
+                                upiStmt.setLong(2, custId);
+                                upiStmt.setLong(3, accId);
+                                upiStmt.executeUpdate();
                             }
                         }
                     }

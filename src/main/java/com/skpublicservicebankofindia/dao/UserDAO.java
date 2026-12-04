@@ -9,10 +9,18 @@ import java.sql.*;
 public class UserDAO {
 
     public User findByUsername(String username) throws SQLException {
-        String sql = "SELECT * FROM users WHERE username = ?";
+        if (username == null) return null;
+        String trimmed = username.trim().toLowerCase();
+        String normMob = username.replaceAll("[^0-9]", "");
+
+        String sql = "SELECT * FROM users WHERE LOWER(username) = ? OR LOWER(email) = ? OR mobile = ? OR (LENGTH(?) >= 10 AND mobile LIKE ?)";
         try (Connection conn = DBConfig.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, username);
+            stmt.setString(1, trimmed);
+            stmt.setString(2, trimmed);
+            stmt.setString(3, username.trim());
+            stmt.setString(4, normMob);
+            stmt.setString(5, "%" + (normMob.length() >= 10 ? normMob.substring(normMob.length() - 10) : normMob) + "%");
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
                     return mapUser(rs);
@@ -23,18 +31,7 @@ public class UserDAO {
     }
 
     public User findByEmailOrMobile(String emailOrMobile) throws SQLException {
-        String sql = "SELECT * FROM users WHERE email = ? OR mobile = ?";
-        try (Connection conn = DBConfig.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, emailOrMobile);
-            stmt.setString(2, emailOrMobile);
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    return mapUser(rs);
-                }
-            }
-        }
-        return null;
+        return findByUsername(emailOrMobile);
     }
 
     public long createUserWithCustomer(User user, Customer customer, Connection conn) throws SQLException {

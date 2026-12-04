@@ -237,8 +237,8 @@
             });
 
             if (res && res.success) {
-                alert('Payment Executed Successfully! Ref ID: ' + res.data.transactionRef);
-                window.location.href = 'dashboard.jsp';
+                alert('Payment Executed Successfully! Generating Digital Receipt...');
+                window.location.href = 'receipt.jsp?ref=' + encodeURIComponent(res.data.transactionRef);
             } else {
                 alert('Payment failed: ' + (res ? res.message : 'Unknown error'));
             }

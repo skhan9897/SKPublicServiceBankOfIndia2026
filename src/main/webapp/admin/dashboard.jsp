@@ -74,105 +74,124 @@
                 <!-- 8 Primary Metric Cards (4x2 Grid) -->
                 <div class="row g-3 mb-4">
                     <div class="col-xl-3 col-md-6">
-                        <div class="card p-3 border-0 shadow-sm bg-primary text-white rounded-4 h-100">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <span class="fs-8 opacity-75 fw-semibold d-block">Total Customers</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statTotalCust">0</h2>
+                        <a href="customers.jsp" class="text-decoration-none d-block h-100">
+                            <div class="card p-3 border-0 shadow-sm bg-primary text-white rounded-4 h-100 hover-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="fs-8 opacity-75 fw-semibold d-block">Total Customers</span>
+                                        <h2 class="fw-bold mb-0 mt-1" id="statTotalCust">0</h2>
+                                    </div>
+                                    <i class="bi bi-people-fill fs-1 opacity-50"></i>
                                 </div>
-                                <i class="bi bi-people-fill fs-1 opacity-50"></i>
+                                <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-shield-check me-1"></i>Click to Manage Customers <i class="bi bi-arrow-right ms-1"></i></small>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-shield-check me-1"></i>Live Database Verified</small>
-                        </div>
+                        </a>
                     </div>
 
                     <div class="col-xl-3 col-md-6">
-                        <div class="card p-3 border-0 shadow-sm bg-success text-white rounded-4 h-100">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <span class="fs-8 opacity-75 fw-semibold d-block">Active Customers</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statActiveCust">0</h2>
+                        <a href="customers.jsp" class="text-decoration-none d-block h-100">
+                            <div class="card p-3 border-0 shadow-sm bg-success text-white rounded-4 h-100 hover-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="fs-8 opacity-75 fw-semibold d-block">Active Customers</span>
+                                        <h2 class="fw-bold mb-0 mt-1" id="statActiveCust">0</h2>
+                                    </div>
+                                    <i class="bi bi-check-circle-fill fs-1 opacity-50"></i>
                                 </div>
-                                <i class="bi bi-check-circle-fill fs-1 opacity-50"></i>
+                                <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-check2-all me-1"></i>View Active Registry <i class="bi bi-arrow-right ms-1"></i></small>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-check2-all me-1"></i>Active &amp; Verified</small>
-                        </div>
+                        </a>
                     </div>
 
                     <div class="col-xl-3 col-md-6">
-                        <div class="card p-3 border-0 shadow-sm bg-danger text-white rounded-4 h-100">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <span class="fs-8 opacity-75 fw-semibold d-block">Blocked Customers</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statBlockedCust">0</h2>
+                        <a href="customers.jsp" class="text-decoration-none d-block h-100">
+                            <div class="card p-3 border-0 shadow-sm bg-danger text-white rounded-4 h-100 hover-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="fs-8 opacity-75 fw-semibold d-block">Blocked Customers</span>
+                                        <h2 class="fw-bold mb-0 mt-1" id="statBlockedCust">0</h2>
+                                    </div>
+                                    <i class="bi bi-slash-circle-fill fs-1 opacity-50"></i>
                                 </div>
-                                <i class="bi bi-slash-circle-fill fs-1 opacity-50"></i>
+                                <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-lock-fill me-1"></i>Manage Restrictions <i class="bi bi-arrow-right ms-1"></i></small>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-lock-fill me-1"></i>Risk Restricted</small>
-                        </div>
+                        </a>
                     </div>
 
                     <div class="col-xl-3 col-md-6">
-                        <div class="card p-3 border-0 shadow-sm text-white rounded-4 h-100" style="background-color: #8B5CF6;">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <span class="fs-8 opacity-75 fw-semibold d-block">Total Accounts</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statTotalAcc">0</h2>
+                        <a href="accounts.jsp" class="text-decoration-none d-block h-100">
+                            <div class="card p-3 border-0 shadow-sm text-white rounded-4 h-100 hover-card" style="background-color: #8B5CF6;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="fs-8 opacity-75 fw-semibold d-block">Total Accounts</span>
+                                        <h2 class="fw-bold mb-0 mt-1" id="statTotalAcc">0</h2>
+                                    </div>
+                                    <i class="bi bi-bank fs-1 opacity-50"></i>
                                 </div>
-                                <i class="bi bi-bank fs-1 opacity-50"></i>
+                                <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-wallet2 me-1"></i>Manage Bank Accounts <i class="bi bi-arrow-right ms-1"></i></small>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-wallet2 me-1"></i>Savings &amp; Current</small>
-                        </div>
+                        </a>
                     </div>
 
                     <div class="col-xl-3 col-md-6">
-                        <div class="card p-3 border-0 shadow-sm text-white rounded-4 h-100" style="background-color: #06B6D4;">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <span class="fs-8 opacity-75 fw-semibold d-block">Today's Deposits</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statDeposits">₹ 0.00</h2>
+                        <a href="deposits.jsp" class="text-decoration-none d-block h-100">
+                            <div class="card p-3 border-0 shadow-sm text-white rounded-4 h-100 hover-card" style="background-color: #06B6D4;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="fs-8 opacity-75 fw-semibold d-block">Today's Deposits</span>
+                                        <h2 class="fw-bold mb-0 mt-1" id="statDeposits">₹ 0.00</h2>
+                                    </div>
+                                    <i class="bi bi-wallet2 fs-1 opacity-50"></i>
                                 </div>
-                                <i class="bi bi-wallet2 fs-1 opacity-50"></i>
+                                <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-journal-plus me-1"></i>Process Deposits <i class="bi bi-arrow-right ms-1"></i></small>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-journal-plus me-1"></i>Ledger Credited</small>
-                        </div>
+                        </a>
                     </div>
 
                     <div class="col-xl-3 col-md-6">
-                        <div class="card p-3 border-0 shadow-sm text-white rounded-4 h-100" style="background-color: #F59E0B;">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <span class="fs-8 opacity-75 fw-semibold d-block">Today's Withdrawals</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statWithdrawals">₹ 0.00</h2>
+                        <a href="deposits.jsp" class="text-decoration-none d-block h-100">
+                            <div class="card p-3 border-0 shadow-sm text-white rounded-4 h-100 hover-card" style="background-color: #F59E0B;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="fs-8 opacity-75 fw-semibold d-block">Today's Withdrawals</span>
+                                        <h2 class="fw-bold mb-0 mt-1" id="statWithdrawals">₹ 0.00</h2>
+                                    </div>
+                                    <i class="bi bi-cash-stack fs-1 opacity-50"></i>
                                 </div>
-                                <i class="bi bi-cash-stack fs-1 opacity-50"></i>
+                                <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-journal-minus me-1"></i>Process Withdrawals <i class="bi bi-arrow-right ms-1"></i></small>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-journal-minus me-1"></i>Branch &amp; ATM</small>
-                        </div>
+                        </a>
                     </div>
 
                     <div class="col-xl-3 col-md-6">
-                        <div class="card p-3 border-0 shadow-sm bg-success text-white rounded-4 h-100">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <span class="fs-8 opacity-75 fw-semibold d-block">Today's Transfers</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statTransfers">₹ 0.00</h2>
+                        <a href="transfers.jsp" class="text-decoration-none d-block h-100">
+                            <div class="card p-3 border-0 shadow-sm bg-success text-white rounded-4 h-100 hover-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="fs-8 opacity-75 fw-semibold d-block">Today's Transfers</span>
+                                        <h2 class="fw-bold mb-0 mt-1" id="statTransfers">₹ 0.00</h2>
+                                    </div>
+                                    <i class="bi bi-arrow-left-right fs-1 opacity-50"></i>
                                 </div>
-                                <i class="bi bi-arrow-left-right fs-1 opacity-50"></i>
+                                <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-journal-check me-1"></i>Manage Fund Transfers <i class="bi bi-arrow-right ms-1"></i></small>
                             </div>
-                            <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-journal-check me-1"></i>Double-Entry Audited</small>
-                        </div>
+                        </a>
                     </div>
 
                     <div class="col-xl-3 col-md-6">
-                        <div class="card p-3 border-0 shadow-sm bg-primary text-white rounded-4 h-100">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <span class="fs-8 opacity-75 fw-semibold d-block">Successful Payments</span>
-                                    <h2 class="fw-bold mb-0 mt-1" id="statSuccessPay">0</h2>
+                        <a href="transactions.jsp" class="text-decoration-none d-block h-100">
+                            <div class="card p-3 border-0 shadow-sm bg-primary text-white rounded-4 h-100 hover-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="fs-8 opacity-75 fw-semibold d-block">Successful Payments</span>
+                                        <h2 class="fw-bold mb-0 mt-1" id="statSuccessPay">0</h2>
+                                    </div>
+                                    <i class="bi bi-shield-check fs-1 opacity-50"></i>
                                 </div>
-                                <i class="bi bi-shield-check fs-1 opacity-50"></i>
+                                <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-list-check me-1"></i>Audit Transactions <i class="bi bi-arrow-right ms-1"></i></small>
                             </div>
+                        </a>
+                    </div>
                             <small class="fs-8 text-light opacity-90 mt-2 d-block"><i class="bi bi-patch-check-fill me-1"></i>Verified Transactions</small>
                         </div>
                     </div>

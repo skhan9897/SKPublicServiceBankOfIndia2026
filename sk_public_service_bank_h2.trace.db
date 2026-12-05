@@ -55,3 +55,15 @@ SELECT user_id, username, email, mobile, user_type, is_active FROM users [42104-
 2026-12-05 04:05:58.169856+05:30 jdbc[3]: exception
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "users" not found (this database is empty); SQL statement:
 SELECT user_id, username, email, mobile, user_type, is_active FROM users [42104-224]
+2026-12-05 16:50:25.492271+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "users" not found (this database is empty); SQL statement:
+SELECT user_id, username, email, mobile, user_type, is_active FROM users [42104-224]
+2026-12-05 16:58:47.315747+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "users" not found (this database is empty); SQL statement:
+SELECT user_id, username, email, mobile, user_type, is_active FROM users [42104-224]
+2026-12-05 17:05:15.813476+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "users" not found (this database is empty); SQL statement:
+SELECT user_id, username, email, mobile, user_type, is_active FROM users [42104-224]
+2026-12-05 17:07:57.416178+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "users" not found (this database is empty); SQL statement:
+SELECT user_id, username, email, mobile, user_type, is_active FROM users [42104-224]

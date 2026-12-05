@@ -95,6 +95,9 @@
                         <td><span class="badge bg-success">\${c.kycStatus || 'VERIFIED'}</span></td>
                         <td>\${statusBadge}</td>
                         <td>
+                            <a href="customer-profile.jsp?account=\${c.customerNumber}" class="btn btn-outline-primary btn-sm fw-bold me-1" title="View Customer Profile & Command Center" target="_blank">
+                                <i class="bi bi-eye-fill"></i>
+                            </a>
                             <button class="btn \${isFrozen ? 'btn-success' : 'btn-warning text-dark'} btn-sm fw-bold me-1" onclick="toggleFreeze(\${c.userId}, \${!isFrozen})">
                                 \${isFrozen ? '<i class="bi bi-check-circle me-1"></i>Unfreeze' : '<i class="bi bi-snow me-1"></i>Freeze'}
                             </button>

@@ -4,7 +4,15 @@ import com.skpublicservicebankofindia.config.DBConfig;
 import com.skpublicservicebankofindia.model.User;
 import com.skpublicservicebankofindia.model.Customer;
 
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardOpenOption;
 import java.sql.*;
+import java.util.List;
 import java.util.Random;
 
 public class UserDAO {
@@ -120,12 +128,91 @@ public class UserDAO {
                                 upiStmt.executeUpdate();
                             }
                         }
+
+                        // Permanent Disk Backup to prevent any data loss on server restart or container wipe
+                        backupAccountToDisk(user.getUsername(), user.getEmail(), user.getMobile(), user.getPasswordHash(), customer.getFirstName(), customer.getLastName(), accNo, new BigDecimal("50000.00"));
                     }
                     return userId;
                 }
             }
         }
         throw new SQLException("User creation failed, no ID obtained.");
+    }
+
+    public static synchronized void backupAccountToDisk(String username, String email, String mobile, String passwordHash, String firstName, String lastName, String accountNumber, BigDecimal balance) {
+        try {
+            File file = new File(System.getProperty("user.home"), ".skpsbi_accounts_backup.txt");
+            String line = username + "|" + email + "|" + mobile + "|" + passwordHash + "|" + firstName + "|" + lastName + "|" + accountNumber + "|" + (balance != null ? balance.doubleValue() : 50000.00) + "\n";
+            Files.write(file.toPath(), line.getBytes(StandardCharsets.UTF_8), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static synchronized void restoreAccountsFromDisk(Connection conn) {
+        try {
+            File file = new File(System.getProperty("user.home"), ".skpsbi_accounts_backup.txt");
+            if (!file.exists()) return;
+            List<String> lines = Files.readAllLines(file.toPath(), StandardCharsets.UTF_8);
+            for (int i = 0; i < lines.size(); i++) {
+                String l = lines.get(i);
+                if (l == null || l.trim().isEmpty()) continue;
+                String[] parts = l.split("\\|");
+                if (parts.length < 8) continue;
+                String username = parts[0];
+                
+                try (PreparedStatement check = conn.prepareStatement("SELECT user_id FROM users WHERE username = ?")) {
+                    check.setString(1, username);
+                    try (ResultSet rs = check.executeQuery()) {
+                        if (rs.next()) continue; // already in DB
+                    }
+                }
+
+                long userId = 0;
+                String userSql = "INSERT INTO users (username, email, mobile, password_hash, user_type, is_active) VALUES (?, ?, ?, ?, 'CUSTOMER', 1)";
+                try (PreparedStatement uStmt = conn.prepareStatement(userSql, Statement.RETURN_GENERATED_KEYS)) {
+                    uStmt.setString(1, username);
+                    uStmt.setString(2, parts[1]);
+                    uStmt.setString(3, parts[2]);
+                    uStmt.setString(4, parts[3]);
+                    uStmt.executeUpdate();
+                    try (ResultSet urs = uStmt.getGeneratedKeys()) {
+                        if (urs.next()) userId = urs.getLong(1);
+                    }
+                }
+                if (userId > 0) {
+                    try (PreparedStatement rStmt = conn.prepareStatement("INSERT INTO user_roles (user_id, role_id) VALUES (?, 8) ON DUPLICATE KEY UPDATE role_id=role_id")) {
+                        rStmt.setLong(1, userId);
+                        rStmt.executeUpdate();
+                    }
+                    long custId = 0;
+                    String custSql = "INSERT INTO customers (user_id, customer_number, first_name, last_name, dob, gender, pan_number, address, city, state, pincode, kyc_status) VALUES (?, ?, ?, ?, '1995-01-01', 'MALE', 'ABCDE1234F', 'Connaught Place', 'New Delhi', 'Delhi', '110001', 'VERIFIED')";
+                    try (PreparedStatement cStmt = conn.prepareStatement(custSql, Statement.RETURN_GENERATED_KEYS)) {
+                        cStmt.setLong(1, userId);
+                        cStmt.setString(2, "CUST" + System.currentTimeMillis() + i);
+                        cStmt.setString(3, parts[4]);
+                        cStmt.setString(4, parts[5]);
+                        cStmt.executeUpdate();
+                        try (ResultSet crs = cStmt.getGeneratedKeys()) {
+                            if (crs.next()) custId = crs.getLong(1);
+                        }
+                    }
+                    if (custId > 0) {
+                        BigDecimal bal = new BigDecimal(parts[7]);
+                        String accSql = "INSERT INTO bank_accounts (account_number, customer_id, type_id, branch_id, available_balance, ledger_balance, status) VALUES (?, ?, 1, 1, ?, ?, 'ACTIVE')";
+                        try (PreparedStatement aStmt = conn.prepareStatement(accSql)) {
+                            aStmt.setString(1, parts[6]);
+                            aStmt.setLong(2, custId);
+                            aStmt.setBigDecimal(3, bal);
+                            aStmt.setBigDecimal(4, bal);
+                            aStmt.executeUpdate();
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public Customer getCustomerByUserId(long userId) throws SQLException {

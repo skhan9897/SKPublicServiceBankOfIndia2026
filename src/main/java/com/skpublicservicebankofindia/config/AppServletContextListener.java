@@ -1,5 +1,6 @@
 package com.skpublicservicebankofindia.config;
 
+import com.skpublicservicebankofindia.dao.UserDAO;
 import com.skpublicservicebankofindia.util.PasswordUtil;
 
 import javax.servlet.ServletContextEvent;
@@ -102,6 +103,9 @@ public class AppServletContextListener implements ServletContextListener {
                                "WHERE a.account_id IS NULL;");
 
             System.out.println("SKPublicServiceBankOfIndia: Complete DDL database auto-initialization successful!");
+
+            // Restore any accounts from persistent disk backup to ensure accounts never disappear permanently
+            UserDAO.restoreAccountsFromDisk(conn);
 
             // Start 24/7 Self Keep-Alive Ping Engine to prevent Render 15-minute cold starts
             startSelfKeepAlivePing();

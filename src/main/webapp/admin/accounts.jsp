@@ -78,7 +78,9 @@
                         <td class="fw-bold text-success">₹ \${acc.availableBalance.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
                         <td><span class="badge bg-success">\${acc.status}</span></td>
                         <td>
-                            <a href="../customer/passbook.jsp" class="btn btn-outline-primary btn-sm" target="_blank">View Passbook</a>
+                            <a href="customer-profile.jsp?account=\${acc.accountNumber}" class="btn btn-outline-primary btn-sm fw-bold px-2 py-1" title="View Admin Customer Command Center" target="_blank">
+                                <i class="bi bi-eye-fill me-1"></i>View Profile
+                            </a>
                         </td>
                     `;
                     tbody.appendChild(tr);

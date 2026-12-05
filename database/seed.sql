@@ -1,4 +1,4 @@
--- SKPublicServiceBankOfIndia Master Seed Data
+-- SKPublicServiceBankOfIndia Master Seed Data (Zero Demo Accounts - Clean Production Ready)
 
 USE sk_public_service_bank;
 
@@ -64,55 +64,7 @@ ON DUPLICATE KEY UPDATE username=VALUES(username);
 INSERT INTO user_roles (user_id, role_id) VALUES (1, 1)
 ON DUPLICATE KEY UPDATE role_id=VALUES(role_id);
 
--- 8. Seed Demo Customer (Password: Customer@123 -> BCrypt hash)
-INSERT INTO users (user_id, username, email, mobile, password_hash, user_type, is_active) VALUES
-(2, 'demo_customer', 'customer@skpublicservicebankofindia.com', '9876543210', '$2a$10$e8W/2n4J0l0L6t8VfJgD0eB3gZJ1yF6fE8a1B2c3D4e5F6g7H8i9J0', 'CUSTOMER', 1)
-ON DUPLICATE KEY UPDATE username=VALUES(username);
-
-INSERT INTO user_roles (user_id, role_id) VALUES (2, 8)
-ON DUPLICATE KEY UPDATE role_id=VALUES(role_id);
-
-INSERT INTO customers (customer_id, user_id, customer_number, first_name, last_name, dob, gender, pan_number, address, city, state, pincode, kyc_status) VALUES
-(1, 2, 'CUST100001', 'Rajesh', 'Kumar', '1990-05-15', 'MALE', 'ABCDE1234F', '123 MG Road', 'New Delhi', 'Delhi', '110001', 'VERIFIED')
-ON DUPLICATE KEY UPDATE first_name=VALUES(first_name);
-
-INSERT INTO bank_accounts (account_id, account_number, customer_id, type_id, branch_id, available_balance, ledger_balance, status) VALUES
-(1, '1000000001', 1, 1, 1, 50000.00, 50000.00, 'ACTIVE')
-ON DUPLICATE KEY UPDATE account_number=VALUES(account_number);
-
--- Initial Deposit Transaction & Ledger Entry for Demo Customer
-INSERT INTO transactions (transaction_id, transaction_ref, to_account_id, amount, channel, transaction_type, payment_mode, status) VALUES
-(1, 'TXN-SEED-001', 1, 50000.00, 'BRANCH', 'DEPOSIT', 'INTERNAL', 'SUCCESS')
-ON DUPLICATE KEY UPDATE transaction_ref=VALUES(transaction_ref);
-
-INSERT INTO ledger_entries (ledger_id, transaction_id, account_id, entry_type, amount, balance_after, description) VALUES
-(1, 1, 1, 'CREDIT', 50000.00, 50000.00, 'Initial Account Opening Balance Deposit')
-ON DUPLICATE KEY UPDATE description=VALUES(description);
-
--- Virtual Card for Demo Customer
-INSERT INTO cards (card_id, account_id, card_number_hash, masked_card_number, card_holder_name, expiry_month, expiry_year, card_type, network, is_active) VALUES
-(1, 1, 'CARD_HASH_1000000001', '4532-XXXX-XXXX-1234', 'RAJESH KUMAR', 12, 2028, 'VIRTUAL', 'RUPAY', 1)
-ON DUPLICATE KEY UPDATE card_holder_name=VALUES(card_holder_name);
-
--- Initial Official Android App Release (v1.0.0, versionCode 1)
+-- 8. Initial Official Android App Release (v1.0.0, versionCode 1)
 INSERT INTO app_releases (release_id, version_name, version_code, min_sdk_version, apk_file_path, apk_size_bytes, sha256_checksum, release_notes, is_published, force_update) VALUES
 (1, '1.0.0', 1, 24, 'downloads/SKPublicServiceBankOfIndia-v1.0.0.apk', 15728640, 'E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855', 'Official Initial Release of SK Public Service Bank of India Mobile Banking Application featuring Instant Fund Transfers, Account Statements, and Virtual Debit Cards.', 1, 0)
 ON DUPLICATE KEY UPDATE version_name=VALUES(version_name);
-
--- Seed Payment Profiles & Mobile Mapping for Demo Customer (Rajesh Kumar / 9876543210)
-INSERT INTO customer_payment_profiles (profile_id, customer_id, default_account_id, primary_vpa, preferred_payment_method) VALUES
-(1, 1, 1, 'demo_customer@skpsbi', 'INTERNAL')
-ON DUPLICATE KEY UPDATE primary_vpa=VALUES(primary_vpa);
-
-INSERT INTO customer_mobile_mappings (mapping_id, normalized_mobile, customer_id, account_id) VALUES
-(1, '9876543210', 1, 1)
-ON DUPLICATE KEY UPDATE normalized_mobile=VALUES(normalized_mobile);
-
-INSERT INTO upi_profiles (upi_profile_id, customer_id, daily_upi_limit) VALUES
-(1, 1, 100000.00)
-ON DUPLICATE KEY UPDATE daily_upi_limit=VALUES(daily_upi_limit);
-
-INSERT INTO upi_id_mappings (vpa_id, upi_id, customer_id, account_id, is_primary) VALUES
-(1, 'demo_customer@skpsbi', 1, 1, 1),
-(2, '9876543210@skpsbi', 1, 1, 0)
-ON DUPLICATE KEY UPDATE upi_id=VALUES(upi_id);

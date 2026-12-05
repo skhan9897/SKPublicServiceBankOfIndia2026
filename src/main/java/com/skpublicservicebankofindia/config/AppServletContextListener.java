@@ -88,6 +88,7 @@ public class AppServletContextListener implements ServletContextListener {
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS deposits (deposit_id BIGINT AUTO_INCREMENT PRIMARY KEY, customer_id BIGINT NOT NULL, account_id BIGINT DEFAULT 1, amount DECIMAL(15,2) NOT NULL, method VARCHAR(50) DEFAULT 'ONLINE_ADD_MONEY', status VARCHAR(20) DEFAULT 'SUCCESS', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS withdrawals (withdrawal_id BIGINT AUTO_INCREMENT PRIMARY KEY, customer_id BIGINT NOT NULL, account_id BIGINT DEFAULT 1, amount DECIMAL(15,2) NOT NULL, method VARCHAR(50) DEFAULT 'BRANCH_CASH', status VARCHAR(20) DEFAULT 'PENDING', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS ledger_entries (ledger_id BIGINT AUTO_INCREMENT PRIMARY KEY, transaction_id BIGINT NOT NULL, account_id BIGINT NOT NULL, entry_type VARCHAR(10) NOT NULL, amount DECIMAL(15,2) NOT NULL, balance_after DECIMAL(15,2) NOT NULL, description VARCHAR(255) NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS account_applications (application_id BIGINT AUTO_INCREMENT PRIMARY KEY, customer_id BIGINT, type_id INT DEFAULT 1, status VARCHAR(20) DEFAULT 'APPROVED', applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
 

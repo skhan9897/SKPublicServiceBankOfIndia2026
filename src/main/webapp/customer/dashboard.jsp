@@ -413,6 +413,8 @@
             }
         }
         loadDashboard();
+        // Real-time background auto-polling every 4 seconds for instant payment & balance updates without refresh
+        setInterval(loadDashboard, 4000);
     </script>
 </body>
 </html>

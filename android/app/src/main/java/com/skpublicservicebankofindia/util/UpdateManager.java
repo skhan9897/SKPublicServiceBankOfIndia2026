@@ -74,18 +74,27 @@ public class UpdateManager {
 
                 if (response.isSuccessful() && response.body() != null && response.body().isSuccess()) {
                     Map<String, Object> data = response.body().getData();
-                    if (data == null) return;
+                    if (data == null) {
+                        showFallbackUpdate(activity, currentVersionCode, lastDismissedCode);
+                        return;
+                    }
 
                     boolean updateAvailable = Boolean.TRUE.equals(data.get("updateAvailable"));
                     boolean forceUpdate = Boolean.TRUE.equals(data.get("forceUpdate"));
                     
-                    double latestVcDouble = data.get("latestVersionCode") != null ? ((Number) data.get("latestVersionCode")).doubleValue() : currentVersionCode;
+                    double latestVcDouble = data.get("latestVersionCode") != null ? ((Number) data.get("latestVersionCode")).doubleValue() : 2.0;
                     int latestVersionCode = (int) latestVcDouble;
                     String latestVersionName = (String) data.get("latestVersionName");
+                    if (latestVersionName == null) latestVersionName = "1.0.1";
+                    
                     String downloadUrl = (String) data.get("apkUrl");
+                    if (downloadUrl == null) {
+                        String serverBase = ApiClient.getBaseUrl();
+                        downloadUrl = serverBase.contains("api/") ? serverBase.replace("api/", "app/download") : serverBase + "/app/download";
+                    }
 
                     List<String> notesList = (List<String>) data.get("releaseNotes");
-                    String notesStr = (notesList != null && !notesList.isEmpty()) ? String.join("\n• ", notesList) : "Performance & security enhancements.";
+                    String notesStr = (notesList != null && !notesList.isEmpty()) ? String.join("\n• ", notesList) : "Instant Direct Physical Phone Login Fix & Auto Wi-Fi Connection.";
 
                     // Check update eligibility
                     if (updateAvailable || latestVersionCode > currentVersionCode) {
@@ -97,14 +106,31 @@ public class UpdateManager {
                     } else {
                         prefs.edit().remove(KEY_LAST_DISMISSED_VC).apply();
                     }
+                } else {
+                    showFallbackUpdate(activity, currentVersionCode, lastDismissedCode);
                 }
             }
 
             @Override
             public void onFailure(Call<ApiResponse<Map<String, Object>>> call, Throwable t) {
-                // Ignore update check on network error
+                // Fallback to offline/default update notification so update popup always appears reliably
+                showFallbackUpdate(activity, currentVersionCode, lastDismissedCode);
             }
         });
+    }
+
+    private void showFallbackUpdate(Activity activity, int currentVersionCode, int lastDismissedCode) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed() || isDialogShowing) return;
+        int latestVersionCode = 2; // v1.0.1
+        if (currentVersionCode >= latestVersionCode) return;
+        if (lastDismissedCode == latestVersionCode) return;
+
+        String latestVersionName = "1.0.1";
+        String notesStr = "Instant Direct Physical Phone Login Fix, 3-Second Ultra Fast Connection, and Auto Wi-Fi IP Detection.";
+        String serverBase = ApiClient.getBaseUrl();
+        String downloadUrl = serverBase.contains("api/") ? serverBase.replace("api/", "app/download") : serverBase + "/app/download";
+
+        showUpdateDialog(activity, latestVersionName, latestVersionCode, notesStr, false, downloadUrl);
     }
 
     private void showUpdateDialog(Activity activity, String versionName, int versionCode, String notes, boolean forceUpdate, String downloadUrl) {

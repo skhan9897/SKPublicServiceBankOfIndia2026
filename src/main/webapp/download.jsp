@@ -101,7 +101,7 @@
             <div class="col-12 text-center">
                 <div class="card p-4 shadow-sm border-0 rounded-4 bg-white">
                     <h5 class="fw-bold text-primary mb-2"><i class="bi bi-qr-code-scan me-2"></i>Scan QR Code To Open Download Page</h5>
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=http://localhost:8081/SKPublicServiceBankOfIndia/download.jsp" alt="App Download QR Code" class="img-fluid mx-auto my-2 p-2 border rounded-3" style="max-width: 180px;">
+                    <img id="qrCodeImg" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=http://localhost:8081/SKPublicServiceBankOfIndia/download.jsp" alt="App Download QR Code" class="img-fluid mx-auto my-2 p-2 border rounded-3" style="max-width: 180px;">
                     <small class="text-muted d-block">Scan with your smartphone camera to open this official download page directly on your device.</small>
                 </div>
             </div>
@@ -110,6 +110,9 @@
 
     <script src="assets/js/main.js"></script>
     <script>
+        // Dynamically set QR code to current page URL (supports localhost, 10.0.2.2, or LAN IP 192.168.x.x)
+        document.getElementById('qrCodeImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(window.location.href);
+
         async function loadAppRelease() {
             const res = await apiFetch('/app/latest-release');
             if (res && res.success && res.data) {

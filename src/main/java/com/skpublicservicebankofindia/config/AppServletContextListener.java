@@ -63,8 +63,11 @@ public class AppServletContextListener implements ServletContextListener {
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS loan_applications (application_id BIGINT AUTO_INCREMENT PRIMARY KEY, customer_id BIGINT NOT NULL, loan_type VARCHAR(50) DEFAULT 'PERSONAL LOAN', requested_amount DECIMAL(15,2) DEFAULT 100000.00, status VARCHAR(20) DEFAULT 'PENDING') ENGINE=InnoDB;");
 
-            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS branches (branch_id INT PRIMARY KEY, branch_code VARCHAR(20), branch_name VARCHAR(100)) ENGINE=InnoDB;");
-            stmt.executeUpdate("INSERT INTO branches (branch_id, branch_code, branch_name) VALUES (1, 'DELHI01', 'Connaught Place Main Branch') ON DUPLICATE KEY UPDATE branch_name=VALUES(branch_name);");
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS branches (branch_id INT PRIMARY KEY, branch_code VARCHAR(20), branch_name VARCHAR(100), ifsc_code VARCHAR(11) DEFAULT 'SKPB0000001', address VARCHAR(255) DEFAULT 'Connaught Place', city VARCHAR(50) DEFAULT 'New Delhi', state VARCHAR(50) DEFAULT 'Delhi', pincode VARCHAR(10) DEFAULT '110001') ENGINE=InnoDB;");
+            try {
+                stmt.executeUpdate("ALTER TABLE branches ADD COLUMN ifsc_code VARCHAR(11) DEFAULT 'SKPB0000001'");
+            } catch (Exception ignored) {}
+            stmt.executeUpdate("INSERT INTO branches (branch_id, branch_code, branch_name, ifsc_code) VALUES (1, 'DELHI01', 'Connaught Place Main Branch', 'SKPB0000001') ON DUPLICATE KEY UPDATE branch_name=VALUES(branch_name), ifsc_code=VALUES(ifsc_code);");
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS employees (employee_id BIGINT AUTO_INCREMENT PRIMARY KEY, employee_code VARCHAR(20) UNIQUE, first_name VARCHAR(50), last_name VARCHAR(50), designation VARCHAR(50), branch_id INT DEFAULT 1) ENGINE=InnoDB;");
 

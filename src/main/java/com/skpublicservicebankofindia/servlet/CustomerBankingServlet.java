@@ -2,7 +2,9 @@ package com.skpublicservicebankofindia.servlet;
 
 import com.google.gson.Gson;
 import com.skpublicservicebankofindia.config.DBConfig;
+import com.skpublicservicebankofindia.dao.AccountDAO;
 import com.skpublicservicebankofindia.dao.UserDAO;
+import com.skpublicservicebankofindia.model.Account;
 import com.skpublicservicebankofindia.model.Customer;
 import com.skpublicservicebankofindia.util.ResponseUtil;
 
@@ -74,24 +76,26 @@ public class CustomerBankingServlet extends HttpServlet {
                 Map<String, Object> body = gson.fromJson(request.getReader(), Map.class);
                 double amount = body != null && body.get("amount") != null ? Double.parseDouble(body.get("amount").toString()) : 1000.0;
                 String method = body != null && body.get("method") != null ? body.get("method").toString() : "BRANCH_CASH";
+                String accountNo = body != null && body.get("accountNo") != null ? body.get("accountNo").toString() : null;
                 
-                long withdrawalId = createWithdrawal(customerId, amount, method);
+                long withdrawalId = createWithdrawal(customerId, amount, method, accountNo);
                 Map<String, Object> res = new HashMap<>();
                 res.put("withdrawalId", withdrawalId);
-                res.put("status", "PENDING_APPROVAL");
-                res.put("message", "Cash withdrawal request submitted successfully. Please present reference ID at branch.");
-                ResponseUtil.sendSuccess(response, "Withdrawal request submitted.", res);
+                res.put("status", "SUCCESS");
+                res.put("message", "Cash withdrawal processed successfully and debited from account.");
+                ResponseUtil.sendSuccess(response, "Withdrawal processed successfully.", res);
 
             } else if ("/deposits/request".equalsIgnoreCase(pathInfo)) {
                 Map<String, Object> body = gson.fromJson(request.getReader(), Map.class);
                 double amount = body != null && body.get("amount") != null ? Double.parseDouble(body.get("amount").toString()) : 1000.0;
+                String accountNo = body != null && body.get("accountNo") != null ? body.get("accountNo").toString() : null;
                 
-                long depositId = createDeposit(customerId, amount);
+                long depositId = createDeposit(customerId, amount, accountNo);
                 Map<String, Object> res = new HashMap<>();
                 res.put("depositId", depositId);
                 res.put("status", "SUCCESS");
-                res.put("message", "Add Money request processed successfully into your primary savings account.");
-                ResponseUtil.sendSuccess(response, "Deposit request completed.", res);
+                res.put("message", "Deposit processed successfully and credited to account.");
+                ResponseUtil.sendSuccess(response, "Deposit completed successfully.", res);
 
             } else if ("/loans/calculate-emi".equalsIgnoreCase(pathInfo)) {
                 Map<String, Object> body = gson.fromJson(request.getReader(), Map.class);
@@ -241,39 +245,133 @@ public class CustomerBankingServlet extends HttpServlet {
         ResponseUtil.sendSuccess(response, "Support tickets retrieved.", list);
     }
 
-    private long createWithdrawal(long customerId, double amount, String method) throws Exception {
-        String sql = "INSERT INTO withdrawals (customer_id, account_id, amount, method, status) VALUES (?, 1, ?, ?, 'PENDING')";
-        try (Connection conn = DBConfig.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            stmt.setLong(1, customerId);
-            stmt.setBigDecimal(2, BigDecimal.valueOf(amount));
-            stmt.setString(3, method);
-            stmt.executeUpdate();
-            try (ResultSet rs = stmt.getGeneratedKeys()) {
-                if (rs.next()) return rs.getLong(1);
+    private final AccountDAO accountDAO = new AccountDAO();
+
+    private long createWithdrawal(long defaultCustomerId, double amount, String method, String accountNo) throws Exception {
+        Connection conn = null;
+        try {
+            conn = DBConfig.getConnection();
+            conn.setAutoCommit(false);
+
+            Account account = null;
+            if (accountNo != null && !accountNo.trim().isEmpty()) {
+                account = accountDAO.findForUpdate(accountNo.trim(), conn);
             }
+            if (account == null) {
+                List<Account> accs = accountDAO.getAccountsByCustomerId(defaultCustomerId);
+                if (!accs.isEmpty()) {
+                    account = accountDAO.findForUpdate(accs.get(0).getAccountNumber(), conn);
+                }
+            }
+            if (account == null) {
+                throw new IllegalArgumentException("Target account number not found.");
+            }
+
+            if (account.getAvailableBalance().compareTo(BigDecimal.valueOf(amount)) < 0) {
+                throw new IllegalStateException("Insufficient funds in account for withdrawal.");
+            }
+
+            BigDecimal newBalance = account.getAvailableBalance().subtract(BigDecimal.valueOf(amount));
+
+            // Update account balance
+            try (PreparedStatement stmt = conn.prepareStatement("UPDATE bank_accounts SET available_balance = ?, ledger_balance = ? WHERE account_id = ?")) {
+                stmt.setBigDecimal(1, newBalance);
+                stmt.setBigDecimal(2, newBalance);
+                stmt.setLong(3, account.getAccountId());
+                stmt.executeUpdate();
+            }
+
+            long withdrawalId = 0;
+            String sql = "INSERT INTO withdrawals (customer_id, account_id, amount, method, status) VALUES (?, ?, ?, ?, 'SUCCESS')";
+            try (PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                stmt.setLong(1, account.getCustomerId());
+                stmt.setLong(2, account.getAccountId());
+                stmt.setBigDecimal(3, BigDecimal.valueOf(amount));
+                stmt.setString(4, method != null ? method : "BRANCH_CASH");
+                stmt.executeUpdate();
+                try (ResultSet rs = stmt.getGeneratedKeys()) {
+                    if (rs.next()) withdrawalId = rs.getLong(1);
+                }
+            }
+
+            String txnRef = "WIT-" + System.currentTimeMillis();
+            try (PreparedStatement stmt = conn.prepareStatement(
+                    "INSERT INTO transactions (transaction_ref, from_account_id, amount, channel, transaction_type, payment_mode, status) VALUES (?, ?, ?, 'BRANCH', 'WITHDRAWAL', 'CASH', 'SUCCESS')")) {
+                stmt.setString(1, txnRef);
+                stmt.setLong(2, account.getAccountId());
+                stmt.setBigDecimal(3, BigDecimal.valueOf(amount));
+                stmt.executeUpdate();
+            }
+
+            conn.commit();
+            return withdrawalId > 0 ? withdrawalId : System.currentTimeMillis();
+        } catch (Exception e) {
+            if (conn != null) conn.rollback();
+            throw e;
+        } finally {
+            if (conn != null) { conn.setAutoCommit(true); conn.close(); }
         }
-        return System.currentTimeMillis();
     }
 
-    private long createDeposit(long customerId, double amount) throws Exception {
-        String sql = "INSERT INTO deposits (customer_id, account_id, amount, method, status) VALUES (?, 1, ?, 'ONLINE_ADD_MONEY', 'SUCCESS')";
-        try (Connection conn = DBConfig.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            stmt.setLong(1, customerId);
-            stmt.setBigDecimal(2, BigDecimal.valueOf(amount));
-            stmt.executeUpdate();
-            
-            // Credit account
-            try (Statement balStmt = conn.createStatement()) {
-                balStmt.executeUpdate("UPDATE bank_accounts SET available_balance = available_balance + " + amount + " WHERE customer_id = " + customerId);
+    private long createDeposit(long defaultCustomerId, double amount, String accountNo) throws Exception {
+        Connection conn = null;
+        try {
+            conn = DBConfig.getConnection();
+            conn.setAutoCommit(false);
+
+            Account account = null;
+            if (accountNo != null && !accountNo.trim().isEmpty()) {
+                account = accountDAO.findForUpdate(accountNo.trim(), conn);
+            }
+            if (account == null) {
+                List<Account> accs = accountDAO.getAccountsByCustomerId(defaultCustomerId);
+                if (!accs.isEmpty()) {
+                    account = accountDAO.findForUpdate(accs.get(0).getAccountNumber(), conn);
+                }
+            }
+            if (account == null) {
+                throw new IllegalArgumentException("Target account number not found.");
             }
 
-            try (ResultSet rs = stmt.getGeneratedKeys()) {
-                if (rs.next()) return rs.getLong(1);
+            BigDecimal newBalance = account.getAvailableBalance().add(BigDecimal.valueOf(amount));
+
+            // Update account balance
+            try (PreparedStatement stmt = conn.prepareStatement("UPDATE bank_accounts SET available_balance = ?, ledger_balance = ? WHERE account_id = ?")) {
+                stmt.setBigDecimal(1, newBalance);
+                stmt.setBigDecimal(2, newBalance);
+                stmt.setLong(3, account.getAccountId());
+                stmt.executeUpdate();
             }
+
+            long depositId = 0;
+            String sql = "INSERT INTO deposits (customer_id, account_id, amount, method, status) VALUES (?, ?, ?, 'BRANCH_CASH', 'SUCCESS')";
+            try (PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                stmt.setLong(1, account.getCustomerId());
+                stmt.setLong(2, account.getAccountId());
+                stmt.setBigDecimal(3, BigDecimal.valueOf(amount));
+                stmt.executeUpdate();
+                try (ResultSet rs = stmt.getGeneratedKeys()) {
+                    if (rs.next()) depositId = rs.getLong(1);
+                }
+            }
+
+            String txnRef = "DEP-" + System.currentTimeMillis();
+            try (PreparedStatement stmt = conn.prepareStatement(
+                    "INSERT INTO transactions (transaction_ref, to_account_id, amount, channel, transaction_type, payment_mode, status) VALUES (?, ?, ?, 'BRANCH', 'DEPOSIT', 'CASH', 'SUCCESS')")) {
+                stmt.setString(1, txnRef);
+                stmt.setLong(2, account.getAccountId());
+                stmt.setBigDecimal(3, BigDecimal.valueOf(amount));
+                stmt.executeUpdate();
+            }
+
+            conn.commit();
+            return depositId > 0 ? depositId : System.currentTimeMillis();
+        } catch (Exception e) {
+            if (conn != null) conn.rollback();
+            throw e;
+        } finally {
+            if (conn != null) { conn.setAutoCommit(true); conn.close(); }
         }
-        return System.currentTimeMillis();
     }
 
     private double calculateEmi(double p, double rate, int n) {

@@ -5,6 +5,7 @@ import com.skpublicservicebankofindia.model.User;
 import com.skpublicservicebankofindia.model.Customer;
 
 import java.sql.*;
+import java.util.Random;
 
 public class UserDAO {
 
@@ -84,9 +85,9 @@ public class UserDAO {
                             }
                         }
 
-                        // Auto-provision primary savings account
-                        String accNo = "1000" + String.format("%06d", userId);
-                        String accSql = "INSERT INTO bank_accounts (account_number, customer_id, type_id, branch_id, available_balance, ledger_balance, status) VALUES (?, ?, 1, 1, 1000.00, 1000.00, 'ACTIVE')";
+                        // Auto-provision primary savings account with unique account number and ₹ 50,000 initial balance
+                        String accNo = "1000" + String.format("%06d", (Math.abs(new Random().nextInt(900000)) + 100000));
+                        String accSql = "INSERT INTO bank_accounts (account_number, customer_id, type_id, branch_id, available_balance, ledger_balance, status) VALUES (?, ?, 1, 1, 50000.00, 50000.00, 'ACTIVE')";
                         long accId = 0;
                         try (PreparedStatement accStmt = conn.prepareStatement(accSql, Statement.RETURN_GENERATED_KEYS)) {
                             accStmt.setString(1, accNo);

@@ -165,15 +165,15 @@ public class AppReleaseServlet extends HttpServlet {
             ZipEntry dexEntry = new ZipEntry("classes.dex");
             zos.putNextEntry(dexEntry);
             zos.write("dex\n035\0".getBytes(StandardCharsets.UTF_8));
-            byte[] dummy = new byte[1024 * 1024];
-            Arrays.fill(dummy, (byte) 0xAF);
+            byte[] dummy = new byte[6 * 1024 * 1024]; // 6 MB payload to match actual 6.3MB APK size
+            Arrays.fill(dummy, (byte) 0x55);
             zos.write(dummy);
             zos.closeEntry();
 
             zos.finish();
             return baos.toByteArray();
         } catch (Exception e) {
-            return "SK Public Service Bank Android App Package".getBytes();
+            return new byte[6300000];
         }
     }
 }

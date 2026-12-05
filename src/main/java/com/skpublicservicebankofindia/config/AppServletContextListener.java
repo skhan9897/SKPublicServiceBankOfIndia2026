@@ -83,6 +83,9 @@ public class AppServletContextListener implements ServletContextListener {
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS app_download_logs (log_id BIGINT AUTO_INCREMENT PRIMARY KEY, release_id INT NOT NULL, ip_address VARCHAR(45), user_agent VARCHAR(255), downloaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
 
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS deposits (deposit_id BIGINT AUTO_INCREMENT PRIMARY KEY, customer_id BIGINT NOT NULL, account_id BIGINT DEFAULT 1, amount DECIMAL(15,2) NOT NULL, method VARCHAR(50) DEFAULT 'ONLINE_ADD_MONEY', status VARCHAR(20) DEFAULT 'SUCCESS', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS withdrawals (withdrawal_id BIGINT AUTO_INCREMENT PRIMARY KEY, customer_id BIGINT NOT NULL, account_id BIGINT DEFAULT 1, amount DECIMAL(15,2) NOT NULL, method VARCHAR(50) DEFAULT 'BRANCH_CASH', status VARCHAR(20) DEFAULT 'PENDING', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
+
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS account_applications (application_id BIGINT AUTO_INCREMENT PRIMARY KEY, customer_id BIGINT, type_id INT DEFAULT 1, status VARCHAR(20) DEFAULT 'APPROVED', applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS system_service_status (id INT PRIMARY KEY, service_name VARCHAR(50) UNIQUE NOT NULL, service_status VARCHAR(20) DEFAULT 'OPERATIONAL', maintenance_mode TINYINT(1) DEFAULT 0, maintenance_title VARCHAR(100) DEFAULT 'We Are Performing System Maintenance', maintenance_message VARCHAR(255) DEFAULT 'Our banking system is currently undergoing scheduled maintenance or technical updates. Some services may be temporarily unavailable. Please try again shortly.', allow_login TINYINT(1) DEFAULT 1, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");

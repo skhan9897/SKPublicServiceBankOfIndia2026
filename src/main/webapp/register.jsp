@@ -190,6 +190,14 @@
                     alert('Please fill in Mobile, Email, PAN, and Address details.');
                     return;
                 }
+                // Auto-generate professional unique username
+                const fName = document.getElementById('firstName').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+                const lName = document.getElementById('lastName').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+                const unameInput = document.getElementById('regUsername');
+                if (!unameInput.value) {
+                    const randomSuffix = Math.floor(Math.random() * 9000 + 1000);
+                    unameInput.value = (fName ? fName : 'user') + (lName ? '.' + lName : '') + randomSuffix;
+                }
             }
 
             document.getElementById('wizardStep' + currentStep).classList.add('d-none');

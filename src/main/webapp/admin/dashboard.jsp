@@ -35,7 +35,7 @@
 
             <div class="ms-auto d-flex align-items-center gap-3">
                 <span class="badge bg-success px-3 py-2 fs-8"><i class="bi bi-circle-fill me-1"></i>System Online</span>
-                <span class="text-light fs-8 font-monospace d-none d-lg-inline" id="adminHeaderClock"><i class="bi bi-clock me-1"></i>Live Control</span>
+                <a href="system-status.jsp" class="btn btn-warning btn-sm fw-bold text-dark"><i class="bi bi-cpu-fill me-1"></i>Live Control Panel</a>
 
                 <button class="btn btn-outline-light btn-sm position-relative border-0" onclick="fetchAdminStats()">
                     <i class="bi bi-bell-fill fs-5"></i>
@@ -271,34 +271,34 @@
                             <h6 class="fw-bold text-dark mb-2"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Quick Actions</h6>
                             <div class="row g-2">
                                 <div class="col-4">
-                                    <a href="customers.jsp" class="account-service-card d-block p-2">
-                                        <i class="bi bi-people fs-4 text-primary d-block"></i>
-                                        <span class="fs-8 fw-bold">View Customers</span>
+                                    <a href="transfers.jsp" class="account-service-card d-block p-2">
+                                        <i class="bi bi-arrow-left-right fs-4 text-primary d-block"></i>
+                                        <span class="fs-8 fw-bold">Money Transfer</span>
                                     </a>
                                 </div>
                                 <div class="col-4">
-                                    <a href="accounts.jsp" class="account-service-card d-block p-2">
-                                        <i class="bi bi-wallet2 fs-4 text-success d-block"></i>
-                                        <span class="fs-8 fw-bold">Manage Accounts</span>
+                                    <a href="deposits.jsp" class="account-service-card d-block p-2">
+                                        <i class="bi bi-cash-stack fs-4 text-success d-block"></i>
+                                        <span class="fs-8 fw-bold">Deposits / Cash</span>
                                     </a>
                                 </div>
                                 <div class="col-4">
-                                    <a href="transactions.jsp" class="account-service-card d-block p-2">
-                                        <i class="bi bi-arrow-left-right fs-4 text-warning d-block"></i>
-                                        <span class="fs-8 fw-bold">Transactions</span>
+                                    <a href="fds.jsp" class="account-service-card d-block p-2">
+                                        <i class="bi bi-piggy-bank fs-4 text-warning d-block"></i>
+                                        <span class="fs-8 fw-bold">FD &amp; RD Schemes</span>
                                     </a>
                                 </div>
 
                                 <div class="col-4">
-                                    <a href="app-releases.jsp" class="account-service-card d-block p-2">
-                                        <i class="bi bi-android2 fs-4 text-info d-block"></i>
-                                        <span class="fs-8 fw-bold">App Releases</span>
+                                    <a href="customers.jsp" class="account-service-card d-block p-2">
+                                        <i class="bi bi-people fs-4 text-info d-block"></i>
+                                        <span class="fs-8 fw-bold">Customers</span>
                                     </a>
                                 </div>
                                 <div class="col-4">
-                                    <a href="system-status.jsp" class="account-service-card d-block p-2">
-                                        <i class="bi bi-wrench-adjustable fs-4 text-danger d-block"></i>
-                                        <span class="fs-8 fw-bold">Maintenance</span>
+                                    <a href="accounts.jsp" class="account-service-card d-block p-2">
+                                        <i class="bi bi-wallet2 fs-4 text-danger d-block"></i>
+                                        <span class="fs-8 fw-bold">Accounts</span>
                                     </a>
                                 </div>
                                 <div class="col-4">

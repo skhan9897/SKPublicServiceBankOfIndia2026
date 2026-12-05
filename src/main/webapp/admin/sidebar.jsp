@@ -28,13 +28,19 @@
             <a href="payments.jsp" class="nav-link <%= currentUri.contains("payments.jsp") ? "active bg-primary" : "text-light" %> mb-1 py-2">
                 <i class="bi bi-send-check me-2"></i>5. Payment & Receiver
             </a>
+            <a href="transfers.jsp" class="nav-link <%= currentUri.contains("transfers.jsp") ? "active bg-primary" : "text-light" %> mb-1 py-2">
+                <i class="bi bi-arrow-left-right me-2"></i>6. Money Transfer &amp; Fund Txn
+            </a>
+            <a href="deposits.jsp" class="nav-link <%= currentUri.contains("deposits.jsp") ? "active bg-primary" : "text-light" %> mb-1 py-2">
+                <i class="bi bi-cash-stack me-2"></i>7. Deposits &amp; Withdrawals
+            </a>
             <a href="kyc.jsp" class="nav-link <%= currentUri.contains("kyc.jsp") ? "active bg-primary" : "text-light" %> mb-1 py-2">
                 <i class="bi bi-person-vcard me-2"></i>8. KYC & Compliance
             </a>
             <a href="cards.jsp" class="nav-link <%= currentUri.contains("cards.jsp") ? "active bg-primary" : "text-light" %> mb-1 py-2">
                 <i class="bi bi-credit-card me-2"></i>10. Card Controls
             </a>
-            <a href="deposits.jsp" class="nav-link <%= currentUri.contains("deposits.jsp") ? "active bg-primary" : "text-light" %> mb-1 py-2">
+            <a href="fds.jsp" class="nav-link <%= currentUri.contains("fds.jsp") ? "active bg-primary" : "text-light" %> mb-1 py-2">
                 <i class="bi bi-piggy-bank me-2"></i>11. FD & RD Deposits
             </a>
             <a href="loans.jsp" class="nav-link <%= currentUri.contains("loans.jsp") ? "active bg-primary" : "text-light" %> mb-1 py-2">

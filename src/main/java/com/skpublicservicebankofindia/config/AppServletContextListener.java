@@ -32,26 +32,18 @@ public class AppServletContextListener implements ServletContextListener {
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS users (user_id BIGINT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(50) UNIQUE NOT NULL, email VARCHAR(100) UNIQUE NOT NULL, mobile VARCHAR(15) UNIQUE NOT NULL, password_hash VARCHAR(255) NOT NULL, user_type VARCHAR(20) DEFAULT 'CUSTOMER', is_active TINYINT(1) DEFAULT 1, is_frozen TINYINT(1) DEFAULT 0, two_factor_enabled TINYINT(1) DEFAULT 0, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
             
-            // Seed default users & BCrypt hashed passwords
+            // Seed default admin user (no demo customer data)
             String hashAdmin = PasswordUtil.hashPassword("Admin@123");
-            String hashDemo = PasswordUtil.hashPassword("Demo@123");
-            String hashSajid = PasswordUtil.hashPassword("Sajid@9897");
 
             stmt.executeUpdate("INSERT INTO users (user_id, username, email, mobile, password_hash, user_type) VALUES " +
-                               "(1, 'admin', 'admin@skpublicservicebankofindia.com', '9999900000', '" + hashAdmin + "', 'ADMIN'), " +
-                               "(2, 'demo_customer', 'customer@skpublicservicebankofindia.com', '9876543210', '" + hashDemo + "', 'CUSTOMER'), " +
-                               "(3, 'SKhan9897', 'msazidraza0786@gmail.com', '9897004767', '" + hashSajid + "', 'CUSTOMER'), " +
-                               "(4, 'Khan@9897', 'khan9897@gmail.com', '9897004768', '" + hashSajid + "', 'CUSTOMER') " +
+                               "(1, 'admin', 'admin@skpublicservicebankofindia.com', '9999900000', '" + hashAdmin + "', 'ADMIN') " +
                                "ON DUPLICATE KEY UPDATE password_hash=VALUES(password_hash);");
             
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS user_roles (user_id BIGINT NOT NULL, role_id INT NOT NULL, PRIMARY KEY(user_id, role_id)) ENGINE=InnoDB;");
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS customers (customer_id BIGINT AUTO_INCREMENT PRIMARY KEY, user_id BIGINT UNIQUE NOT NULL, customer_number VARCHAR(20) UNIQUE NOT NULL, first_name VARCHAR(50) NOT NULL, last_name VARCHAR(50) NOT NULL, dob DATE, gender VARCHAR(10), pan_number VARCHAR(10), address VARCHAR(255), city VARCHAR(50), state VARCHAR(50), pincode VARCHAR(10), kyc_status VARCHAR(20) DEFAULT 'VERIFIED', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
             stmt.executeUpdate("INSERT INTO customers (customer_id, user_id, customer_number, first_name, last_name, dob, gender, pan_number, address, city, state, pincode, kyc_status) VALUES " +
-                               "(1, 1, 'CUST100001', 'Rajesh', 'Kumar', '1990-01-01', 'MALE', 'ABCDE1234F', 'Connaught Place', 'New Delhi', 'Delhi', '110001', 'VERIFIED'), " +
-                               "(2, 2, 'CUST100002', 'Demo', 'Customer', '1992-05-15', 'MALE', 'VWXYZ5678G', 'Connaught Place', 'New Delhi', 'Delhi', '110001', 'VERIFIED'), " +
-                               "(3, 3, 'CUST100003', 'Sajid', 'Khan', '1995-01-01', 'MALE', 'SKHAN9897P', 'Connaught Place', 'New Delhi', 'Delhi', '110001', 'VERIFIED'), " +
-                               "(4, 4, 'CUST100004', 'Sajid', 'Khan', '1995-01-01', 'MALE', 'KHAN9897P', 'Connaught Place', 'New Delhi', 'Delhi', '110001', 'VERIFIED') " +
+                               "(1, 1, 'CUST100001', 'System', 'Admin', '1985-01-01', 'MALE', 'ADMIN1234A', 'Connaught Place', 'New Delhi', 'Delhi', '110001', 'VERIFIED') " +
                                "ON DUPLICATE KEY UPDATE first_name=VALUES(first_name);");
 
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS bank_accounts (account_id BIGINT AUTO_INCREMENT PRIMARY KEY, account_number VARCHAR(20) UNIQUE NOT NULL, customer_id BIGINT NOT NULL, type_id INT DEFAULT 1, branch_id INT DEFAULT 1, available_balance DECIMAL(15,2) DEFAULT 50000.00, ledger_balance DECIMAL(15,2) DEFAULT 50000.00, status VARCHAR(20) DEFAULT 'ACTIVE', opened_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");

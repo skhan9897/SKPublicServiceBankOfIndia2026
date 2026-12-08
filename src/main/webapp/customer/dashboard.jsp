@@ -389,15 +389,15 @@
             }
         }
 
-        async function loadDashboard() {
-            const profRes = await apiFetch('/customer/profile');
+        async function loadDashboard(showLoader = true) {
+            const profRes = await apiFetch('/customer/profile', 'GET', null, showLoader);
             if (profRes && profRes.success && profRes.data) {
                 document.getElementById('dashCustName').innerText = profRes.data.fullName;
                 document.getElementById('headerProfileName').innerText = profRes.data.fullName;
                 document.getElementById('dashCustId').innerText = 'Customer ID : ' + profRes.data.customerNumber;
             }
 
-            const res = await apiFetch('/accounts/list');
+            const res = await apiFetch('/accounts/list', 'GET', null, showLoader);
             if (res && res.success && res.data.length > 0) {
                 const acc = res.data[0];
                 rawBalance = acc.availableBalance || 50000.00;
@@ -407,14 +407,14 @@
                 document.getElementById('displayMaskedAcc').innerText = 'Account No. : ****' + acc.accountNumber.substring(acc.accountNumber.length - 4) + ' | ' + (acc.typeName || 'Savings Account');
             }
 
-            const notifRes = await apiFetch('/notifications/unread-count');
+            const notifRes = await apiFetch('/notifications/unread-count', 'GET', null, showLoader);
             if (notifRes && notifRes.success && notifRes.data) {
                 // Keep notification status updated
             }
         }
-        loadDashboard();
-        // Real-time background auto-polling every 4 seconds for instant payment & balance updates without refresh
-        setInterval(loadDashboard, 4000);
+        loadDashboard(true);
+        // Real-time background auto-polling every 4 seconds WITHOUT loading overlay
+        setInterval(() => loadDashboard(false), 4000);
     </script>
 </body>
 </html>

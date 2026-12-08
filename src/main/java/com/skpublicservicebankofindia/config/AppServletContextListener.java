@@ -97,20 +97,25 @@ public class AppServletContextListener implements ServletContextListener {
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS system_service_status (id INT PRIMARY KEY, service_name VARCHAR(50) UNIQUE NOT NULL, service_status VARCHAR(20) DEFAULT 'OPERATIONAL', maintenance_mode TINYINT(1) DEFAULT 0, maintenance_title VARCHAR(100) DEFAULT 'We Are Performing System Maintenance', maintenance_message VARCHAR(255) DEFAULT 'Our banking system is currently undergoing scheduled maintenance or technical updates. Some services may be temporarily unavailable. Please try again shortly.', allow_login TINYINT(1) DEFAULT 1, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;");
             stmt.executeUpdate("INSERT INTO system_service_status (id, service_name, service_status, maintenance_mode) VALUES (1, 'SYSTEM_CORE', 'OPERATIONAL', 0) ON DUPLICATE KEY UPDATE service_name=VALUES(service_name);");
 
-            // Auto-seed sample customer records on cloud deployment startup if only admin exists
-            try (Statement countStmt = conn.createStatement();
-                 ResultSet crs = countStmt.executeQuery("SELECT COUNT(*) FROM customers")) {
-                if (crs.next() && crs.getInt(1) <= 1) {
-                    String hashCust = PasswordUtil.hashPassword("Customer@123");
-                    stmt.executeUpdate("INSERT INTO users (username, email, mobile, password_hash, user_type, is_active) VALUES " +
-                                       "('rajesh_kumar', 'rajesh@gmail.com', '9876543210', '" + hashCust + "', 'CUSTOMER', 1), " +
-                                       "('priya_sharma', 'priya@gmail.com', '9876543211', '" + hashCust + "', 'CUSTOMER', 1), " +
-                                       "('amit_patel', 'amit@gmail.com', '9876543212', '" + hashCust + "', 'CUSTOMER', 1), " +
-                                       "('neha_gupta', 'neha@gmail.com', '9876543213', '" + hashCust + "', 'CUSTOMER', 1) " +
-                                       "ON DUPLICATE KEY UPDATE username=VALUES(username);");
+            // Auto-seed sample customer records unconditionally on every startup (local & cloud Render sync)
+            try {
+                String hashCust = PasswordUtil.hashPassword("Customer@123");
+                stmt.executeUpdate("INSERT INTO users (username, email, mobile, password_hash, user_type, is_active) VALUES " +
+                                   "('rajesh_kumar', 'rajesh@gmail.com', '9876543210', '" + hashCust + "', 'CUSTOMER', 1), " +
+                                   "('priya_sharma', 'priya@gmail.com', '9876543211', '" + hashCust + "', 'CUSTOMER', 1), " +
+                                   "('amit_patel', 'amit@gmail.com', '9876543212', '" + hashCust + "', 'CUSTOMER', 1), " +
+                                   "('neha_gupta', 'neha@gmail.com', '9876543213', '" + hashCust + "', 'CUSTOMER', 1) " +
+                                   "ON DUPLICATE KEY UPDATE username=VALUES(username);");
 
-                    stmt.executeUpdate("INSERT INTO customers (user_id, customer_number, first_name, last_name, dob, gender, pan_number, address, city, state, pincode, kyc_status) SELECT u.user_id, CONCAT('CUST10000', u.user_id), CASE u.user_id WHEN 2 THEN 'Rajesh' WHEN 3 THEN 'Priya' WHEN 4 THEN 'Amit' ELSE 'Neha' END, CASE u.user_id WHEN 2 THEN 'Kumar' WHEN 3 THEN 'Sharma' WHEN 4 THEN 'Patel' ELSE 'Gupta' END, '1992-05-15', 'MALE', CONCAT('ABCDE', u.user_id, '234F'), 'Connaught Place', 'New Delhi', 'Delhi', '110001', 'VERIFIED' FROM users u WHERE u.user_type = 'CUSTOMER' AND u.user_id > 1 ON DUPLICATE KEY UPDATE first_name=VALUES(first_name);");
-                }
+                stmt.executeUpdate("INSERT INTO customers (user_id, customer_number, first_name, last_name, dob, gender, pan_number, address, city, state, pincode, kyc_status) " +
+                                   "SELECT u.user_id, CONCAT('CUST10000', u.user_id), " +
+                                   "CASE u.username WHEN 'rajesh_kumar' THEN 'Rajesh' WHEN 'priya_sharma' THEN 'Priya' WHEN 'amit_patel' THEN 'Amit' ELSE 'Neha' END, " +
+                                   "CASE u.username WHEN 'rajesh_kumar' THEN 'Kumar' WHEN 'priya_sharma' THEN 'Sharma' WHEN 'amit_patel' THEN 'Patel' ELSE 'Gupta' END, " +
+                                   "'1992-05-15', 'MALE', CONCAT('ABCDE', u.user_id, '234F'), 'Connaught Place', 'New Delhi', 'Delhi', '110001', 'VERIFIED' " +
+                                   "FROM users u LEFT JOIN customers c ON u.user_id = c.user_id " +
+                                   "WHERE u.user_type = 'CUSTOMER' AND c.customer_id IS NULL;");
+            } catch (Exception seedEx) {
+                System.err.println("Cloud auto-seed notice: " + seedEx.getMessage());
             }
 
             // Auto-provision primary savings account for any existing registered customer currently missing a bank account

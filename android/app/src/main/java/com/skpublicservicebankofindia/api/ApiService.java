@@ -1,7 +1,9 @@
 package com.skpublicservicebankofindia.api;
 
 import com.skpublicservicebankofindia.dto.ApiResponse;
+import com.skpublicservicebankofindia.dto.LoginData;
 import com.skpublicservicebankofindia.dto.LoginRequest;
+import com.skpublicservicebankofindia.dto.RegisterRequest;
 import com.skpublicservicebankofindia.dto.TransferRequest;
 import com.skpublicservicebankofindia.model.Account;
 import com.skpublicservicebankofindia.model.Transaction;
@@ -18,7 +20,10 @@ import retrofit2.http.POST;
 public interface ApiService {
 
     @POST("auth/login")
-    Call<ApiResponse<Map<String, Object>>> login(@Body LoginRequest request);
+    Call<ApiResponse<LoginData>> login(@Body LoginRequest request);
+
+    @POST("auth/register")
+    Call<ApiResponse<Map<String, Object>>> register(@Body RegisterRequest request);
 
     @GET("accounts/list")
     Call<ApiResponse<List<Account>>> getAccounts(@Header("Authorization") String token);

@@ -34,12 +34,22 @@ public class ApiClient {
     }
 
     public static synchronized void setBaseUrl(String customUrl) {
-        if (customUrl != null && !customUrl.isEmpty()) {
+        if (customUrl != null && !customUrl.trim().isEmpty()) {
+            customUrl = customUrl.trim();
             if (!customUrl.startsWith("http://") && !customUrl.startsWith("https://")) {
                 customUrl = "http://" + customUrl;
             }
-            if (!customUrl.endsWith("/")) customUrl += "/";
-            if (!customUrl.endsWith("api/")) customUrl += "api/";
+            while (customUrl.endsWith("/")) {
+                customUrl = customUrl.substring(0, customUrl.length() - 1);
+            }
+            if (!customUrl.contains("SKPublicServiceBankOfIndia")) {
+                customUrl = customUrl + "/SKPublicServiceBankOfIndia";
+            }
+            if (!customUrl.endsWith("/api")) {
+                customUrl = customUrl + "/api";
+            }
+            customUrl += "/";
+
             baseUrl = customUrl;
             retrofit = null;
             apiServiceInstance = null;

@@ -13,10 +13,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.skpublicservicebankofindia.R;
 import com.skpublicservicebankofindia.api.ApiClient;
 import com.skpublicservicebankofindia.dto.ApiResponse;
+import com.skpublicservicebankofindia.dto.LoginData;
 import com.skpublicservicebankofindia.dto.LoginRequest;
 import com.skpublicservicebankofindia.util.SessionManager;
 
-import java.util.Map;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -70,17 +70,17 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void executeLoginCall(LoginRequest req) {
-        ApiClient.getApiService().login(req).enqueue(new Callback<ApiResponse<Map<String, Object>>>() {
+        ApiClient.getApiService().login(req).enqueue(new Callback<ApiResponse<LoginData>>() {
             @Override
-            public void onResponse(Call<ApiResponse<Map<String, Object>>> call, Response<ApiResponse<Map<String, Object>>> response) {
+            public void onResponse(Call<ApiResponse<LoginData>> call, Response<ApiResponse<LoginData>> response) {
                 btnLogin.setEnabled(true);
                 btnLogin.setText("Login");
 
-                if (response.isSuccessful() && response.body() != null && response.body().isSuccess()) {
-                    Map<String, Object> data = response.body().getData();
-                    String token = (String) data.get("token");
-                    long userId = data.get("userId") != null ? ((Number) data.get("userId")).longValue() : 1L;
-                    String user = (String) data.get("username");
+                if (response.isSuccessful() && response.body() != null && response.body().isSuccess() && response.body().getData() != null) {
+                    LoginData data = response.body().getData();
+                    String token = data.getToken();
+                    long userId = data.getUserId() != 0 ? data.getUserId() : 1L;
+                    String user = data.getUsername() != null ? data.getUsername() : req.getUsername();
 
                     SessionManager session = new SessionManager(LoginActivity.this);
                     session.saveAuthToken(token, userId, user);
@@ -89,13 +89,15 @@ public class LoginActivity extends AppCompatActivity {
                     startActivity(new Intent(LoginActivity.this, MainActivity.class));
                     finish();
                 } else {
-                    String msg = (response.body() != null) ? response.body().getMessage() : "Invalid credentials. Please try again.";
+                    String msg = (response.body() != null && response.body().getMessage() != null)
+                            ? response.body().getMessage()
+                            : "Invalid credentials. Please try again.";
                     Toast.makeText(LoginActivity.this, msg, Toast.LENGTH_LONG).show();
                 }
             }
 
             @Override
-            public void onFailure(Call<ApiResponse<Map<String, Object>>> call, Throwable t) {
+            public void onFailure(Call<ApiResponse<LoginData>> call, Throwable t) {
                 failoverStep++;
                 if (failoverStep == 1) {
                     // Try Port 8080 instantly
@@ -116,7 +118,13 @@ public class LoginActivity extends AppCompatActivity {
         builder.setMessage("Enter your PC's local Wi-Fi IP address & port:");
 
         final EditText input = new EditText(this);
-        input.setText(ApiClient.getBaseUrl().replace("http://", "").replace("/api/", ""));
+        String currentHost = ApiClient.getBaseUrl()
+                .replace("http://", "")
+                .replace("https://", "")
+                .replace("/SKPublicServiceBankOfIndia/api/", "")
+                .replace("/api/", "")
+                .replace("/", "");
+        input.setText(currentHost);
         builder.setView(input);
 
         builder.setPositiveButton("Save & Connect", (dialog, which) -> {

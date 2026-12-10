@@ -50,6 +50,18 @@ public class LoginActivity extends AppCompatActivity {
         btnServerSettings.setOnClickListener(v -> showServerSettingsDialog());
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        com.skpublicservicebankofindia.util.UpdateManager.getInstance().startAutoUpdatePolling(this);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        com.skpublicservicebankofindia.util.UpdateManager.getInstance().stopAutoUpdatePolling();
+    }
+
     private void performLogin() {
         String username = etUsername.getText().toString().trim();
         String password = etPassword.getText().toString().trim();

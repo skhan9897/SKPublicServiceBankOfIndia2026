@@ -142,8 +142,10 @@ public class UpdateManager {
 
         builder.setPositiveButton("Update Now", (dialog, which) -> {
             isDialogShowing = false;
-            String serverBase = ApiClient.getBaseUrl();
-            String targetUrl = serverBase.substring(0, serverBase.indexOf("/api/")) + "/api/app/download";
+            String targetUrl = downloadUrl;
+            if (targetUrl == null || !targetUrl.startsWith("http")) {
+                targetUrl = ApiClient.getBaseUrl() + "app/download";
+            }
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl));
             activity.startActivity(intent);
             if (forceUpdate) {

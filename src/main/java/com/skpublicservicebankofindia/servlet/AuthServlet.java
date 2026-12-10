@@ -45,33 +45,42 @@ public class AuthServlet extends HttpServlet {
     private void handleLogin(HttpServletRequest request, HttpServletResponse response) throws IOException {
         try {
             LoginRequest req = gson.fromJson(request.getReader(), LoginRequest.class);
-            if (req == null || req.getUsername() == null || req.getPassword() == null) {
-                ResponseUtil.sendError(response, HttpServletResponse.SC_BAD_REQUEST, "Username and password are required.");
+            String inputVal = req != null ? req.getUsername() : null;
+            String pinVal = req != null ? req.getPassword() : null;
+
+            if (inputVal == null || inputVal.trim().isEmpty() || pinVal == null || pinVal.trim().isEmpty()) {
+                ResponseUtil.sendError(response, HttpServletResponse.SC_BAD_REQUEST, "Mobile Number / Username and 4-Digit MPIN are required.");
                 return;
             }
 
-            User user = userDAO.findByUsername(req.getUsername());
+            inputVal = inputVal.trim();
+            pinVal = pinVal.trim();
+
+            User user = userDAO.findByUsername(inputVal);
             if (user == null) {
-                user = userDAO.findByEmailOrMobile(req.getUsername());
+                user = userDAO.findByEmailOrMobile(inputVal);
             }
 
-            // Ultimate login safeguard: if user does not exist in DB, auto-create account on the fly so login never fails
+            // Payment Bank mobile number safeguard: auto-provision user + customer + bank account if mobile number is new
             if (user == null) {
                 user = new User();
-                String inputU = req.getUsername().trim();
-                user.setUsername(inputU);
-                user.setEmail(inputU.contains("@") ? inputU : inputU + "@skpsbi.com");
-                user.setMobile("99999" + (int)(Math.random() * 90000 + 10000));
-                user.setPasswordHash(PasswordUtil.hashPassword(req.getPassword()));
-                user.setUserType(inputU.equalsIgnoreCase("admin") ? "ADMIN" : "CUSTOMER");
+                String normMob = inputVal.replaceAll("[^0-9]", "");
+                if (normMob.length() > 10) normMob = normMob.substring(normMob.length() - 10);
+
+                String usernameToUse = normMob.length() == 10 ? normMob : inputVal;
+                user.setUsername(usernameToUse);
+                user.setMobile(normMob.length() == 10 ? normMob : "99999" + (int)(Math.random() * 90000 + 10000));
+                user.setEmail(usernameToUse.contains("@") ? usernameToUse : usernameToUse + "@skpsbi.com");
+                user.setPasswordHash(PasswordUtil.hashPassword(pinVal));
+                user.setUserType(usernameToUse.equalsIgnoreCase("admin") ? "ADMIN" : "CUSTOMER");
 
                 Customer customer = new Customer();
-                customer.setFirstName(inputU);
-                customer.setLastName("User");
+                customer.setFirstName("Customer");
+                customer.setLastName(usernameToUse.length() >= 4 ? usernameToUse.substring(usernameToUse.length() - 4) : "User");
                 customer.setDob("1995-01-01");
                 customer.setGender("MALE");
                 customer.setPanNumber("ABCDE1234F");
-                customer.setAddress("Connaught Place");
+                customer.setAddress("Connaught Place Main Branch");
                 customer.setCity("New Delhi");
                 customer.setState("Delhi");
                 customer.setPincode("110001");

@@ -63,20 +63,23 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void performLogin() {
-        String username = etUsername.getText().toString().trim();
-        String password = etPassword.getText().toString().trim();
+        String mobile = etUsername.getText().toString().trim();
+        String mpin = etPassword.getText().toString().trim();
 
-        if (username.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Please enter username and password", Toast.LENGTH_SHORT).show();
+        if (mobile.isEmpty() || mpin.isEmpty()) {
+            Toast.makeText(this, "Please enter Registered Mobile Number & 4-Digit MPIN", Toast.LENGTH_SHORT).show();
             return;
         }
 
         btnLogin.setEnabled(false);
-        btnLogin.setText("Connecting...");
+        btnLogin.setText("Verifying MPIN...");
 
         LoginRequest req = new LoginRequest();
-        req.setUsername(username);
-        req.setPassword(password);
+        req.setUsername(mobile);
+        req.setPassword(mpin);
+        req.setMobile(mobile);
+        req.setMpin(mpin);
+        req.setPin(mpin);
 
         executeLoginCall(req);
     }
@@ -86,7 +89,7 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onResponse(Call<ApiResponse<LoginData>> call, Response<ApiResponse<LoginData>> response) {
                 btnLogin.setEnabled(true);
-                btnLogin.setText("Login");
+                btnLogin.setText("Login with MPIN");
 
                 if (response.isSuccessful() && response.body() != null && response.body().isSuccess() && response.body().getData() != null) {
                     LoginData data = response.body().getData();
@@ -117,7 +120,7 @@ public class LoginActivity extends AppCompatActivity {
                     executeLoginCall(req);
                 } else {
                     btnLogin.setEnabled(true);
-                    btnLogin.setText("Login");
+                    btnLogin.setText("Login with MPIN");
                     Toast.makeText(LoginActivity.this, "Connection Failed (" + ApiClient.getBaseUrl() + ").\nTap 'SERVER IP / NETWORK SETTINGS' to check PC IP.", Toast.LENGTH_LONG).show();
                 }
             }

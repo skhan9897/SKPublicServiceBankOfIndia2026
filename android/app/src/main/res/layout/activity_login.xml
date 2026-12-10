@@ -34,7 +34,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Internet Banking Login"
+            android:text="Payment Bank MPIN Login"
             android:textColor="@color/saffron"
             android:textSize="15sp"
             android:textStyle="bold"
@@ -45,8 +45,9 @@
             android:id="@+id/etUsername"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Username / Mobile"
-            android:inputType="text"
+            android:hint="📱 Registered Mobile Number"
+            android:inputType="phone"
+            android:maxLength="10"
             android:minHeight="48dp"
             android:layout_marginBottom="16dp" />
 
@@ -54,8 +55,9 @@
             android:id="@+id/etPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Password"
-            android:inputType="textPassword"
+            android:hint="🔒 4-Digit MPIN"
+            android:inputType="numberPassword"
+            android:maxLength="6"
             android:minHeight="48dp"
             android:layout_marginBottom="24dp" />
 
@@ -63,7 +65,7 @@
             android:id="@+id/btnLogin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Login"
+            android:text="Login with MPIN"
             android:backgroundTint="@color/saffron"
             android:textColor="@color/white"
             android:textStyle="bold" />

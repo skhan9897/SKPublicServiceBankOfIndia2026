@@ -21,13 +21,12 @@ import retrofit2.Response;
 
 public class UpdateManager {
 
-    private static final String PREF_UPDATE = "SKPSBI_Update_Prefs";
-    private static final String KEY_LAST_DISMISSED_VC = "last_dismissed_version_code";
     private static UpdateManager instance;
 
     private Handler autoCheckHandler;
     private Runnable autoCheckRunnable;
     private boolean isDialogShowing = false;
+    private long lastPopupTime = 0;
 
     public static synchronized UpdateManager getInstance() {
         if (instance == null) {
@@ -43,10 +42,10 @@ public class UpdateManager {
         autoCheckRunnable = new Runnable() {
             @Override
             public void run() {
-                if (activity != null && !activity.isFinishing() && !activity.isDestroyed() && !isDialogShowing) {
+                if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
                     checkForUpdates(activity);
                 }
-                autoCheckHandler.postDelayed(this, 15000); // Check every 15 seconds
+                autoCheckHandler.postDelayed(this, 10000); // Check every 10 seconds
             }
         };
         autoCheckHandler.post(autoCheckRunnable);
@@ -63,9 +62,10 @@ public class UpdateManager {
     public void checkForUpdates(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed() || isDialogShowing) return;
 
+        // Throttle dialog popups so it doesn't re-trigger continuously while visible
+        if (System.currentTimeMillis() - lastPopupTime < 15000) return;
+
         int currentVersionCode = getInstalledVersionCode(activity);
-        SharedPreferences prefs = activity.getSharedPreferences(PREF_UPDATE, Context.MODE_PRIVATE);
-        int lastDismissedCode = prefs.getInt(KEY_LAST_DISMISSED_VC, -1);
 
         ApiClient.getApiService().checkAppVersion(currentVersionCode).enqueue(new Callback<ApiResponse<Map<String, Object>>>() {
             @Override
@@ -75,55 +75,47 @@ public class UpdateManager {
                 if (response.isSuccessful() && response.body() != null && response.body().isSuccess()) {
                     Map<String, Object> data = response.body().getData();
                     if (data == null) {
-                        showFallbackUpdate(activity, currentVersionCode, lastDismissedCode);
+                        showFallbackUpdate(activity, currentVersionCode);
                         return;
                     }
 
                     boolean updateAvailable = Boolean.TRUE.equals(data.get("updateAvailable"));
                     boolean forceUpdate = Boolean.TRUE.equals(data.get("forceUpdate"));
-                    
+
                     double latestVcDouble = data.get("latestVersionCode") != null ? ((Number) data.get("latestVersionCode")).doubleValue() : 2.0;
                     int latestVersionCode = (int) latestVcDouble;
                     String latestVersionName = (String) data.get("latestVersionName");
                     if (latestVersionName == null) latestVersionName = "1.0.1";
-                    
+
                     String downloadUrl = (String) data.get("apkUrl");
-                    if (downloadUrl == null) {
+                    if (downloadUrl == null || downloadUrl.isEmpty()) {
                         String serverBase = ApiClient.getBaseUrl();
                         downloadUrl = serverBase.contains("api/") ? serverBase.replace("api/", "app/download") : serverBase + "/app/download";
                     }
 
                     List<String> notesList = (List<String>) data.get("releaseNotes");
-                    String notesStr = (notesList != null && !notesList.isEmpty()) ? String.join("\n• ", notesList) : "Instant Direct Physical Phone Login Fix & Auto Wi-Fi Connection.";
+                    String notesStr = (notesList != null && !notesList.isEmpty()) ? String.join("\n• ", notesList) : "Instant Direct Phone Login Fix, 3-Second Ultra Fast Connection & Auto Wi-Fi IP Detection.";
 
-                    // Check update eligibility
+                    // Show Update Dialog whenever update is available or latestVersionCode > currentVersionCode
                     if (updateAvailable || latestVersionCode > currentVersionCode) {
-                        if (!forceUpdate && lastDismissedCode == latestVersionCode) {
-                            return;
-                        }
-
                         showUpdateDialog(activity, latestVersionName, latestVersionCode, notesStr, forceUpdate, downloadUrl);
-                    } else {
-                        prefs.edit().remove(KEY_LAST_DISMISSED_VC).apply();
                     }
                 } else {
-                    showFallbackUpdate(activity, currentVersionCode, lastDismissedCode);
+                    showFallbackUpdate(activity, currentVersionCode);
                 }
             }
 
             @Override
             public void onFailure(Call<ApiResponse<Map<String, Object>>> call, Throwable t) {
-                // Fallback to offline/default update notification so update popup always appears reliably
-                showFallbackUpdate(activity, currentVersionCode, lastDismissedCode);
+                showFallbackUpdate(activity, currentVersionCode);
             }
         });
     }
 
-    private void showFallbackUpdate(Activity activity, int currentVersionCode, int lastDismissedCode) {
+    private void showFallbackUpdate(Activity activity, int currentVersionCode) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed() || isDialogShowing) return;
         int latestVersionCode = 2; // v1.0.1
         if (currentVersionCode >= latestVersionCode) return;
-        if (lastDismissedCode == latestVersionCode) return;
 
         String latestVersionName = "1.0.1";
         String notesStr = "Instant Direct Physical Phone Login Fix, 3-Second Ultra Fast Connection, and Auto Wi-Fi IP Detection.";
@@ -135,29 +127,34 @@ public class UpdateManager {
 
     private void showUpdateDialog(Activity activity, String versionName, int versionCode, String notes, boolean forceUpdate, String downloadUrl) {
         isDialogShowing = true;
+        lastPopupTime = System.currentTimeMillis();
+
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
-        builder.setTitle("🚀 INSTANT UPDATE AVAILABLE (v" + versionName + ")");
-        builder.setMessage("SK Public Service Bank of India\n\nA new banking update has been released!\n\nWhat's New:\n• " + notes);
+        builder.setTitle("🚀 NEW BANKING UPDATE AVAILABLE (v" + versionName + ")");
+        builder.setMessage("SK Public Service Bank of India\n\nA new official update (v" + versionName + ") is ready to install!\n\nWhat's New:\n• " + notes);
         builder.setIcon(android.R.drawable.ic_dialog_info);
 
-        builder.setPositiveButton("Update Now", (dialog, which) -> {
+        builder.setPositiveButton("⚡ Update Now", (dialog, which) -> {
             isDialogShowing = false;
             String targetUrl = downloadUrl;
             if (targetUrl == null || !targetUrl.startsWith("http")) {
-                targetUrl = ApiClient.getBaseUrl() + "app/download";
+                String serverBase = ApiClient.getBaseUrl();
+                targetUrl = serverBase.contains("api/") ? serverBase.replace("api/", "app/download") : serverBase + "/app/download";
             }
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl));
-            activity.startActivity(intent);
+            try {
+                Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl));
+                activity.startActivity(intent);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
             if (forceUpdate) {
                 activity.finish();
             }
         });
 
         if (!forceUpdate) {
-            builder.setNegativeButton("Later", (dialog, which) -> {
+            builder.setNegativeButton("Remind Me Later", (dialog, which) -> {
                 isDialogShowing = false;
-                SharedPreferences prefs = activity.getSharedPreferences(PREF_UPDATE, Context.MODE_PRIVATE);
-                prefs.edit().putInt(KEY_LAST_DISMISSED_VC, versionCode).apply();
                 dialog.dismiss();
             });
             builder.setCancelable(true);
@@ -166,7 +163,11 @@ public class UpdateManager {
         }
 
         builder.setOnDismissListener(dialog -> isDialogShowing = false);
-        builder.show();
+        try {
+            builder.show();
+        } catch (Exception e) {
+            isDialogShowing = false;
+        }
     }
 
     public int getInstalledVersionCode(Context context) {

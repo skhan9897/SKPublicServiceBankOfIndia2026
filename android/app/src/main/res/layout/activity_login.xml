@@ -65,10 +65,30 @@
             android:id="@+id/btnLogin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Login with MPIN"
+            android:text="Login with Mobile Number &amp; MPIN"
             android:backgroundTint="@color/saffron"
             android:textColor="@color/white"
             android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnBiometric"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="👆 Fingerprint / Biometric Unlock"
+            android:backgroundTint="@color/india_green"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:layout_marginTop="10dp" />
+
+        <Button
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🆕 Create Account / Register MPIN"
+            android:backgroundTint="@color/saffron_dark"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:layout_marginTop="10dp" />
 
         <Button
             android:id="@+id/btnServerSettings"
@@ -78,6 +98,6 @@
             android:backgroundTint="@color/navy_blue"
             android:textColor="@color/white"
             android:textStyle="bold"
-            android:layout_marginTop="12dp" />
+            android:layout_marginTop="10dp" />
     </LinearLayout>
 </LinearLayout>

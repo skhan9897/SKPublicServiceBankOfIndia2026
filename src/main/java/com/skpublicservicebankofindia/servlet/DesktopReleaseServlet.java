@@ -79,12 +79,27 @@ public class DesktopReleaseServlet extends HttpServlet {
         response.setContentType("application/x-msdownload");
         response.setHeader("Content-Disposition", "attachment; filename=\"SKPublicServiceBankOfIndia-Setup.exe\"");
 
-        File exeFile = new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/desktop/target/installer/SKPublicServiceBankOfIndia-Setup.exe");
-        if (!exeFile.exists()) {
-            exeFile = new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/src/main/webapp/downloads/SKPublicServiceBankOfIndia-Setup.exe");
-        }
-        if (!exeFile.exists()) {
-            exeFile = new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/target/SKPublicServiceBankOfIndia/downloads/SKPublicServiceBankOfIndia-Setup.exe");
+        List<File> candidates = new ArrayList<>();
+        try {
+            javax.servlet.ServletContext sc = request.getSession().getServletContext();
+            if (sc != null) {
+                String p = sc.getRealPath("/downloads/SKPublicServiceBankOfIndia-Setup.exe");
+                if (p != null) candidates.add(new File(p));
+            }
+        } catch (Exception ignored) {}
+
+        candidates.add(new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/src/main/webapp/downloads/SKPublicServiceBankOfIndia-Setup.exe"));
+        candidates.add(new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/desktop/target/installer/SKPublicServiceBankOfIndia-Setup.exe"));
+        candidates.add(new File("C:/Users/Sajid Khan/OneDrive/Documents/NetBeansProjects/SKPublicServiceBankOfIndia/target/SKPublicServiceBankOfIndia/downloads/SKPublicServiceBankOfIndia-Setup.exe"));
+        candidates.add(new File("src/main/webapp/downloads/SKPublicServiceBankOfIndia-Setup.exe"));
+        candidates.add(new File("downloads/SKPublicServiceBankOfIndia-Setup.exe"));
+
+        File exeFile = null;
+        for (File f : candidates) {
+            if (f != null && f.exists() && f.isFile() && f.length() > 0) {
+                exeFile = f;
+                break;
+            }
         }
 
         if (exeFile.exists() && exeFile.isFile() && exeFile.length() > 0) {

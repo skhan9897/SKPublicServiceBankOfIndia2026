@@ -27,7 +27,7 @@ public class AppReleaseDAO {
         fallback.setVersionName("1.0.1");
         fallback.setVersionCode(2);
         fallback.setMinSdkVersion(24);
-        fallback.setApkFilePath("downloads/SKPublicServiceBankOfIndia-v1.0.0.apk");
+        fallback.setApkFilePath("downloads/SKPublicServiceBankOfIndia-v1.0.1.apk");
         fallback.setApkSizeBytes(6575027L);
         fallback.setSha256Checksum("E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855");
         fallback.setReleaseNotes("Instant Direct Physical Phone Login Fix, 3-Second Ultra Fast Connection, and Auto Wi-Fi IP Detection.");

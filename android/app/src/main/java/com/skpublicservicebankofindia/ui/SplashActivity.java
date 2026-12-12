@@ -20,12 +20,9 @@ public class SplashActivity extends AppCompatActivity {
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             SessionManager session = new SessionManager(SplashActivity.this);
-            if (session.isLoggedIn()) {
-                startActivity(new Intent(SplashActivity.this, MainActivity.class));
-            } else {
-                startActivity(new Intent(SplashActivity.this, LoginActivity.class));
-            }
+            // Open LoginActivity so Biometric Prompt opens seamlessly
+            startActivity(new Intent(SplashActivity.this, LoginActivity.class));
             finish();
-        }, 2000);
+        }, 1500);
     }
 }

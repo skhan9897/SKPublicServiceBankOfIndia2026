@@ -45,8 +45,8 @@ public class AuthServlet extends HttpServlet {
     private void handleLogin(HttpServletRequest request, HttpServletResponse response) throws IOException {
         try {
             LoginRequest req = gson.fromJson(request.getReader(), LoginRequest.class);
-            String inputVal = req != null ? req.getUsername() : null;
-            String pinVal = req != null ? req.getPassword() : null;
+            String inputVal = req != null ? (req.getUsername() != null && !req.getUsername().trim().isEmpty() ? req.getUsername() : req.getMobile()) : null;
+            String pinVal = req != null ? (req.getPassword() != null && !req.getPassword().trim().isEmpty() ? req.getPassword() : req.getMpin()) : null;
 
             if (inputVal == null || inputVal.trim().isEmpty() || pinVal == null || pinVal.trim().isEmpty()) {
                 ResponseUtil.sendError(response, HttpServletResponse.SC_BAD_REQUEST, "Mobile Number / Username and 4-Digit MPIN are required.");

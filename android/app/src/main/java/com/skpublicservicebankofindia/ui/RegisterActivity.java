@@ -96,7 +96,9 @@ public class RegisterActivity extends AppCompatActivity {
                 btnSubmitAccount.setEnabled(true);
                 btnSubmitAccount.setText("Submit & Open Account");
                 if (response.isSuccessful() && response.body() != null && response.body().isSuccess()) {
-                    Toast.makeText(RegisterActivity.this, "Account Registered Successfully! Please Login.", Toast.LENGTH_LONG).show();
+                    com.skpublicservicebankofindia.util.SessionManager session = new com.skpublicservicebankofindia.util.SessionManager(RegisterActivity.this);
+                    session.saveUserCredentials(mob.isEmpty() ? u : mob, p);
+                    Toast.makeText(RegisterActivity.this, "🎉 Account Created Successfully!\nUse Fingerprint or MPIN to Login.", Toast.LENGTH_LONG).show();
                     finish();
                 } else {
                     String msg = response.body() != null ? response.body().getMessage() : "Registration failed.";

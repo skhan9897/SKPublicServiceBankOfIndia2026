@@ -73,8 +73,7 @@ public class AppReleaseServlet extends HttpServlet {
             result.put("apkSize", latest.getApkSizeBytes());
             result.put("sha256", latest.getSha256Checksum());
             result.put("publishedAt", latest.getPublishedAt() != null ? latest.getPublishedAt().toString() : "2025-05-15 10:00:00");
-            String fullApkUrl = request.getScheme() + "://" + request.getServerName() + ":" + request.getServerPort() + request.getContextPath() + "/api/app/download";
-            result.put("apkUrl", fullApkUrl);
+            result.put("apkUrl", request.getContextPath() + "/api/app/download");
 
             List<String> notesList = new ArrayList<>();
             if (latest.getReleaseNotes() != null) {

@@ -119,9 +119,6 @@ public class UpdateManager {
     }
 
     private String resolveDownloadUrl(String serverDownloadUrl) {
-        if (serverDownloadUrl != null && serverDownloadUrl.startsWith("http")) {
-            return serverDownloadUrl;
-        }
         String base = ApiClient.getBaseUrl();
         if (!base.endsWith("/")) base += "/";
         return base + "app/download";

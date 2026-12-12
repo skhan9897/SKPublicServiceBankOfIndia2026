@@ -66,6 +66,8 @@ public class UpdateManager {
         if (System.currentTimeMillis() - lastPopupTime < 15000) return;
 
         int currentVersionCode = getInstalledVersionCode(activity);
+        SharedPreferences prefs = activity.getSharedPreferences("SKPSBI_Update_Prefs", Context.MODE_PRIVATE);
+        int lastDismissedCode = prefs.getInt("last_dismissed_version_code", -1);
 
         ApiClient.getApiService().checkAppVersion(currentVersionCode).enqueue(new Callback<ApiResponse<Map<String, Object>>>() {
             @Override
@@ -84,22 +86,26 @@ public class UpdateManager {
 
                     double latestVcDouble = data.get("latestVersionCode") != null ? ((Number) data.get("latestVersionCode")).doubleValue() : 2.0;
                     int latestVersionCode = (int) latestVcDouble;
+
+                    if (currentVersionCode >= latestVersionCode) {
+                        prefs.edit().remove("last_dismissed_version_code").apply();
+                        return; // Already running latest or newer version
+                    }
+
+                    if (!forceUpdate && lastDismissedCode >= latestVersionCode) {
+                        return; // Dismissed by user for this version
+                    }
+
                     String latestVersionName = (String) data.get("latestVersionName");
                     if (latestVersionName == null) latestVersionName = "1.0.1";
 
                     String downloadUrl = (String) data.get("apkUrl");
-                    if (downloadUrl == null || downloadUrl.isEmpty()) {
-                        String serverBase = ApiClient.getBaseUrl();
-                        downloadUrl = serverBase.contains("api/") ? serverBase.replace("api/", "app/download") : serverBase + "/app/download";
-                    }
+                    downloadUrl = resolveDownloadUrl(downloadUrl);
 
                     List<String> notesList = (List<String>) data.get("releaseNotes");
                     String notesStr = (notesList != null && !notesList.isEmpty()) ? String.join("\n• ", notesList) : "Instant Direct Phone Login Fix, 3-Second Ultra Fast Connection & Auto Wi-Fi IP Detection.";
 
-                    // Show Update Dialog whenever update is available or latestVersionCode > currentVersionCode
-                    if (updateAvailable || latestVersionCode > currentVersionCode) {
-                        showUpdateDialog(activity, latestVersionName, latestVersionCode, notesStr, forceUpdate, downloadUrl);
-                    }
+                    showUpdateDialog(activity, latestVersionName, latestVersionCode, notesStr, forceUpdate, downloadUrl);
                 } else {
                     showFallbackUpdate(activity, currentVersionCode);
                 }
@@ -112,15 +118,27 @@ public class UpdateManager {
         });
     }
 
+    private String resolveDownloadUrl(String serverDownloadUrl) {
+        if (serverDownloadUrl != null && serverDownloadUrl.startsWith("http")) {
+            return serverDownloadUrl;
+        }
+        String base = ApiClient.getBaseUrl();
+        if (!base.endsWith("/")) base += "/";
+        return base + "app/download";
+    }
+
     private void showFallbackUpdate(Activity activity, int currentVersionCode) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed() || isDialogShowing) return;
         int latestVersionCode = 2; // v1.0.1
         if (currentVersionCode >= latestVersionCode) return;
 
+        SharedPreferences prefs = activity.getSharedPreferences("SKPSBI_Update_Prefs", Context.MODE_PRIVATE);
+        int lastDismissedCode = prefs.getInt("last_dismissed_version_code", -1);
+        if (lastDismissedCode >= latestVersionCode) return;
+
         String latestVersionName = "1.0.1";
         String notesStr = "Instant Direct Physical Phone Login Fix, 3-Second Ultra Fast Connection, and Auto Wi-Fi IP Detection.";
-        String serverBase = ApiClient.getBaseUrl();
-        String downloadUrl = serverBase.contains("api/") ? serverBase.replace("api/", "app/download") : serverBase + "/app/download";
+        String downloadUrl = resolveDownloadUrl(null);
 
         showUpdateDialog(activity, latestVersionName, latestVersionCode, notesStr, false, downloadUrl);
     }
@@ -136,11 +154,7 @@ public class UpdateManager {
 
         builder.setPositiveButton("⚡ Update Now", (dialog, which) -> {
             isDialogShowing = false;
-            String targetUrl = downloadUrl;
-            if (targetUrl == null || !targetUrl.startsWith("http")) {
-                String serverBase = ApiClient.getBaseUrl();
-                targetUrl = serverBase.contains("api/") ? serverBase.replace("api/", "app/download") : serverBase + "/app/download";
-            }
+            String targetUrl = resolveDownloadUrl(downloadUrl);
             try {
                 Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl));
                 activity.startActivity(intent);
@@ -155,6 +169,8 @@ public class UpdateManager {
         if (!forceUpdate) {
             builder.setNegativeButton("Remind Me Later", (dialog, which) -> {
                 isDialogShowing = false;
+                SharedPreferences prefs = activity.getSharedPreferences("SKPSBI_Update_Prefs", Context.MODE_PRIVATE);
+                prefs.edit().putInt("last_dismissed_version_code", versionCode).apply();
                 dialog.dismiss();
             });
             builder.setCancelable(true);

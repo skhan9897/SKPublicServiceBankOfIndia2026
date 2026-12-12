@@ -12,7 +12,12 @@ public class DBConfig {
     private static volatile HikariDataSource dataSource;
     private static final String MYSQL_SERVER_URL = "jdbc:mysql://localhost:3306/?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8";
     private static final String MYSQL_DB_URL = "jdbc:mysql://localhost:3306/sk_public_service_bank?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8";
-    private static final String H2_FALLBACK_URL = "jdbc:h2:file:./sk_public_service_bank_h2;MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE";
+    private static String getH2FallbackUrl() {
+        java.io.File dir = new java.io.File(System.getProperty("user.home"), ".skpsbi_db");
+        if (!dir.exists()) dir.mkdirs();
+        java.io.File dbFile = new java.io.File(dir, "sk_public_service_bank_h2");
+        return "jdbc:h2:file:" + dbFile.getAbsolutePath().replace("\\", "/") + ";MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE";
+    }
     
     private static String dbUser = "root";
     private static String workingPassword = "Sajid@9897";
@@ -28,7 +33,7 @@ public class DBConfig {
         if (useH2Fallback) {
             try {
                 Class.forName("org.h2.Driver");
-                return DriverManager.getConnection(H2_FALLBACK_URL, "sa", "");
+                return DriverManager.getConnection(getH2FallbackUrl(), "sa", "");
             } catch (Exception e) {
                 throw new SQLException("H2 Fallback Database connection failed: " + e.getMessage(), e);
             }
@@ -66,7 +71,7 @@ public class DBConfig {
             useH2Fallback = true;
             try {
                 Class.forName("org.h2.Driver");
-                return DriverManager.getConnection(H2_FALLBACK_URL, "sa", "");
+                return DriverManager.getConnection(getH2FallbackUrl(), "sa", "");
             } catch (Exception ex) {
                 throw new SQLException("Fail-safe database connection failed: " + ex.getMessage(), ex);
             }
